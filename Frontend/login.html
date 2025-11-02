@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiseUp — Login / Register</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-r from-purple-200 to-purple-100">
+
+  <div class="bg-white/0 flex w-full max-w-6xl rounded-3xl overflow-hidden shadow-lg">
+
+    <!-- LEFT SIDE -->
+    <div class="flex flex-col justify-center items-center w-1/2 p-10 bg-gradient-to-b from-purple-400 to-purple-600 text-white">
+      <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b30c2e8d75-5256456ab383cdda0031.png" alt="illustration"
+        class="w-64 mb-6 rounded-xl bg-white p-4">
+      <h2 class="text-2xl font-bold mb-3">Boost Your Productivity</h2>
+      <p class="text-center text-purple-50 mb-6">
+        Join thousands of students and professionals who organize their tasks and achieve their goals with RiseUp.
+      </p>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="w-1/2 bg-white p-10 flex flex-col justify-center">
+      <h1 class="text-2xl font-bold text-center mb-2" id="formTitle">Welcome Back</h1>
+      <p class="text-gray-500 text-center mb-6" id="formSubtitle">
+        Sign in to continue your journey
+      </p>
+
+      <!-- Tabs -->
+      <div class="flex bg-gray-100 rounded-xl mb-6">
+        <button id="loginTab" class="flex-1 py-2 rounded-xl bg-white text-purple-600 font-semibold shadow">Login</button>
+        <button id="registerTab" class="flex-1 py-2 text-gray-500">Register</button>
+      </div>
+
+      <form id="authForm" class="space-y-4">
+        <div id="nameField" class="hidden">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+          <input type="text" id="nameInput" placeholder="Enter your name"
+            class="input-field w-full border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          <p class="error hidden text-red-500 text-xs mt-1">Name is required</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+          <input type="email" id="emailInput" placeholder="Enter your email"
+            class="input-field w-full border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          <p class="error hidden text-red-500 text-xs mt-1">Email is required</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+          <input type="password" id="passwordInput" placeholder="Enter your password"
+            class="input-field w-full border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          <p class="error hidden text-red-500 text-xs mt-1">Password is required</p>
+        </div>
+
+        <div id="confirmField" class="hidden">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+          <input type="password" id="confirmInput" placeholder="Re-enter your password"
+            class="input-field w-full border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          <p class="error hidden text-red-500 text-xs mt-1">Confirm your password</p>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-xl shadow transition" id="submitBtn">
+          Sign In
+        </button>
+
+        <p class="text-center text-sm text-gray-500 mt-4" id="toggleText">
+          Don't have an account?
+          <a href="#" class="text-purple-600 font-semibold hover:underline" id="createLink">Create one</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  const API_BASE = 'http://127.0.0.1:8000/api/auth';
+
+  // Agar user allaqachon login bo‘lgan bo‘lsa — dashboardga o‘tkazamiz
+  if (localStorage.getItem('access')) {
+    window.location.href = 'dashboard.html';
+  }
+
+  // Tab o‘zgartirish (login / register)
+  const loginTab = document.getElementById('loginTab');
+  const registerTab = document.getElementById('registerTab');
+  const nameField = document.getElementById('nameField');
+  const confirmField = document.getElementById('confirmField');
+  const formTitle = document.getElementById('formTitle');
+  const formSubtitle = document.getElementById('formSubtitle');
+  const submitBtn = document.getElementById('submitBtn');
+  const toggleText = document.getElementById('toggleText');
+
+  loginTab.addEventListener('click', () => switchTab('login'));
+  registerTab.addEventListener('click', () => switchTab('register'));
+
+  function switchTab(type) {
+    const isLogin = type === 'login';
+    nameField.classList.toggle('hidden', isLogin);
+    confirmField.classList.toggle('hidden', isLogin);
+    loginTab.classList.toggle('bg-white', isLogin);
+    loginTab.classList.toggle('text-purple-600', isLogin);
+    registerTab.classList.toggle('bg-white', !isLogin);
+    registerTab.classList.toggle('text-purple-600', !isLogin);
+    formTitle.innerText = isLogin ? 'Welcome Back' : 'Create Account';
+    formSubtitle.innerText = isLogin ? 'Sign in to continue your journey' : 'Join RiseUp and grow every day';
+    submitBtn.innerText = isLogin ? 'Sign In' : 'Sign Up';
+    toggleText.innerHTML = isLogin
+      ? `Don't have an account? <a href="#" id="createLink" class="text-purple-600 font-semibold hover:underline">Create one</a>`
+      : `Already have an account? <a href="#" id="createLink" class="text-purple-600 font-semibold hover:underline">Login</a>`;
+  }
+
+  // API bilan aloqa
+  async function postJSON(url, body) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, data };
+  }
+
+  // Form yuborish
+  document.getElementById('authForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const isRegister = !nameField.classList.contains('hidden');
+    const emailEl = document.getElementById('emailInput');
+    const passEl = document.getElementById('passwordInput');
+    const email = emailEl.value.trim();
+    const password = passEl.value;
+
+    if (!email) return showError(emailEl, 'Email is required');
+    if (!password) return showError(passEl, 'Password is required');
+
+    if (isRegister) {
+      const nameEl = document.getElementById('nameInput');
+      const confirmEl = document.getElementById('confirmInput');
+      const name = nameEl.value.trim();
+      const confirm = confirmEl.value;
+
+      if (!name) return showError(nameEl, 'Name is required');
+      if (!confirm) return showError(confirmEl, 'Confirm your password');
+      if (password !== confirm) return showError(confirmEl, 'Passwords do not match');
+
+      const { ok, data } = await postJSON(`${API_BASE}/register/`, { name, email, password });
+      if (ok) {
+        localStorage.setItem('access', data.access);
+        localStorage.setItem('refresh', data.refresh);
+        localStorage.setItem('username', data.username);
+        alert('✅ Registration successful');
+        window.location.href = 'dashboard.html';
+      } else {
+        alert(data.error || 'Registration failed');
+      }
+    } else {
+      const { ok, data } = await postJSON(`${API_BASE}/login/`, { email, password });
+      if (ok) {
+        localStorage.setItem('access', data.access);
+        localStorage.setItem('refresh', data.refresh);
+        localStorage.setItem('username', data.username);
+        alert('✅ Login successful');
+        window.location.href = 'dashboard.html';
+      } else {
+        alert(data.error || 'Login failed');
+      }
+    }
+  });
+
+  // Xatoliklarni tozalash va ko‘rsatish
+  function clearErrors() {
+    document.querySelectorAll('.error').forEach(e => e.classList.add('hidden'));
+    document.querySelectorAll('.input-field').forEach(e => e.classList.remove('border-red-500'));
+  }
+
+  function showError(input, message) {
+    const errorText = input.parentElement.querySelector('.error');
+    input.classList.add('border-red-500');
+    if (errorText) {
+      errorText.textContent = message;
+      errorText.classList.remove('hidden');
+    } else {
+      alert(message);
+    }
+  }
+  </script>
+</body>
+</html>
