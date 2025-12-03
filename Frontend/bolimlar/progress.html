@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+      <div class="p-8">
+        <div class="max-w-7xl mx-auto">
+          
+          <!-- Stats Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-slate-600 text-sm mb-1">Total Courses</p>
+                  <p class="text-3xl font-bold text-blue-600">3</p>
+                </div>
+                <span class="text-4xl">📚</span>
+              </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-slate-600 text-sm mb-1">Completed</p>
+                  <p class="text-3xl font-bold text-green-600">2</p>
+                </div>
+                <span class="text-4xl">✅</span>
+              </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-slate-600 text-sm mb-1">Average Progress</p>
+                  <p class="text-3xl font-bold text-purple-600">70%</p>
+                </div>
+                <span class="text-4xl">📈</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Courses Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            
+            <!-- Course Card 1 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 border border-slate-200">
+              <div class="h-40 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
+                <div class="text-center">
+                  <p class="text-5xl font-bold text-white">JS</p>
+                  <p class="text-white text-sm mt-1">JavaScript</p>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-2">JavaScript Fundamentals</h3>
+                <p class="text-slate-600 text-sm mb-4">Master the basics of JavaScript with hands-on exercises and real-world projects.</p>
+                
+                <div class="mb-4">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-slate-700">Progress</span>
+                    <span class="text-sm font-bold text-blue-600">75%</span>
+                  </div>
+                  <div class="w-full bg-slate-200 rounded-full h-2.5">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2.5 rounded-full" style="width: 75%"></div>
+                  </div>
+                </div>
+                
+                <button class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium py-2.5 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-200">
+                  Continue Learning
+                </button>
+              </div>
+            </div>
+
+            <!-- Course Card 2 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 border border-slate-200">
+              <div class="h-40 bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center">
+                <div class="text-center">
+                  <p class="text-5xl font-bold text-white">⚛️</p>
+                  <p class="text-white text-sm mt-1">React</p>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-2">React Development</h3>
+                <p class="text-slate-600 text-sm mb-4">Build modern web applications using React components, hooks, and state management.</p>
+                
+                <div class="mb-4">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-slate-700">Progress</span>
+                    <span class="text-sm font-bold text-green-600">45%</span>
+                  </div>
+                  <div class="w-full bg-slate-200 rounded-full h-2.5">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-600 h-2.5 rounded-full" style="width: 45%"></div>
+                  </div>
+                </div>
+                
+                <button class="w-full bg-gradient-to-r from-green-600 to-teal-600 text-white font-medium py-2.5 rounded-lg hover:from-green-700 hover:to-teal-700 transition-all duration-200">
+                  Continue Learning
+                </button>
+              </div>
+            </div>
+
+            <!-- Course Card 3 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 border border-slate-200">
+              <div class="h-40 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                <p class="text-6xl">🐍</p>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Python Data Science</h3>
+                <p class="text-slate-600 text-sm mb-4">Analyze data, create visualizations, and build machine learning models with Python.</p>
+                
+                <div class="mb-4">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-slate-700">Progress</span>
+                    <span class="text-sm font-bold text-purple-600">90%</span>
+                  </div>
+                  <div class="w-full bg-slate-200 rounded-full h-2.5">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-600 h-2.5 rounded-full" style="width: 90%"></div>
+                  </div>
+                </div>
+                
+                <button class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium py-2.5 rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-200">
+                  Continue Learning
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Chart Section -->
+          <div class="bg-white rounded-xl shadow-md border border-slate-200 p-8">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h2 class="text-2xl font-bold text-slate-900">Learning Progress</h2>
+                <p class="text-slate-600 text-sm">Overview of your learning distribution</p>
+              </div>
+              <span class="text-4xl">📊</span>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+              <div class="relative w-[400px] h-[400px]">
+                <canvas id="progressChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <p class="text-3xl font-bold text-blue-600" id="progressValue">65%</p>
+                  <p class="text-sm text-slate-600">Completed</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-4 h-4 bg-slate-300 rounded"></div>
+                  <span class="text-slate-700">Not Started</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-4 h-4 bg-blue-500 rounded"></div>
+                  <span class="text-slate-700">In Progress</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-4 h-4 bg-green-500 rounded"></div>
+                  <span class="text-slate-700">Completed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+       <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const logoText = document.getElementById('logoText');
+      const navLabels = document.querySelectorAll('.nav-label');
+      const isCollapsed = sidebar.classList.contains('collapsed');
+
+      if (isCollapsed) {
+        // Expand sidebar
+        sidebar.classList.remove('collapsed', 'w-20');
+        sidebar.classList.add('w-64');
+        logoText.classList.remove('hidden');
+        navLabels.forEach(label => label.classList.remove('hidden'));
+      } else {
+        // Collapse sidebar
+        sidebar.classList.add('collapsed', 'w-20');
+        sidebar.classList.remove('w-64');
+        logoText.classList.add('hidden');
+        navLabels.forEach(label => label.classList.add('hidden'));
+      }
+    }
+
+    const ctx = document.getElementById('progressChart');
+    const progressChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Not Started', 'In Progress', 'Completed'],
+        datasets: [{
+          data: [10, 25, 65],
+          backgroundColor: [
+            'rgba(203, 213, 225, 0.6)',
+            'rgba(59, 130, 246, 0.8)',
+            'rgba(16, 185, 129, 0.8)'
+          ],
+          borderColor: [
+            'rgba(203, 213, 225, 1)',
+            'rgba(59, 130, 246, 1)',
+            'rgba(16, 185, 129, 1)'
+          ],
+          borderWidth: 2,
+          cutout: '60%'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              padding: 15,
+              font: { size: 13 },
+              color: '#374151'
+            }
+          },
+          tooltip: {
+            backgroundColor: '#1f2937',
+            padding: 10,
+            cornerRadius: 8,
+            titleFont: { size: 13 }
+          }
+        }
+      }
+    });
+
+    let progressValue = document.getElementById('progressValue');
+    let counter = 0;
+    let target = 65;
+    const interval = setInterval(() => {
+      if (counter >= target) {
+        clearInterval(interval);
+      } else {
+        counter++;
+        progressValue.textContent = counter + '%';
+      }
+    }, 20);
+  </script>
+
+</body>
+</html>

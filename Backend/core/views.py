@@ -4,6 +4,9 @@ from rest_framework.response import Response
 from django.contrib.auth.models import User
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework.permissions import IsAuthenticated
+from rest_framework import status
+from .models import Task
+from .serializers import TaskSerializer
 
 # Ro‘yxatdan o‘tish (register)
 @api_view(['POST'])
@@ -51,7 +54,7 @@ def login_user(request):
         return Response({'error': 'Bunday foydalanuvchi topilmadi!'}, status=400)
 
     if not user.check_password(password):
-        return Response({'error': 'Parol noto`g`ri!'}, status=400)
+        return Response({'error': 'Parol noto‘g‘ri!'}, status=400)
 
     refresh = RefreshToken.for_user(user)
     return Response({
@@ -60,13 +63,51 @@ def login_user(request):
         'refresh': str(refresh)
     })
 
-# Foydalanuvchi profilini olish (token orqali)
-@api_view(['GET'])
+
+@api_view(["POST"])
 @permission_classes([IsAuthenticated])
-def user_profile(request):
-    user = request.user
-    return Response({
-        'username': user.username,
-        'email': user.email,
-        'message': f'Welcome back, {user.username}!'
-    })
+def create_task(request):
+    serializer = TaskSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save(user=request.user)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=400)
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def list_tasks(request):
+    tasks = Task.objects.filter(user=request.user).order_by("-id")
+    serializer = TaskSerializer(tasks, many=True)
+    return Response(serializer.data)
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def get_task(request, pk):
+    try:
+        task = Task.objects.get(id=pk, user=request.user)
+    except Task.DoesNotExist:
+        return Response({"error": "Not found"}, status=404)
+    return Response(TaskSerializer(task).data)
+
+@api_view(["PUT"])
+@permission_classes([IsAuthenticated])
+def update_task(request, pk):
+    try:
+        task = Task.objects.get(id=pk, user=request.user)
+    except Task.DoesNotExist:
+        return Response({"error": "Not found"}, status=404)
+    serializer = TaskSerializer(task, data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+    return Response(serializer.errors, status=400)
+
+@api_view(["DELETE"])
+@permission_classes([IsAuthenticated])
+def delete_task(request, pk):
+    try:
+        task = Task.objects.get(id=pk, user=request.user)
+    except Task.DoesNotExist:
+        return Response({"error": "Not found"}, status=404)
+    task.delete()
+    return Response({"message": "Deleted"}, status=204)

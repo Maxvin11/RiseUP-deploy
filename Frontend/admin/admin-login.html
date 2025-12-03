@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login - Rise-Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-500 to-red-700 dark:from-red-900 dark:to-red-950">
+
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 w-full max-w-md">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Admin Panel</h1>
+      <p class="text-gray-600 dark:text-gray-300">Saytni boshqarish uchun kirish</p>
+    </div>
+
+    <form id="adminLoginForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Admin Email</label>
+        <input type="email" id="adminEmail" placeholder="admin@riseup.com"
+          class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 dark:bg-gray-700 dark:text-white" />
+        <p class="error hidden text-red-500 text-xs mt-1"></p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Parol</label>
+        <input type="password" id="adminPassword" placeholder="••••••••"
+          class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 dark:bg-gray-700 dark:text-white" />
+        <p class="error hidden text-red-500 text-xs mt-1"></p>
+      </div>
+
+      <button type="submit"
+        class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 rounded-lg transition">
+        Panelga Kirish
+      </button>
+
+      <div class="text-center text-sm text-gray-600 dark:text-gray-400">
+        <p>Demo: <strong>admin@riseup.com</strong> / <strong>admin123</strong></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('adminLoginForm');
+    const emailInput = document.getElementById('adminEmail');
+    const passwordInput = document.getElementById('adminPassword');
+
+    // Demo credentials
+    const adminEmail = 'admin@riseup.com';
+    const adminPassword = 'admin123';
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      let valid = true;
+
+      if (!email) {
+        showError(emailInput, 'Email talab qilinadi');
+        valid = false;
+      }
+
+      if (!password) {
+        showError(passwordInput, 'Parol talab qilinadi');
+        valid = false;
+      }
+
+      if (email === adminEmail && password === adminPassword) {
+        localStorage.setItem('adminLoggedIn', 'true');
+        localStorage.setItem('adminLoginTime', new Date().toISOString());
+        window.location.href = './admin-dashboard.html';
+      } else if (valid) {
+        alert('❌ Noto\'g\'ri email yoki parol!');
+      }
+    });
+
+    function showError(input, message) {
+      const errorText = input.parentElement.querySelector('.error');
+      input.classList.add('border-red-500');
+      if (errorText) {
+        errorText.textContent = message;
+        errorText.classList.remove('hidden');
+      }
+    }
+
+    function clearErrors() {
+      document.querySelectorAll('.error').forEach(e => e.classList.add('hidden'));
+      document.querySelectorAll('input').forEach(e => e.classList.remove('border-red-500'));
+    }
+  </script>
+
+</body>
+</html>

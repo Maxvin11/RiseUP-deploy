@@ -1,8 +1,15 @@
 from django.urls import path
-from .views import register_user, login_user, user_profile
+from . import views
 
 urlpatterns = [
-    path('auth/register/', register_user),
-    path('auth/login/', login_user),
-    path('user/profile/', user_profile),
+    # Auth
+    path('auth/register/', views.register_user),
+    path('auth/login/', views.login_user),
+
+    # Tasks
+    path("tasks/", views.list_tasks),
+    path("tasks/create/", views.create_task),
+    path("tasks/<int:pk>/", views.get_task),
+    path("tasks/<int:pk>/update/", views.update_task),
+    path("tasks/<int:pk>/delete/", views.delete_task),  
 ]

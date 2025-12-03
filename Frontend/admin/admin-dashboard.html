@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Rise-Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#6366f1;
+      --accent-600:#4f46e5;
+      --muted:#6b7280;
+      --bg-gradient: linear-gradient(180deg,#f8fafc 0%, #eef2ff 100%);
+      --card:#ffffff;
+      --success:#10b981;
+      --danger:#ef4444;
+    }
+
+    *{ box-sizing:border-box }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      background: var(--bg-gradient);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.92));
+      padding:18px;
+      border-radius:14px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.06);
+      border:1px solid rgba(15,23,42,0.04);
+    }
+
+    input, textarea, select{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid rgba(15,23,42,0.06);
+      font-size:14px;
+      background: white;
+      outline: none;
+      transition: box-shadow .18s ease, border-color .12s ease;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto;
+    }
+    input:focus, textarea:focus, select:focus{ box-shadow:0 8px 24px rgba(99,102,241,0.08); border-color:var(--accent-600); }
+
+    .btn{
+      padding:10px 14px;
+      border-radius:12px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease, background .12s ease;
+      display:inline-flex;align-items:center;gap:8px;
+      font-family: Inter, system-ui;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn svg{ width:16px;height:16px;opacity:.95 }
+
+    .btn-primary{ background:linear-gradient(90deg,var(--accent),var(--accent-600));color:white; box-shadow: 0 10px 30px rgba(79,70,229,0.14); }
+    .btn-primary:hover{ filter:brightness(.98); }
+
+    .btn-secondary{ background:linear-gradient(90deg,#f8fafc,#eef2ff); color:var(--accent-600); border:1px solid rgba(79,70,229,0.06); box-shadow:0 6px 18px rgba(15,23,42,0.04); }
+    .btn-secondary:hover{ transform:translateY(-1px); }
+
+    .btn-danger{ background:linear-gradient(90deg,#fee2e2,#fecaca); color: #991b1b; box-shadow:0 6px 18px rgba(239,68,68,0.06); }
+    .btn-danger:hover{ filter:brightness(.98); }
+
+    #toast{ position:fixed; right:18px; bottom:18px; padding:12px 14px; border-radius:12px; z-index:9999; box-shadow:0 8px 30px rgba(2,6,23,0.12); opacity:0; transform:translateY(8px); transition: transform .22s ease, opacity .22s ease; }
+    #toast.show{ transform: translateY(0); opacity:1 }
+    #toast.hide{ transform: translateY(8px); opacity:0 }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
+
+  <!-- Navigation Bar -->
+  <nav class="bg-red-600 dark:bg-red-800 shadow-lg sticky top-0 z-50">
+    <div class="px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center font-bold text-red-600">A</div>
+        <h1 class="text-xl font-bold text-white">Admin Panel</h1>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button id="themeToggle" class="p-2 hover:bg-red-700 rounded-full transition text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.485-11.515l-.707.707M5.636 18.364l-.707.707m13.435-2.828l-.707-.707M5.636 5.636l-.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z" />
+          </svg>
+        </button>
+        <button onclick="logout()" class="bg-red-700 hover:bg-red-800 text-white px-4 py-2 rounded-lg transition">
+          Chiqish
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-lg min-h-screen">
+      <div class="p-6 space-y-4">
+        <button onclick="switchTab('overview')" class="tab-btn w-full text-left px-4 py-2 rounded-lg bg-red-100 text-red-600 font-semibold transition" data-tab="overview">
+          📊 Umumiy ko'rinish
+        </button>
+        <button onclick="switchTab('tasks')" class="tab-btn w-full text-left px-4 py-2 rounded-lg hover:bg-gray-100 transition" data-tab="tasks">
+          ✅ Vazifalar
+        </button>
+        <button onclick="switchTab('users')" class="tab-btn w-full text-left px-4 py-2 rounded-lg hover:bg-gray-100 transition" data-tab="users">
+          👥 Foydalanuvchilar
+        </button>
+        <button onclick="switchTab('settings')" class="tab-btn w-full text-left px-4 py-2 rounded-lg hover:bg-gray-100 transition" data-tab="settings">
+          ⚙️ Sozlamalar
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+
+      <!-- Overview Tab -->
+      <div id="overview" class="tab-content">
+        <h2 class="text-3xl font-bold mb-6">Umumiy ko'rinish</h2>
+        <div class="grid grid-cols-3 gap-6 mb-8">
+          <div class="card">
+            <p style="color:var(--muted); font-size:13px">Jami Vazifalar</p>
+            <p style="font-size:28px; font-weight:700; margin-top:8px" id="totalTasks">0</p>
+          </div>
+          <div class="card">
+            <p style="color:var(--muted); font-size:13px">Yakunlangan</p>
+            <p style="font-size:28px; font-weight:700; margin-top:8px; color:var(--success)" id="completedTasks">0</p>
+          </div>
+          <div class="card">
+            <p style="color:var(--muted); font-size:13px">Orada</p>
+            <p style="font-size:28px; font-weight:700; margin-top:8px; color:#f59e0b" id="pendingTasks">0</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 12px 0; font-size:16px; font-weight:700">Oxirgi Vazifalar</h3>
+          <div id="recentTasks" style="space-y:3">
+            <p style="color:var(--muted); font-size:13px">Vazifalar yo'q</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks Tab -->
+      <div id="tasks" class="tab-content hidden">
+        <h2 style="font-size:28px; font-weight:700; margin-bottom:24px">Vazifalarni Boshqarish</h2>
+
+        <div class="card" style="margin-bottom:20px; max-width:800px">
+          <h3 style="margin:0 0 16px 0; font-size:16px; font-weight:700">Yangi Savol Qo'shish</h3>
+          <form id="adminTaskForm" onsubmit="return false;" style="space-y:12px">
+            <div style="margin-bottom:12px">
+              <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px">Savol Matni</label>
+              <textarea id="taskTitle" placeholder="Savolni kiriting..." style="resize:vertical; min-height:100px"></textarea>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-bottom:12px">
+              <div style="flex:1">
+                <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px">Savol Turi</label>
+                <select id="adminTaskType" style="width:100%">
+                  <option value="short">Qisqa javob</option>
+                  <option value="mcq">Ko'p tanlovli</option>
+                  <option value="checkbox">Checkbox</option>
+                </select>
+              </div>
+              <div style="width:170px">
+                <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px">Kategoriya</label>
+                <input type="text" id="taskCategory" placeholder="Masalan: Matematika" />
+              </div>
+            </div>
+
+            <!-- Options area for MCQ/Checkbox questions -->
+            <div id="adminOptionsArea" style="background:white; margin-bottom:12px; display:none; padding:12px; border-radius:10px; border:1px solid rgba(15,23,42,0.06)">
+              <label style="display:block; margin-bottom:8px; font-weight:600; color:#0f172a; font-size:13px">Javob Variantlari:</label>
+              <div id="adminOptionsList" style="margin-top:10px"></div>
+              <button id="adminAddOption" type="button" style="margin-top:6px; padding:10px 14px; border-radius:12px; border:1px solid rgba(99,102,241,0.06); background:linear-gradient(90deg,#f8fafc,#eef2ff); color:#4f46e5; cursor:pointer; font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:8px; font-family:Inter,sans-serif">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:16px; height:16px"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Variant Qo'shish
+              </button>
+            </div>
+
+            <!-- Short answer area -->
+            <div id="adminShortAnswerArea" style="background:white; margin-bottom:12px; display:none; padding:12px; border-radius:10px; border:1px solid rgba(15,23,42,0.06)">
+              <label style="display:block; margin-bottom:8px; font-weight:600; color:#0f172a; font-size:13px">To'g'ri Javob (Qisqa Javob Uchun):</label>
+              <input id="adminShortAnswer" type="text" placeholder="Masalan: 42 yoki 'Toshkent'" style="width:100%"/>
+            </div>
+
+            <div style="margin-bottom:12px">
+              <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px">Qaytarilish Sana (Ixtiyoriy)</label>
+              <input type="date" id="taskDeadline" />
+            </div>
+
+            <div style="display:flex; gap:10px">
+              <button type="button" class="btn btn-primary" onclick="addTask()">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Savol Qo'shish
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="clearTaskForm()">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Tozalash
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 12px 0; font-size:16px; font-weight:700">Qo'shilgan Savollar</h3>
+          <div id="tasksList" style="space-y:8px">
+            <p style="color:var(--muted); font-size:13px">Savollar yo'q</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Tab -->
+      <div id="users" class="tab-content hidden">
+        <h2 style="font-size:28px; font-weight:700; margin-bottom:24px">Foydalanuvchilarni Boshqarish</h2>
+        <div class="card">
+          <p style="color:var(--muted); font-size:13px">Foydalanuvchilar tizimi hozirda ishlab turmoqda...</p>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div id="settings" class="tab-content hidden">
+        <h2 style="font-size:28px; font-weight:700; margin-bottom:24px">Sozlamalar</h2>
+        <div class="card">
+          <h3 style="margin:0 0 12px 0; font-size:16px; font-weight:700">Sayt Sozlamalari</h3>
+          <div style="space-y:12px">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer">
+              <input type="checkbox" id="maintenanceMode" />
+              <span>Texnik xizmat rejimi (sayt oʻchiriladi)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer">
+              <input type="checkbox" id="enableRegistration" checked />
+              <span>Yangi foydalanuvchilarning ro'yxatdan o'tishiga ruxsat berish</span>
+            </label>
+            <button type="button" class="btn btn-primary" onclick="saveSettings()" style="margin-top:12px">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 5h14v14H5zM9 9h6v6H9z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Saqlash
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal for viewing and answering questions -->
+  <div id="questionModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.3); z-index:1000; backdrop-filter:blur(4px); align-items:center; justify-content:center">
+    <div style="background:white; border-radius:14px; box-shadow:0 8px 30px rgba(2,6,23,0.12); width:90%; max-width:500px; padding:20px; max-height:80vh; overflow-y:auto">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Authentication check
+    function checkAuth() {
+      if (!localStorage.getItem('adminLoggedIn')) {
+        window.location.href = 'admin-login.html';
+      }
+    }
+
+    function logout() {
+      if (confirm('Chiqishni xohlaysizmi?')) {
+        localStorage.removeItem('adminLoggedIn');
+        localStorage.removeItem('adminLoginTime');
+        window.location.href = 'admin-login.html';
+      }
+    }
+
+    // Tab switching
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-red-100', 'dark:bg-red-900', 'text-red-600', 'dark:text-red-400', 'font-semibold');
+        btn.classList.add('hover:bg-gray-100', 'dark:hover:bg-gray-700');
+      });
+
+      document.getElementById(tabName).classList.remove('hidden');
+      document.querySelector(`[data-tab="${tabName}"]`).classList.add('bg-red-100', 'dark:bg-red-900', 'text-red-600', 'dark:text-red-400', 'font-semibold');
+      document.querySelector(`[data-tab="${tabName}"]`).classList.remove('hover:bg-gray-100', 'dark:hover:bg-gray-700');
+    }
+
+    // Task Management
+    const adminTypeEl = document.getElementById("adminTaskType");
+    const adminOptionsArea = document.getElementById("adminOptionsArea");
+    const adminOptionsList = document.getElementById("adminOptionsList");
+    const adminAddOptionBtn = document.getElementById("adminAddOption");
+    const adminShortAnswerArea = document.getElementById("adminShortAnswerArea");
+    const adminShortAnswerEl = document.getElementById("adminShortAnswer");
+
+    // Handle type change for admin questions
+    adminTypeEl.addEventListener("change", () => {
+      if(adminTypeEl.value === "short") {
+        adminOptionsArea.style.display = "none";
+        adminOptionsList.innerHTML = "";
+        adminShortAnswerArea.style.display = "block";
+      } else {
+        adminOptionsArea.style.display = "block";
+        if(adminOptionsList.children.length === 0) {
+          addNewAdminOption();
+        }
+        adminShortAnswerArea.style.display = "none";
+      }
+    });
+
+    // Create option row for admin
+    function createAdminOptionRow(text = "", correct = false) {
+      const row = document.createElement("div");
+      row.style.cssText = "display: flex; gap: 8px; align-items: center; margin-bottom: 10px;";
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.placeholder = "Variant matni";
+      input.value = text;
+      input.style.cssText = "flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(15,23,42,0.06); font-size: 14px; outline: none; font-family: Inter, sans-serif;";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = correct;
+      checkbox.style.width = "18px";
+      checkbox.style.height = "18px";
+      checkbox.style.cursor = "pointer";
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "option-delete";
+      del.textContent = "O'chirish";
+      del.style.cssText = "background: #fff5f5; color: #ef4444; border: 0; padding: 8px 10px; border-radius: 10px; font-size: 13px; cursor: pointer; font-family: Inter, sans-serif;";
+      del.onclick = (e) => {
+        e.preventDefault();
+        row.remove();
+        if(adminOptionsList.children.length === 0) {
+          addNewAdminOption();
+        }
+      };
+
+      row.appendChild(input);
+      row.appendChild(checkbox);
+      row.appendChild(del);
+      return row;
+    }
+
+    function addNewAdminOption() {
+      const row = createAdminOptionRow();
+      adminOptionsList.appendChild(row);
+    }
+
+    function collectAdminOptions() {
+      const rows = [...adminOptionsList.children];
+      return rows.map(r => {
+        const inputs = r.querySelectorAll("input");
+        return {
+          text: inputs[0].value.trim(),
+          correct: inputs[1].checked,
+        };
+      }).filter(v => v.text.length > 0);
+    }
+
+    adminAddOptionBtn.onclick = (e) => {
+      e.preventDefault();
+      addNewAdminOption();
+    };
+
+    function addTask() {
+      const title = document.getElementById('taskTitle').value.trim();
+      const type = adminTypeEl.value;
+      const category = document.getElementById('taskCategory').value.trim();
+      const deadline = document.getElementById('taskDeadline').value;
+
+      if (!title) {
+        showToast("Savolni kiriting!", "error");
+        return;
+      }
+
+      if(type === "short") {
+        if(!adminShortAnswerEl.value.trim()) {
+          showToast("To'g'ri javobni kiriting!", "error");
+          return;
+        }
+      } else {
+        const options = collectAdminOptions();
+        if(options.length < 2) {
+          showToast("Kamida 2 ta variant bo'lishi kerak!", "error");
+          return;
+        }
+        const hasCorrect = options.some(o => o.correct);
+        if(!hasCorrect) {
+          showToast("Kamida bitta to'g'ri javobni belgilang!", "error");
+          return;
+        }
+      }
+
+      // Create task object for admin-created tasks (shared across all users)
+      const newTask = {
+        id: Date.now(),
+        title: title,
+        type: type,
+        category: category,
+        deadline: deadline,
+        created: new Date().toISOString(),
+        options: type === "short" ? [] : collectAdminOptions(),
+        correctShort: type === "short" ? adminShortAnswerEl.value.trim() : "",
+        isAdminTask: true  // Mark as admin-created task
+      };
+
+      // Get existing admin tasks or initialize empty array
+      const existingTasks = JSON.parse(localStorage.getItem('adminTasks') || '[]');
+      
+      // Add new task to admin tasks list (shared across all users)
+      existingTasks.push(newTask);
+      
+      // Save to localStorage with adminTasks key (shared storage)
+      localStorage.setItem('adminTasks', JSON.stringify(existingTasks));
+
+      // Clear form
+      clearTaskForm();
+
+      // Show success message with toast
+      showToast('✅ Savol muvaffaqiyatli qo\'shildi!', 'success');
+
+      // Update the display
+      renderTasks();
+      updateOverview();
+    }
+
+    function deleteAdminTask(id) {
+      if (confirm('Ushbu savolni o\'chirmoqchisiz?')) {
+        let tasks = JSON.parse(localStorage.getItem('adminTasks') || '[]');
+        tasks = tasks.filter(t => t.id !== id);
+        localStorage.setItem('adminTasks', JSON.stringify(tasks));
+        renderTasks();
+        updateOverview();
+      }
+    }
+
+    function toggleTask(id) {
+      let tasks = JSON.parse(localStorage.getItem('adminTasks') || '[]');
+      const task = tasks.find(t => t.id === id);
+      if (task) {
+        task.completed = !task.completed;
+        localStorage.setItem('adminTasks', JSON.stringify(tasks));
+        renderTasks();
+        updateOverview();
+      }
+    }
+
+    function renderTasks() {
+      const tasks = JSON.parse(localStorage.getItem('adminTasks') || '[]');
+      const tasksList = document.getElementById('tasksList');
+      const submissions = JSON.parse(localStorage.getItem('userSubmissions') || '{}');
+
+      if (tasks.length === 0) {
+        tasksList.innerHTML = '<p style="color:var(--muted); font-size:13px">Savollar yo\'q</p>';
+        return;
+      }
+
+      tasksList.innerHTML = tasks.map(task => {
+        const typeLabel = task.type === 'short' ? 'Qisqa javob' : task.type === 'mcq' ? "Ko'p tanlovli" : 'Checkbox';
+        
+        // Count submissions for this question
+        const taskSubmissions = Object.entries(submissions)
+          .filter(([key, val]) => key === String(task.id))
+          .map(([_, val]) => val);
+        const totalSubmissions = taskSubmissions.length;
+        const correctSubmissions = taskSubmissions.filter(s => s.correct).length;
+        
+        // Check deadline
+        const now = new Date().getTime();
+        const deadline = task.deadline ? new Date(task.deadline).getTime() : null;
+        const deadlinePassed = deadline && now > deadline;
+        
+        let statusLabel = '';
+        let statusStyle = '';
+        if(deadlinePassed) {
+          statusLabel = '❌ Muddat tugadi';
+          statusStyle = 'background:#fee2e2; color:#991b1b';
+        } else if(totalSubmissions === 0) {
+          statusLabel = '⏳ Kutilmoqda';
+          statusStyle = 'background:#dbeafe; color:#1e40af';
+        } else {
+          statusLabel = '✅ Bajarildi';
+          statusStyle = 'background:#dcfce7; color:#15803d';
+        }
+        
+        return `
+          <div style="padding:12px; border:1px solid rgba(15,23,42,0.06); border-radius:10px; margin-bottom:10px; background:linear-gradient(180deg,#ffffff,#fbfdff); cursor:pointer; transition:box-shadow 0.2s ease" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'" onclick="openQuestionModal(${task.id})">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px">
+              <div style="flex:1">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px">
+                  <h4 style="margin:0; font-weight:600; font-size:14px; color:#0f172a">${task.title}</h4>
+                  <span style="background:#eef2ff; color:var(--accent-600); padding:2px 8px; border-radius:6px; font-size:11px; font-weight:600">${typeLabel}</span>
+                  <span style="background:#f3f4f6; color:var(--muted); padding:2px 8px; border-radius:6px; font-size:11px; font-weight:600">${task.category || '—'}</span>
+                  <span style="${statusStyle}; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:600">${statusLabel}</span>
+                </div>
+                <div style="font-size:13px; color:var(--muted); margin-top:6px">
+                  ${task.type === 'short' 
+                    ? '📝 To\'g\'ri javob: <strong>' + task.correctShort + '</strong>'
+                    : '📋 Variantlar: <strong>' + task.options.length + ' ta</strong>'
+                  }
+                </div>
+                <div style="display:flex; gap:12px; font-size:12px; color:var(--muted); margin-top:6px">
+                  ${task.deadline ? '<span>📅 ' + new Date(task.deadline).toLocaleDateString('uz-UZ') + '</span>' : ''}
+                  <span>📊 Javoblar: <strong>${totalSubmissions}</strong></span>
+                  <span>✅ To'g'ri: <strong style="color:#10b981">${correctSubmissions}</strong></span>
+                </div>
+              </div>
+              <button onclick="deleteAdminTask(${task.id}); event.stopPropagation()" class="btn btn-danger" style="padding:6px 10px; font-size:12px">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18M8 6v12a2 2 0 002 2h4a2 2 0 002-2V6M10 6V4a2 2 0 012-2h0a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                O'chirish
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function clearTaskForm() {
+      document.getElementById('taskTitle').value = '';
+      document.getElementById('taskCategory').value = '';
+      document.getElementById('taskDeadline').value = '';
+      adminOptionsList.innerHTML = '';
+      adminShortAnswerEl.value = '';
+      adminTypeEl.dispatchEvent(new Event('change'));
+      document.getElementById('taskTitle').focus();
+    }
+
+    function showToast(text, type = 'success') {
+      let toastEl = document.getElementById('toast');
+      if (!toastEl) {
+        toastEl = document.createElement('div');
+        toastEl.id = 'toast';
+        toastEl.className = 'hide';
+        document.body.appendChild(toastEl);
+      }
+      
+      toastEl.textContent = text;
+      if (type === 'success') {
+        toastEl.style.background = '#ecfdf5';
+        toastEl.style.color = '#065f46';
+        toastEl.style.border = '1px solid #10b981';
+      } else {
+        toastEl.style.background = '#fff1f2';
+        toastEl.style.color = '#7f1d1d';
+        toastEl.style.border = '1px solid #ef4444';
+      }
+      
+      toastEl.classList.remove('hide');
+      toastEl.classList.add('show');
+      clearTimeout(toastEl._hideTimer);
+      toastEl._hideTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+        toastEl.classList.add('hide');
+      }, 2600);
+    }
+
+    function updateOverview() {
+      const tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+      const completed = tasks.filter(t => t.completed).length;
+      const pending = tasks.filter(t => !t.completed).length;
+
+      document.getElementById('totalTasks').textContent = tasks.length;
+      document.getElementById('completedTasks').textContent = completed;
+      document.getElementById('pendingTasks').textContent = pending;
+
+      const recentTasks = document.getElementById('recentTasks');
+      if (tasks.length === 0) {
+        recentTasks.innerHTML = '<p class="text-gray-500">Vazifalar yo\'q</p>';
+        return;
+      }
+
+      recentTasks.innerHTML = tasks.slice(-5).reverse().map(task => `
+        <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+          <div>
+            <p class="font-semibold">${task.title}</p>
+            <p class="text-sm text-gray-500">${task.category}</p>
+          </div>
+          <span class="text-xs ${task.completed ? 'text-green-600 bg-green-100 dark:bg-green-900' : 'text-yellow-600 bg-yellow-100 dark:bg-yellow-900'} px-3 py-1 rounded-full">
+            ${task.completed ? '✅ Yakunlangan' : '⏳ Orada'}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function saveSettings() {
+      const maintenanceMode = document.getElementById('maintenanceMode').checked;
+      const enableRegistration = document.getElementById('enableRegistration').checked;
+
+      localStorage.setItem('maintenanceMode', maintenanceMode);
+      localStorage.setItem('enableRegistration', enableRegistration);
+
+      alert('✅ Sozlamalar saqlandi!');
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function openQuestionModal(id) {
+      const tasks = JSON.parse(localStorage.getItem('adminTasks') || '[]');
+      const q = tasks.find(x => x.id === id);
+      if(!q) return;
+
+      const modal = document.getElementById('questionModal');
+      const content = document.getElementById('modalContent');
+
+      let html = `<div style="padding:10px;">`;
+      html += `<h4 style="margin:0 0 8px 0; color:#0f172a; font-weight:700;">${escapeHtml(q.title)}</h4>`;
+      html += `<div style="color:#6b7280; font-size:13px; margin-bottom:12px;">Turi: ${q.type === 'short' ? 'Qisqa javob' : q.type === 'mcq' ? "Ko'p tanlovli" : 'Checkbox'} • Kategoriya: ${escapeHtml(q.category || '—')}</div>`;
+
+      if(q.type === 'short') {
+        html += `<div><textarea id='answerInput' placeholder='Javobni yozing...' style='width:100%; min-height:90px; padding:8px; border-radius:8px; border:1px solid #e5e7eb; font-family:Inter, sans-serif;'></textarea></div>`;
+      } else if(q.type === 'mcq') {
+        html += `<div id='answerChoices' style='margin-bottom:12px;'></div>`;
+      } else if(q.type === 'checkbox') {
+        html += `<div id='answerChoices' style='margin-bottom:12px;'></div>`;
+      }
+
+      html += `<div style='margin-top:12px; display:flex; gap:8px;'>`;
+      html += `<button id='checkBtn' style='padding:8px 12px; border-radius:8px; border:0; background:linear-gradient(90deg,#6366f1,#4f46e5); color:white; cursor:pointer; font-weight:600; font-size:13px; font-family:Inter, sans-serif;'>Tekshirish</button>`;
+      html += `<button id='backBtn' style='padding:8px 12px; border-radius:8px; border:1px solid #e5e7eb; background:white; cursor:pointer; font-weight:600; font-size:13px; font-family:Inter, sans-serif;'>Yopish</button>`;
+      html += `</div>`;
+
+      html += `<div id='resultBox' style='margin-top:12px; display:none; padding:10px; border-radius:8px;'></div>`;
+      html += `</div>`;
+
+      content.innerHTML = html;
+      modal.style.display = 'flex';
+
+      if(q.type === 'mcq' || q.type === 'checkbox') {
+        const choicesEl = document.getElementById('answerChoices');
+        choicesEl.innerHTML = q.options.map((opt, idx) => {
+          if(q.type === 'mcq') {
+            return `<label style='display:block; margin-bottom:6px; cursor:pointer;'><input type='radio' name='ans' value='${idx}' style='margin-right:8px;'/> ${escapeHtml(opt.text)}</label>`;
+          } else {
+            return `<label style='display:block; margin-bottom:6px; cursor:pointer;'><input type='checkbox' name='ans' value='${idx}' style='margin-right:8px;'/> ${escapeHtml(opt.text)}</label>`;
+          }
+        }).join('');
+      }
+
+      document.getElementById('backBtn').onclick = () => {
+        modal.style.display = 'none';
+      };
+
+      document.getElementById('checkBtn').onclick = () => {
+        const resultBox = document.getElementById('resultBox');
+        let correct = false;
+
+        if(q.type === 'short') {
+          const user = (document.getElementById('answerInput').value || '').trim().toLowerCase();
+          const expect = (q.correctShort || '').trim().toLowerCase();
+          correct = expect.length > 0 && user === expect;
+        } else if(q.type === 'mcq') {
+          const sel = document.querySelector('input[name="ans"]:checked');
+          if(sel) {
+            const idx = Number(sel.value);
+            correct = !!(q.options[idx] && q.options[idx].correct);
+          }
+        } else if(q.type === 'checkbox') {
+          const sels = [...document.querySelectorAll('input[name="ans"]:checked')].map(i=>Number(i.value));
+          const correctIdx = q.options.map((o,i)=> o.correct ? i : -1).filter(i=>i>=0);
+          correct = sels.length === correctIdx.length && sels.every(s => correctIdx.includes(s));
+        }
+
+        resultBox.style.display = 'block';
+        if(correct) {
+          resultBox.style.background = '#ecfdf5';
+          resultBox.style.border = '1px solid #10b981';
+          resultBox.innerHTML = '<div style="color:#065f46; font-weight:700;">✅ To\'g\'ri javob</div>';
+        } else {
+          resultBox.style.background = '#fff1f2';
+          resultBox.style.border = '1px solid #ef4444';
+          let resp = '<div style="color:#7f1d1d; font-weight:700;">❌ Noto\'g\'ri javob</div>';
+          if(q.type === 'short') {
+            resp += `<div style='margin-top:6px; color:#521c0e; font-size:13px;'>To\'g\'ri javob: <strong>${escapeHtml(q.correctShort || '—')}</strong></div>`;
+          } else {
+            const correctTexts = q.options.filter(o=>o.correct).map(o=>o.text).join(', ');
+            resp += `<div style='margin-top:6px; color:#521c0e; font-size:13px;'>To\'g\'ri variantlar: <strong>${escapeHtml(correctTexts || '—')}</strong></div>`;
+          }
+          resultBox.innerHTML = resp;
+        }
+      };
+    }
+
+    // Theme toggle
+    const body = document.getElementById('body');
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('adminTheme') || 'light';
+
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        body.classList.add('dark');
+        localStorage.setItem('adminTheme', 'dark');
+      } else {
+        body.classList.remove('dark');
+        localStorage.setItem('adminTheme', 'light');
+      }
+    }
+
+    themeToggle.addEventListener('click', () => { 
+      const currentTheme = body.classList.contains('dark') ? 'light' : 'dark';
+      setTheme(currentTheme);
+    });
+
+    // Initialize
+    checkAuth();
+    setTheme(savedTheme);
+    adminTypeEl.dispatchEvent(new Event('change'));
+    renderTasks();
+    updateOverview();
+  </script>
+
+</body>
+</html>

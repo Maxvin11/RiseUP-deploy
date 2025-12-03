@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Course Dashboard - LearnTrack</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
+  <div class="flex h-screen">
+    
+    <!-- Sidebar ko'rinish shartiga bog'langan -->
+    <aside id="sidebar" class="w-64 bg-white shadow-lg border-r border-slate-200 flex flex-col transition-all duration-300 ease-in-out flex-shrink-0 hidden" data-hidden-on-home="true">
+      
+      <!-- Sidebar Header -->
+      <div class="p-6 border-b border-slate-200">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+              <img class="text-white font-bold text-lg rounded-lg" src="rasmlar/darkrise.png" alt="">
+          </div>
+            <div id="logoText" class="whitespace-nowrap transition-opacity duration-300 opacity-100">
+              <h1 id="welcomeText" class="text-lg font-bold text-slate-900">LearnHub</h1>
+              <p id="logoSub" class="text-lg text-slate-500 ">Learning Platform</p>
+            </div>
+          </div>
+          <button id="toggleBtn" onclick="toggleSidebar()" class="p-2 hover:bg-slate-100 rounded-lg transition-colors flex-shrink-0">
+            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+        <!-- Home tugmasi window.location.href bilan ishlaydi, browser history saqlanadi -->
+        <a onclick="navigateToHome()" class="cursor-pointer flex items-center gap-3 px-4 py-3 text-slate-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all">
+          <span class="text-xl">🏠</span>
+          <span class="nav-label">Home</span>
+        </a>
+
+        <!-- Tasks tugmasi to'g'ri URL bilan ishlaydi -->
+        <a onclick="navigateToPage('bolimlar/task.html')" class="cursor-pointer flex items-center gap-3 px-4 py-3 text-slate-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all">
+          <span class="text-xl">📖</span>
+          <span class="nav-label">My Tasks</span>
+        </a>
+
+        <a href="bolimlar/progress.html" target="contentFrame" class="flex items-center gap-3 px-4 py-3 text-slate-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all">
+          <span class="text-xl">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+
+        <!-- Statistics tugmasi to'g'ri URL bilan ishlaydi -->
+        <a onclick="navigateToPage('bolimlar/statistic.html')" class="cursor-pointer flex items-center gap-3 px-4 py-3 text-slate-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18" />
+            <path d="M8 13h3v5H8zM13 9h3v9h-3zM18 5h3v13h-3z" />
+          </svg>
+          <span class="nav-label">Statistics</span>
+        </a>
+
+        <a href="bolimlar/settings.html" target="contentFrame" class="flex items-center gap-3 px-4 py-3 text-slate-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all">
+          <span class="text-xl">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+
+      <!-- Footer -->
+      <div class="p-4 border-t border-slate-200">
+       <a onclick="logoutUser()" class="cursor-pointer flex items-center gap-3 px-4 py-3 text-slate-700 rounded-lg hover:bg-red-50 hover:text-red-600 transition-all">
+  <span class="text-xl">🚪</span>
+  <span class="nav-label">Logout</span>
+</a>
+
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-auto">
+      <iframe name="contentFrame" src="bolimlar/progress.html" class="w-full h-screen border-none"></iframe>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const page = urlParams.get('page');
+      const contentFrame = document.querySelector('iframe[name="contentFrame"]');
+      const sidebar = document.getElementById('sidebar');
+      
+      if (page === 'task') {
+        contentFrame.src = "bolimlar/task.html";
+        sidebar.classList.remove('hidden');
+      } else if (page === 'statistic') {
+        contentFrame.src = "bolimlar/statistic.html";
+        sidebar.classList.remove('hidden');
+      }
+      // set welcome name from localStorage (if available)
+      if (typeof setWelcomeName === 'function') setWelcomeName();
+    });
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const logoText = document.getElementById('logoText');
+      const navLabels = document.querySelectorAll('.nav-label');
+      const isCollapsed = sidebar.classList.contains('collapsed');
+
+      if (isCollapsed) {
+        sidebar.classList.remove('collapsed', 'w-20');
+        sidebar.classList.add('w-64');
+        logoText.classList.remove('hidden');
+        navLabels.forEach(l => l.classList.remove('hidden'));
+      } else {
+        sidebar.classList.add('collapsed', 'w-20');
+        sidebar.classList.remove('w-64');
+        logoText.classList.add('hidden');
+        navLabels.forEach(l => l.classList.add('hidden'));
+      }
+    }
+
+    function navigateToPage(page) {
+      const sidebar = document.getElementById('sidebar');
+      const contentFrame = document.querySelector('iframe[name="contentFrame"]');
+      
+      sidebar.classList.remove('hidden');
+      contentFrame.src = page;
+    }
+
+    function navigateToHome() {
+      window.location.href = 'main.html';
+    }
+
+    // Display dynamic welcome text using stored username/email
+    function setWelcomeName() {
+      const welcomeEl = document.getElementById('welcomeText');
+      if (!welcomeEl) return;
+
+      const keys = ['username','user','name','displayName','display_name','email','adminEmail'];
+      let found = null;
+      for (const k of keys) {
+        const v = localStorage.getItem(k);
+        if (v) { found = v; break; }
+      }
+
+      if (found) {
+        // if it's an email, take left part before @
+        const name = found.includes('@') ? found.split('@')[0] : found;
+        // Capitalize first letter
+        const pretty = name.charAt(0).toUpperCase() + name.slice(1);
+        // Show 'Welcome' as main title and username as subtitle (on next line)
+        welcomeEl.textContent = 'Welcome';
+        const sub = document.getElementById('logoSub');
+        if (sub) sub.textContent = pretty;
+      } else {
+        // fallback to original labels
+        welcomeEl.textContent = 'LearnHub';
+        const sub = document.getElementById('logoSub');
+        if (sub) sub.textContent = 'Learning Platform';
+      }
+    }
+
+    document.querySelector('iframe[name="contentFrame"]').addEventListener('load', function() {
+      const sidebar = document.getElementById('sidebar');
+      const currentSrc = this.src;
+      
+      if (currentSrc.includes('progress.html') || currentSrc.includes('task.html') || currentSrc.includes('statistic.html')) {
+        sidebar.classList.remove('hidden');
+      }
+    });
+    function logoutUser() {
+  localStorage.removeItem('access');
+  localStorage.removeItem('refresh');
+  localStorage.removeItem('username');
+  localStorage.removeItem('email');
+  localStorage.removeItem('user');
+  localStorage.removeItem('name');
+
+  alert("You have been logged out.");
+
+  
+  window.location.href = "login.html";   
+}
+
+  </script>
+</body>
+</html>

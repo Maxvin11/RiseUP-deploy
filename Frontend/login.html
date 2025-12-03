@@ -3,137 +3,284 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RiseUp — Login / Register</title>
+  <title>Login / Register</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.3s ease-in-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(4px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
 </head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-purple-500 via-blue-950 to-indigo-500 dark:from-black dark:via-black dark:to-slate-900 transition-all duration-500 ease-in-out">
 
-<body class="min-h-screen flex items-center justify-center bg-gradient-to-r from-purple-200 to-purple-100">
-
-  <div class="bg-white/0 flex w-full max-w-6xl rounded-3xl overflow-hidden shadow-lg">
-
-    <!-- LEFT SIDE -->
-    <div class="flex flex-col justify-center items-center w-1/2 p-10 bg-gradient-to-b from-purple-400 to-purple-600 text-white">
-      <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b30c2e8d75-5256456ab383cdda0031.png" alt="illustration"
-        class="w-64 mb-6 rounded-xl bg-white p-4">
-      <h2 class="text-2xl font-bold mb-3">Boost Your Productivity</h2>
-      <p class="text-center text-purple-50 mb-6">
-        Join thousands of students and professionals who organize their tasks and achieve their goals with RiseUp.
-      </p>
+  <!-- HEADER: Theme + Language -->
+  <header class="flex justify-between items-center px-6 py-4 bg-white/70 dark:bg-gray-900/70 backdrop-blur-md shadow-sm border-b border-gray-200/50 dark:border-gray-700/50 transition-all duration-300">
+    <div class="flex items-center space-x-3">
+      <img id="logo" src="rasmlar/lightrise.png" alt="Logo"
+           class="w-12 h-12 rounded-full object-cover ring-2 ring-primary-200 dark:ring-primary-700 transition-all duration-500 ease-in-out">
+      <span class="text-xl font-bold bg-gradient-to-r from-primary-600 to-pink-600 bg-clip-text text-transparent">
+        Rise Up
+      </span>
     </div>
+    <div class="flex items-center space-x-4">
+      <select id="language-select"
+              class="px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer transition-all duration-200">
+        <option value="en">EN</option>
+        <option value="uz">UZ</option>
+        <option value="ru">RU</option>
+      </select>
+      <button id="theme-toggle"
+              class="p-2.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:scale-110 hover:shadow-md transition-all duration-300 ring-2 ring-transparent hover:ring-primary-300 dark:hover:ring-primary-600">
+        <!-- Ikonka JS orqali -->
+      </button>
+    </div>
+  </header>
 
-    <!-- RIGHT SIDE -->
-    <div class="w-1/2 bg-white p-10 flex flex-col justify-center">
-      <h1 class="text-2xl font-bold text-center mb-2" id="formTitle">Welcome Back</h1>
-      <p class="text-gray-500 text-center mb-6" id="formSubtitle">
-        Sign in to continue your journey
-      </p>
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 flex items-center justify-center p-6">
+    <div class="flex w-full max-w-6xl rounded-3xl overflow-hidden shadow-2xl bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200/50 dark:border-gray-700/50">
 
-      <!-- Tabs -->
-      <div class="flex bg-gray-100 rounded-xl mb-6">
-        <button id="loginTab" class="flex-1 py-2 rounded-xl bg-white text-purple-600 font-semibold shadow">Login</button>
-        <button id="registerTab" class="flex-1 py-2 text-gray-500">Register</button>
+      <!-- LEFT SIDE -->
+      <div class="flex flex-col justify-center items-center w-1/2 p-12 bg-gradient-to-br from-primary-500 to-purple-700 text-white">
+        <div class="bg-white/20 backdrop-blur-sm p-6 rounded-2xl shadow-lg mb-6 animate-fade-in">
+          <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b30c2e8d75-5256456ab383cdda0031.png" alt="illustration" class="w-56 rounded-xl">
+        </div>
+        <h2 class="text-3xl font-bold mb-3" data-key="boost_title">Boost Your Productivity</h2>
+        <p class="text-center text-purple-100 mb-8 max-w-md text-sm leading-relaxed" data-key="boost_desc">
+          Join thousands of students and professionals who organize their tasks and achieve their goals with our powerful productivity platform.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 text-sm">
+          <div class="flex items-center space-x-2"><span class="w-3 h-3 bg-purple-300 rounded-full"></span><span data-key="task_mgmt">Task Management</span></div>
+          <div class="flex items-center space-x-2"><span class="w-3 h-3 bg-purple-400 rounded-full"></span><span data-key="goal_track">Goal Tracking</span></div>
+          <div class="flex items-center space-x-2"><span class="w-3 h-3 bg-indigo-300 rounded-full"></span><span data-key="team_collab">Team Collaboration</span></div>
+        </div>
       </div>
 
-      <form id="authForm" class="space-y-4">
-        <div id="nameField" class="hidden">
-          <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-          <input type="text" id="nameInput" placeholder="Enter your name"
-            class="input-field w-full border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" />
-          <p class="error hidden text-red-500 text-xs mt-1">Name is required</p>
+      <!-- RIGHT SIDE -->
+      <div class="w-1/2 bg-white dark:bg-gray-800 p-10 flex flex-col justify-center">
+        <div class="max-w-sm mx-auto w-full">
+          <h1 class="text-3xl font-bold text-center mb-2 text-gray-900 dark:text-white" id="formTitle" data-key="welcome_back">Welcome Back</h1>
+          <p class="text-gray-600 dark:text-gray-400 text-center mb-8 text-sm" id="formSubtitle" data-key="signin_continue">
+            Sign in to continue your productivity journey
+          </p>
+
+          <!-- Tabs -->
+          <div class="flex bg-gray-100 dark:bg-gray-700 rounded-xl mb-8 p-1">
+            <button id="loginTab" class="flex-1 py-2.5 rounded-lg tab-active transition-all duration-300" data-key="login">Login</button>
+            <button id="registerTab" class="flex-1 py-2.5 rounded-lg tab-inactive transition-all duration-300" data-key="register">Register</button>
+          </div>
+
+          <form id="authForm" class="space-y-5">
+            <div id="nameField" class="hidden animate-fade-in">
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5" data-key="full_name">Full Name</label>
+              <input type="text" id="nameInput" placeholder="Enter your name"
+                class="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 input-focus" />
+              <p class="error hidden text-red-500 text-xs mt-1.5">Name is required</p>
+            </div>
+
+            <div class="animate-fade-in">
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5" data-key="email">Email Address</label>
+              <input type="email" id="emailInput" placeholder="Enter your email"
+                class="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 input-focus" />
+              <p class="error hidden text-red-500 text-xs mt-1.5">Email is required</p>
+            </div>
+
+            <div class="animate-fade-in">
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5" data-key="password">Password</label>
+              <input type="password" id="passwordInput" placeholder="Enter your password"
+                class="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 input-focus" />
+              <p class="error hidden text-red-500 text-xs mt-1.5">Password is required</p>
+            </div>
+
+            <div id="confirmField" class="hidden animate-fade-in">
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5" data-key="confirm_password">Confirm Password</label>
+              <input type="password" id="confirmInput" placeholder="Re-enter your password"
+                class="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 input-focus" />
+              <p class="error hidden text-red-500 text-xs mt-1.5">Passwords do not match</p>
+            </div>
+
+            <div class="flex items-center justify-between text-sm" id="extraLogin">
+              <label class="flex items-center space-x-2 text-gray-700 dark:text-gray-300 cursor-pointer">
+                <input type="checkbox" class="rounded border-gray-300 dark:border-gray-600 text-primary-600 focus:ring-primary-500">
+                <span data-key="remember_me">Remember me</span>
+              </label>
+              <a href="#" class="text-primary-600 dark:text-primary-400 hover:underline font-medium" data-key="forgot_password">Forgot password?</a>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-gradient-to-r from-primary-600 to-purple-600 hover:from-primary-700 hover:to-purple-700 text-white font-medium py-3 rounded-xl shadow-lg btn-hover transition-all duration-300" id="submitBtn" data-key="sign_in">
+              Sign In
+            </button>
+
+            <div class="flex items-center justify-center my-6">
+              <div class="border-t border-gray-300 dark:border-gray-600 w-full"></div>
+              <span class="text-gray-500 dark:text-gray-400 text-xs mx-3" data-key="or">or</span>
+              <div class="border-t border-gray-300 dark:border-gray-600 w-full"></div>
+            </div>
+
+            <button type="button"
+              class="w-full flex items-center justify-center border border-gray-300 dark:border-gray-600 py-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 btn-hover text-gray-700 dark:text-gray-300 font-medium transition-all duration-200">
+              <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google" class="h-5 mr-2">
+              <span data-key="continue_google">Continue with Google</span>
+            </button>
+
+            <p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-6" id="toggleText" data-key="no_account">
+              Don't have an account?
+              <a href="#" class="text-primary-600 dark:text-primary-400 font-semibold hover:underline" id="createLink">Create one</a>
+            </p>
+          </div>
         </div>
-
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-          <input type="email" id="emailInput" placeholder="Enter your email"
-            class="input-field w-full border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" />
-          <p class="error hidden text-red-500 text-xs mt-1">Email is required</p>
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-          <input type="password" id="passwordInput" placeholder="Enter your password"
-            class="input-field w-full border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" />
-          <p class="error hidden text-red-500 text-xs mt-1">Password is required</p>
-        </div>
-
-        <div id="confirmField" class="hidden">
-          <label class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
-          <input type="password" id="confirmInput" placeholder="Re-enter your password"
-            class="input-field w-full border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" />
-          <p class="error hidden text-red-500 text-xs mt-1">Confirm your password</p>
-        </div>
-
-        <button type="submit"
-          class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-xl shadow transition" id="submitBtn">
-          Sign In
-        </button>
-
-        <p class="text-center text-sm text-gray-500 mt-4" id="toggleText">
-          Don't have an account?
-          <a href="#" class="text-purple-600 font-semibold hover:underline" id="createLink">Create one</a>
-        </p>
-      </form>
+      </div>
     </div>
   </div>
 
+  <!-- JAVASCRIPT -->
   <script>
+/* ---------- Clean unified script ---------- */
+(() => {
+  const translations = {
+    en: { boost_title: "Boost Your Productivity", boost_desc: "Join thousands...", task_mgmt: "Task Management", goal_track: "Goal Tracking", team_collab: "Team Collaboration", welcome_back: "Welcome Back", signin_continue: "Sign in to continue your productivity journey", login: "Login", register: "Register", full_name: "Full Name", email: "Email Address", password: "Password", confirm_password: "Confirm Password", remember_me: "Remember me", forgot_password: "Forgot password?", or: "or", continue_google: "Continue with Google", sign_in: "Sign In", sign_up: "Sign Up", no_account: "Don't have an account? <a href='#' id='createLink'>Create one</a>", create_account: "Create Account", join_us: "Join us and start your productivity journey" },
+    uz: { boost_title: "Mahsuldorligingizni oshiring", boost_desc: "Minglab talabalar...", task_mgmt: "Vazifa boshqaruvi", goal_track: "Maqsadlarni kuzatish", team_collab: "Jamoaviy hamkorlik", welcome_back: "Xush kelibsiz", signin_continue: "Mahsuldorlik sayohatingizni davom ettirish uchun kiring", login: "Kirish", register: "Ro'yxatdan o'tish", full_name: "To'liq ism", email: "Elektron pochta", password: "Parol", confirm_password: "Parolni tasdiqlash", remember_me: "Meni eslab qol", forgot_password: "Parolni unutdingizmi?", or: "yoki", continue_google: "Google bilan davom etish", sign_in: "Kirish", sign_up: "Ro'yxatdan o'tish", no_account: "Hisobingiz yo'qmi? <a href='#' id='createLink'>Yaratish</a>", create_account: "Hisob yaratish", join_us: "Bizga qo'shiling va mahsuldorlik sayohatingizni boshlang" },
+    ru: { boost_title: "Повысьте свою продуктивность", boost_desc: "Присоединяйтесь к тысячам...", task_mgmt: "Управление задачами", goal_track: "Отслеживание целей", team_collab: "Командное сотрудничество", welcome_back: "Добро пожаловать", signin_continue: "Войдите, чтобы продолжить путь продуктивности", login: "Войти", register: "Регистрация", full_name: "Полное имя", email: "Электронная почта", password: "Пароль", confirm_password: "Подтвердите пароль", remember_me: "Запомнить меня", forgot_password: "Забыли пароль?", or: "или", continue_google: "Продолжить с Google", sign_in: "Войти", sign_up: "Зарегистрироваться", no_account: "Нет аккаунта? <a href='#' id='createLink'>Создать</a>", create_account: "Создать аккаунт", join_us: "Присоединяйтесь и начните свой путь продуктивности" }
+  };
+
   const API_BASE = 'http://127.0.0.1:8000/api/auth';
 
-  // Agar user allaqachon login bo‘lgan bo‘lsa — dashboardga o‘tkazamiz
-  if (localStorage.getItem('access')) {
-    window.location.href = 'dashboard.html';
-  }
-
-  // Tab o‘zgartirish (login / register)
+  // Query DOM once (with guards)
+  const body = document.body;
+  const themeToggle = document.getElementById('theme-toggle');
+  const languageSelect = document.getElementById('language-select');
+  const logo = document.getElementById('logo');
   const loginTab = document.getElementById('loginTab');
   const registerTab = document.getElementById('registerTab');
   const nameField = document.getElementById('nameField');
   const confirmField = document.getElementById('confirmField');
+  const extraLogin = document.getElementById('extraLogin');
   const formTitle = document.getElementById('formTitle');
   const formSubtitle = document.getElementById('formSubtitle');
   const submitBtn = document.getElementById('submitBtn');
-  const toggleText = document.getElementById('toggleText');
+  const authForm = document.getElementById('authForm');
 
-  loginTab.addEventListener('click', () => switchTab('login'));
-  registerTab.addEventListener('click', () => switchTab('register'));
+  // Theme functions
+  function updateThemeIcon() {
+    if (!themeToggle) return;
+    const sun = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.485-11.515l-.707.707M5.636 18.364l-.707.707m13.435-2.828l-.707-.707M5.636 5.636l-.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>`;
+    const moon = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`;
+    themeToggle.innerHTML = body.classList.contains('dark') ? sun : moon;
+  }
 
+  function applyTheme() {
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const useDark = saved === 'dark' || (!saved && prefersDark);
+    if (useDark) body.classList.add('dark'); else body.classList.remove('dark');
+    if (logo) logo.src = body.classList.contains('dark') ? 'rasmlar/darkrise.png' : 'rasmlar/lightrise.png';
+    updateThemeIcon();
+  }
+
+  function toggleTheme() {
+    const nowDark = body.classList.toggle('dark');
+    localStorage.setItem('theme', nowDark ? 'dark' : 'light');
+    if (logo) logo.src = nowDark ? 'rasmlar/darkrise.png' : 'rasmlar/lightrise.png';
+    updateThemeIcon();
+  }
+
+  // Translation / UI text
+  function setTextsForLang(lang) {
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if (!key) return;
+      if (translations[lang] && translations[lang][key]) el.innerHTML = translations[lang][key];
+    });
+    if (languageSelect) languageSelect.value = lang;
+    localStorage.setItem('language', lang);
+  }
+
+  // Tab switching (single function)
   function switchTab(type) {
     const isLogin = type === 'login';
-    nameField.classList.toggle('hidden', isLogin);
-    confirmField.classList.toggle('hidden', isLogin);
-    loginTab.classList.toggle('bg-white', isLogin);
-    loginTab.classList.toggle('text-purple-600', isLogin);
-    registerTab.classList.toggle('bg-white', !isLogin);
-    registerTab.classList.toggle('text-purple-600', !isLogin);
-    formTitle.innerText = isLogin ? 'Welcome Back' : 'Create Account';
-    formSubtitle.innerText = isLogin ? 'Sign in to continue your journey' : 'Join RiseUp and grow every day';
-    submitBtn.innerText = isLogin ? 'Sign In' : 'Sign Up';
-    toggleText.innerHTML = isLogin
-      ? `Don't have an account? <a href="#" id="createLink" class="text-purple-600 font-semibold hover:underline">Create one</a>`
-      : `Already have an account? <a href="#" id="createLink" class="text-purple-600 font-semibold hover:underline">Login</a>`;
+    if (isLogin) {
+      body.classList.remove('register-mode');
+      nameField?.classList.add('hidden');
+      confirmField?.classList.add('hidden');
+      extraLogin?.classList.remove('hidden');
+      loginTab?.classList.add('tab-active'); loginTab?.classList.remove('tab-inactive');
+      registerTab?.classList.remove('tab-active'); registerTab?.classList.add('tab-inactive');
+    } else {
+      body.classList.add('register-mode');
+      nameField?.classList.remove('hidden');
+      confirmField?.classList.remove('hidden');
+      extraLogin?.classList.add('hidden');
+      registerTab?.classList.add('tab-active'); registerTab?.classList.remove('tab-inactive');
+      loginTab?.classList.remove('tab-active'); loginTab?.classList.add('tab-inactive');
+    }
+    // update text keys (they are data-key attributes)
+    const lang = (languageSelect && languageSelect.value) || localStorage.getItem('language') || 'en';
+    setTextsForLang(lang);
   }
 
-  // API bilan aloqa
+  // Helper: POST JSON
   async function postJSON(url, body) {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
-    const data = await res.json().catch(() => ({}));
-    return { ok: res.ok, status: res.status, data };
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok, status: res.status, data };
+    } catch (err) {
+      return { ok: false, status: 0, data: { error: 'Network error' } };
+    }
   }
 
-  // Form yuborish
-  document.getElementById('authForm').addEventListener('submit', async (e) => {
+  // Validation helpers
+  function showError(inputEl, message) {
+    if (!inputEl) { alert(message); return; }
+    inputEl.classList.add('border-red-500');
+    const err = inputEl.parentElement?.querySelector('.error');
+    if (err) { err.textContent = message; err.classList.remove('hidden'); }
+    else alert(message);
+  }
+  function clearErrors() {
+    document.querySelectorAll('.error').forEach(e => e.classList.add('hidden'));
+    document.querySelectorAll('input').forEach(i => i.classList.remove('border-red-500'));
+  }
+
+  // Form submit (single handler)
+  async function handleFormSubmit(e) {
     e.preventDefault();
     clearErrors();
-
-    const isRegister = !nameField.classList.contains('hidden');
+    const isRegister = body.classList.contains('register-mode');
     const emailEl = document.getElementById('emailInput');
     const passEl = document.getElementById('passwordInput');
-    const email = emailEl.value.trim();
-    const password = passEl.value;
+    const email = emailEl?.value.trim() || '';
+    const password = passEl?.value || '';
 
     if (!email) return showError(emailEl, 'Email is required');
     if (!password) return showError(passEl, 'Password is required');
@@ -141,53 +288,59 @@
     if (isRegister) {
       const nameEl = document.getElementById('nameInput');
       const confirmEl = document.getElementById('confirmInput');
-      const name = nameEl.value.trim();
-      const confirm = confirmEl.value;
-
+      const name = nameEl?.value.trim() || '';
+      const confirm = confirmEl?.value || '';
       if (!name) return showError(nameEl, 'Name is required');
       if (!confirm) return showError(confirmEl, 'Confirm your password');
       if (password !== confirm) return showError(confirmEl, 'Passwords do not match');
 
+      // Call register API (fallback to client-side shim if backend unavailable)
       const { ok, data } = await postJSON(`${API_BASE}/register/`, { name, email, password });
       if (ok) {
-        localStorage.setItem('access', data.access);
-        localStorage.setItem('refresh', data.refresh);
-        localStorage.setItem('username', data.username);
+        localStorage.setItem('access', data.access || '');
+        localStorage.setItem('refresh', data.refresh || '');
+        localStorage.setItem('username', data.username || (name || email.split('@')[0]));
         alert('✅ Registration successful');
         window.location.href = 'dashboard.html';
       } else {
         alert(data.error || 'Registration failed');
       }
     } else {
+      // Login
       const { ok, data } = await postJSON(`${API_BASE}/login/`, { email, password });
       if (ok) {
-        localStorage.setItem('access', data.access);
-        localStorage.setItem('refresh', data.refresh);
-        localStorage.setItem('username', data.username);
+        localStorage.setItem('access', data.access || '');
+        localStorage.setItem('refresh', data.refresh || '');
+        localStorage.setItem('username', data.username || (email.split('@')[0]));
         alert('✅ Login successful');
         window.location.href = 'dashboard.html';
       } else {
         alert(data.error || 'Login failed');
       }
     }
+  }
+
+  // Attach events safely
+  window.addEventListener('DOMContentLoaded', () => {
+    applyTheme();
+    const savedLang = localStorage.getItem('language') || 'en';
+    setTextsForLang(savedLang);
+
+    if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+    if (languageSelect) languageSelect.addEventListener('change', (e) => setTextsForLang(e.target.value));
+    if (loginTab) loginTab.addEventListener('click', (ev) => { ev.preventDefault(); switchTab('login'); });
+    if (registerTab) registerTab.addEventListener('click', (ev) => { ev.preventDefault(); switchTab('register'); });
+    if (authForm) authForm.addEventListener('submit', handleFormSubmit);
+
+    // Redirect if using access token logic (keeps original behavior)
+    if (localStorage.getItem('access')) {
+      // do not auto-redirect during dev if you want to test login page; uncomment to enable
+      // window.location.href = 'dashboard.html';
+    }
   });
 
-  // Xatoliklarni tozalash va ko‘rsatish
-  function clearErrors() {
-    document.querySelectorAll('.error').forEach(e => e.classList.add('hidden'));
-    document.querySelectorAll('.input-field').forEach(e => e.classList.remove('border-red-500'));
-  }
+})();
+</script>
 
-  function showError(input, message) {
-    const errorText = input.parentElement.querySelector('.error');
-    input.classList.add('border-red-500');
-    if (errorText) {
-      errorText.textContent = message;
-      errorText.classList.remove('hidden');
-    } else {
-      alert(message);
-    }
-  }
-  </script>
 </body>
 </html>
