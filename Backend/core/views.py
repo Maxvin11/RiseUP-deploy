@@ -111,3 +111,18 @@ def delete_task(request, pk):
         return Response({"error": "Not found"}, status=404)
     task.delete()
     return Response({"message": "Deleted"}, status=204)
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def link_telegram(request):
+    telegram_id = request.data.get("telegram_id")
+
+    if not telegram_id:
+        return Response({"error": "telegram_id kerak!"}, status=400)
+
+    profile = request.user.profile
+    profile.telegram_id = telegram_id
+    profile.save()
+
+    return Response({"message": "Telegram bog‘landi!"})

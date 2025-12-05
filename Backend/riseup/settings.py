@@ -25,7 +25,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'corsheaders',
     # Local apps
-    'core',
+    'core.apps.CoreConfig',
 ]
 
 # ==========================================================
@@ -120,3 +120,6 @@ SIMPLE_JWT = {
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
     'AUTH_HEADER_TYPES': ('Bearer',),
 }
+
+USE_TZ = True
+TIME_ZONE = "Asia/Tashkent"

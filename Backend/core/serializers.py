@@ -34,7 +34,7 @@ class TaskSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Task
-        fields = ["id", "title", "type", "category", "correct_short", "created_at", "options"]
+        fields = ["id", "title", "type", "category", "correct_short", "created_at", "scheduled_time", "options"]
 
     def create(self, validated_data):
         options_data = validated_data.pop("options", [])

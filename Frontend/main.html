@@ -9,120 +9,305 @@
   <script>
     tailwind.config = {
       darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['system-ui', 'ui-sans-serif', 'Inter', 'sans-serif'],
+          },
+          backgroundImage: {
+            'grid': 'radial-gradient(circle at 1px 1px, rgba(148,163,184,0.18) 1px, transparent 0)',
+          }
+        },
+      },
     }
   </script>
 </head>
-<body class="bg-white text-gray-800 h-screen transition-colors duration-300" id="body">
+<body id="body"
+      class="bg-slate-950 text-slate-50 min-h-screen antialiased font-sans transition-colors duration-500">
 
-  <header class="flex justify-between items-center px-16 py-4 shadow-sm bg-white dark:bg-gray-900 transition-colors">
- 
-    <div class="flex items-center space-x-2">
-      <img id="logo" src="rasmlar/lightrise.png" alt="Logo" class="w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-full transition-all duration-300" />
-      <span class="font-semibold text-lg text-gray-900 dark:text-white">Rise up</span>
-    </div>
+  <!-- BACKGROUND LAYERLAR -->
+  <div class="pointer-events-none fixed inset-0 -z-30 bg-slate-950"></div>
 
-    <nav class="hidden md:flex space-x-6 font-medium">
-      <!-- Home tugmasi main.html ni qayta yuklaydi (o'rni o'zida qoladi) -->
-      <a onclick="window.location.href='main.html'" class="text-xl text-gray-800 dark:text-gray-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition cursor-pointer" data-key="home">Home</a>
-      <!-- Dashboard tugmasi dashboard.html ga -->
-      <a href="dashboard/dashboard.html" class="text-xl text-gray-800 dark:text-gray-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition" data-key="dashboard">Dashboard</a>
-      <!-- Tasks tugmasi dashboard.html ga o'tib, sidebar ko'rinadi va task.html yuklaydi -->
-  
-      <!-- Admin panelga link qo'shildi -->
-      <a href="admin/admin-login.html" class="text-xl text-gray-800 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-400 transition cursor-pointer" data-key="admin">Admin</a>
-    </nav>
+  <!-- Gradient dumaloqlar -->
+  <div class="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
+    <div class="absolute -top-40 -left-10 h-80 w-80 rounded-full bg-indigo-500/25 blur-3xl"></div>
+    <div class="absolute -bottom-40 -right-10 h-96 w-96 rounded-full bg-fuchsia-500/25 blur-3xl"></div>
+    <div class="absolute inset-0 opacity-[0.07] bg-grid bg-[length:24px_24px]"></div>
+  </div>
 
-    <div class="flex items-center space-x-3">
+  <!-- Orbital gradient halo -->
+  <div class="pointer-events-none fixed inset-x-0 top-20 -z-10 flex justify-center">
+    <div class="h-72 w-[600px] rounded-[999px] bg-gradient-to-r from-indigo-500/40 via-sky-400/40 to-fuchsia-500/40 blur-3xl opacity-70"></div>
+  </div>
 
-      <select id="language-select" class="border border-gray-400 dark:border-gray-600 rounded-md px-2 py-1 text-sm bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
-        <option value="en">EN</option>
-        <option value="uz">UZ</option>
-        <option value="ru">RU</option>
-      </select>
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/60 bg-slate-950/80 backdrop-blur-2xl">
+    <div class="max-w-6xl mx-auto px-4 lg:px-8 py-3 flex items-center justify-between gap-4">
 
-      <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.485-11.515l-.707.707M5.636 18.364l-.707.707m13.435-2.828l-.707-.707M5.636 5.636l-.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z" />
-        </svg>
-      </button>
+      <!-- Logo + Brand -->
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-indigo-500/80 to-fuchsia-500/80 blur-md opacity-70"></div>
+          <img id="logo"
+               src="rasmlar/lightrise.png"
+               alt="RiseUp Logo"
+               class="relative w-11 h-11 rounded-2xl bg-slate-950 border border-slate-700 shadow-[0_0_35px_rgba(79,70,229,0.65)] object-cover" />
+          <span class="absolute -bottom-1 -right-1 h-3 w-3 rounded-full bg-emerald-400 shadow shadow-emerald-400/80"></span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-semibold text-lg tracking-tight text-white">RiseUp</span>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">
+            Plan • Learn • Track • Grow
+          </span>
+        </div>
+      </div>
 
-      <a target="_blank" href="login.html">
-        <button class="border border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400 px-4 py-1.5 rounded-md hover:bg-indigo-50 dark:hover:bg-indigo-900 transition">
-          <span data-key="signin">Sign in</span>
+      <!-- NAV -->
+      <nav class="hidden md:flex items-center gap-6 text-[18px] font-medium">
+        
+        
+        <a href="admin/admin-login.html"
+           class="text-slate-200 hover:text-rose-400 transition-colors relative group"
+           data-key="admin">
+          <span>Admin</span>
+          <span class="absolute -bottom-1 left-0 h-[2px] w-0 bg-gradient-to-r from-rose-400 to-orange-400 rounded-full transition-all duration-200 group-hover:w-full"></span>
+        </a>
+      </nav>
+
+      <!-- Right controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <select id="language-select"
+                class="border border-slate-700/80 rounded-xl px-3 py-1.5 text-xs sm:text-[13px] bg-slate-900/90 text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/70 cursor-pointer">
+          <option value="en">EN</option>
+          <option value="uz">UZ</option>
+          <option value="ru">RU</option>
+        </select>
+
+        <button id="theme-toggle"
+                class="p-2 rounded-full bg-slate-900/90 text-slate-100 hover:bg-slate-800 border border-slate-700/80 transition-colors">
+          <!-- icon js orqali o'zgaradi -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 3v1m0 16v1m8.485-11.515l-.707.707M5.636 18.364l-.707.707m13.435-2.828l-.707-.707M5.636 5.636l-.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z" />
+          </svg>
         </button>
-      </a>
+
+        <a target="_blank" href="login.html">
+          <button
+            class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white px-4 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold shadow-[0_0_30px_rgba(129,140,248,0.7)] hover:brightness-110 transition">
+            <span data-key="signin">Sign in</span>
+          </button>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="flex bg-blue-50 dark:bg-gray-800 flex-col md:flex-row w-full justify-between items-center px-8 md:px-16 py-12 md:py-20 transition-colors">
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 lg:px-8 pt-10 lg:pt-14 pb-20">
 
-    <section class="w-full space-y-6">
-      <div class="space-y-4">
-        <h1 class="text-7xl font-bold leading-tight text-gray-900 dark:text-white" data-key="main_title">
-          Plan, Learn, and Track <br> Rise-Up
-        </h1>
-        <p class="text-gray-600 dark:text-gray-300 text-lg" data-key="main_desc">
-          Organize your learning journey, set goals, <br> and watch your progress grow day by day.
+    <!-- HERO -->
+    <section class="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+
+      <!-- LEFT: TEXT -->
+      <div class="w-full space-y-7">
+
+        <!-- Badge -->
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-indigo-400/40 bg-slate-900/80 px-3 py-1 text-[11px] uppercase tracking-[0.12em] text-indigo-200 shadow shadow-indigo-500/30">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Study smarter · Not harder</span>
+        </div>
+
+        <div class="space-y-4">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-tight"
+              data-key="main_title">
+            Plan, Learn, and Track <br> Rise-Up
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-[15px] lg:text-base leading-relaxed max-w-xl"
+             data-key="main_desc">
+            Organize your learning journey, set goals, <br> and watch your progress grow day by day.
+          </p>
+        </div>
+
+        <!-- CTA -->
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="dashboard.html">
+            <button
+              class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-400 text-slate-950 px-6 py-2.5 rounded-2xl text-sm sm:text-[15px] font-semibold shadow-lg shadow-indigo-500/50 hover:-translate-y-0.5 hover:shadow-[0_20px_60px_rgba(56,189,248,0.6)] transition-transform duration-150"
+              data-key="go_dashboard">
+              Go to Dashboard
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                   viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </a>
+
+          <button
+            class="inline-flex items-center gap-2 border border-slate-700 bg-slate-900/80 text-slate-100 px-5 py-2.5 rounded-2xl text-sm sm:text-[15px] font-medium hover:border-indigo-400 hover:text-indigo-200 transition"
+            data-key="view_stats">
+            View Statistics
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                 viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 19h16M5 11l4 4 5-8 5 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- QUICK STATS -->
+        <div class="flex flex-wrap gap-6 text-xs text-slate-300 pt-4">
+          <div class="space-y-1">
+            <p class="text-xl font-semibold text-white">+1.2k</p>
+            <p class="text-[11px] text-slate-400">Active learners</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xl font-semibold text-white">92%</p>
+            <p class="text-[11px] text-slate-400">Consistency rate</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xl font-semibold text-white">35 min</p>
+            <p class="text-[11px] text-slate-400">Avg. focus / day</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: GLASS PANEL / DASHBOARD PREVIEW -->
+      
+
+    </section>
+
+    <!-- FEATURES -->
+    <section class="mt-18 lg:mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-9">
+        <h2 class="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-white mb-2"
+            data-key="features_title">
+          Everything You Need to Succeed
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300"
+           data-key="features_desc">
+          Powerful tools to enhance your learning journey
         </p>
       </div>
 
-      <div class="space-x-8">
-        <!-- Dashboard tugmasi dashboard.html ga yo'naltiruvchi href qo'shildi -->
-        <a href="dashboard.html">
-          <button class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition" data-key="go_dashboard">
-            Go to Dashboard
-          </button>
-        </a>
-        
+      <div class="grid gap-6 md:grid-cols-3">
+
+        <!-- Card 1 -->
+        <div
+          class="group relative flex flex-col items-start p-6 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-indigo-500/80 shadow-lg shadow-slate-950/60 hover:shadow-indigo-500/30 transition-all duration-200">
+          <div
+            class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-500/20 border border-indigo-400/60">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-300" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                    d="M12 6v12m-4-8v8m8-4v4M5 20h14M5 4h14v6H5z" />
+            </svg>
+          </div>
+          <h3 class="text-[15px] font-semibold text-white mb-2" data-key="plan_title">
+            Create Learning Plans
+          </h3>
+          <p class="text-[13px] text-slate-300" data-key="plan_desc">
+            Design personalized study schedules and break down complex topics into manageable learning sessions.
+          </p>
+          <span class="mt-4 text-[10px] uppercase tracking-[0.18em] text-indigo-300/80">
+            Smart planning engine
+          </span>
+          <div
+            class="pointer-events-none absolute inset-x-8 -bottom-4 h-12 rounded-full bg-gradient-to-r from-indigo-500/10 via-fuchsia-500/10 to-emerald-500/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </div>
+
+        <!-- Card 2 -->
+        <div
+          class="group relative flex flex-col items-start p-6 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/80 shadow-lg shadow-slate-950/60 hover:shadow-emerald-500/30 transition-all duration-200">
+          <div
+            class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/20 border border-emerald-400/60">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-300" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                    d="M4 19h16M5 11l4 4 5-8 5 7" />
+            </svg>
+          </div>
+          <h3 class="text-[15px] font-semibold text-white mb-2" data-key="progress_title">
+            Track Your Progress
+          </h3>
+          <p class="text-[13px] text-slate-300" data-key="progress_desc">
+            Monitor your achievements with detailed analytics and stay motivated as you hit each milestone.
+          </p>
+          <span class="mt-4 text-[10px] uppercase tracking-[0.18em] text-emerald-300/80">
+            Visual analytics & streaks
+          </span>
+          <div
+            class="pointer-events-none absolute inset-x-8 -bottom-4 h-12 rounded-full bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-lime-400/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </div>
+
+        <!-- Card 3 -->
+        <div
+          class="group relative flex flex-col items-start p-6 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-fuchsia-500/80 shadow-lg shadow-slate-950/60 hover:shadow-fuchsia-500/30 transition-all duration-200">
+          <div
+            class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-fuchsia-500/20 border border-fuchsia-400/60">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-fuchsia-300" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                    d="M17 20h5v-2a4 4 0 00-4-4h-1M7 20H2v-2a4 4 0 014-4h1m10 0a4 4 0 00-4-4h-2a4 4 0 00-4 4m10 0a4 4 0 00-4-4m-6 4a4 4 0 014-4" />
+            </svg>
+          </div>
+          <h3 class="text-[15px] font-semibold text-white mb-2" data-key="community_title">
+            Join the Community
+          </h3>
+          <p class="text-[13px] text-slate-300" data-key="community_desc">
+            Connect with learners around the world and exchange tips, resources, and motivation.
+          </p>
+          <span class="mt-4 text-[10px] uppercase tracking-[0.18em] text-fuchsia-300/80">
+            Shared goals & support
+          </span>
+          <div
+            class="pointer-events-none absolute inset-x-8 -bottom-4 h-12 rounded-full bg-gradient-to-r from-fuchsia-500/10 via-purple-500/10 to-indigo-500/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </div>
+
       </div>
     </section>
 
-    <section class="w-full mt-10 md:mt-0 flex justify-center">
-      <div class="relative">
-        <img
-          src="https://imgs.search.brave.com/gOoiQZs1b6d6OZw1t15aVpcn40ReqO3Bd-AOlO3cPpo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzE1LzIzLzY2LzA1/LzM2MF9GXzE1MjM2/NjA1OTJfUEpMZmZW/V0k4aEhhWW5iazA1/RDBCMlRvVDBBTUFt/ZmUuanBn"
-          alt="Learning illustration"
-          class="w-[1000px] rounded-xl shadow-lg transform transition-transform duration-500 hover:scale-105 hover:-translate-y-2"
-        />
-        <div class="absolute inset-0 bg-indigo-100 dark:bg-indigo-900 opacity-20 blur-3xl rounded-full -z-10"></div>
+    <!-- MINI TESTIMONIAL / CTA -->
+    <section class="mt-16">
+      <div
+        class="rounded-3xl border border-slate-800 bg-slate-950/80 px-5 sm:px-7 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-[0_20px_60px_rgba(15,23,42,0.9)]">
+        <div class="space-y-1 max-w-xl">
+          <p class="text-[12px] text-emerald-300 uppercase tracking-[0.18em]">Real progress</p>
+          <p class="text-sm sm:text-[15px] text-slate-200">
+            “RiseUp helped me turn random studying into a consistent routine.  
+            My daily streak went from 0 to 40+ days.”
+          </p>
+          <p class="text-[11px] text-slate-400">
+            — Ali, 17 y.o. learner
+          </p>
+        </div>
+        <button
+          onclick="window.location.href='dashboard.html'"
+          class="inline-flex items-center gap-2 rounded-2xl border border-indigo-400/80 bg-slate-900/80 px-4 py-2 text-[12px] font-medium text-indigo-200 hover:bg-indigo-500/10 hover:border-indigo-300 transition">
+          Start your streak
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </section>
+
+    <!-- FOOTER -->
+    <footer
+      class="mt-10 border-t border-slate-800/70 pt-5 text-[11px] text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© <span id="yearSpan"></span> RiseUp. All rights reserved.</p>
+      <p class="text-[11px] text-slate-500/80">
+        Built for students who want to grow every single day.
+      </p>
+    </footer>
   </main>
 
-  <article class="px-20 py-24 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors">
-
-    <section class="text-center mb-16">
-      <h1 class="text-4xl font-extrabold mb-4 text-gray-900 dark:text-white" data-key="features_title">Everything You Need to Succeed</h1> <p class="text-lg text-gray-500 dark:text-gray-400" data-key="features_desc">Powerful tools to enhance your learning journey</p>
-    </section>
-
-    <section class="grid grid-cols-3 gap-10">
- 
-      <section class="flex flex-col items-center text-center p-6 border dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-lg transition bg-white dark:bg-gray-800">
-        <div class="w-20 h-20 mb-4 bg-indigo-100 dark:bg-indigo-900 rounded-full flex items-center justify-center"> <img src="/placeholder.svg" alt="Plan icon" class="w-10 h-10">
-        </div>
-        <h2 class="text-xl font-semibold mb-2" data-key="plan_title">Create Learning Plans</h2>
-        <p class="text-gray-500 dark:text-gray-400" data-key="plan_desc">Design personalized study schedules and break down complex topics into manageable learning sessions.</p>
-      </section>
-
-      <section class="flex flex-col items-center text-center p-6 border dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-lg transition bg-white dark:bg-gray-800">
-        <div class="w-20 h-20 mb-4 bg-indigo-100 dark:bg-indigo-900 rounded-full flex items-center justify-center">
-          <img src="/placeholder.svg" alt="Progress icon" class="w-10 h-10">
-        </div>
-        <h2 class="text-xl font-semibold mb-2" data-key="progress_title">Track Your Progress</h2>
-        <p class="text-gray-500 dark:text-gray-400" data-key="progress_desc">Monitor your achievements with detailed analytics and stay motivated as you hit each milestone.</p>
-      </section>
-
-      <section class="flex flex-col items-center text-center p-6 border dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-lg transition bg-white dark:bg-gray-800">
-        <div class="w-20 h-20 mb-4 bg-indigo-100 dark:bg-indigo-900 rounded-full flex items-center justify-center">
-          <img src="/placeholder.svg" alt="Community icon" class="w-10 h-10">
-        </div>
-        <h2 class="text-xl font-semibold mb-2" data-key="community_title">Join the Community</h2>
-        <p class="text-gray-500 dark:text-gray-400" data-key="community_desc">Connect with learners around the world and exchange tips, resources, and motivation.</p>
-      </section>
-    </section>
-  </article>
-
-  <!-- Tarjimalar obyekti -->
+  <!-- TRANSLATIONS + THEME -->
   <script>
     const translations = {
       en: {
@@ -186,36 +371,38 @@
         community_desc: "Общайтесь с учениками по всему миру, обменивайтесь советами, ресурсами и мотивацией."
       }
     };
-    
-    // DOM elementlar
+
     const body = document.getElementById('body');
     const themeToggle = document.getElementById('theme-toggle');
     const languageSelect = document.getElementById('language-select');
     const logo = document.getElementById('logo');
 
-    // localStorage dan yuklash
-    const savedTheme = localStorage.getItem('theme') || 'light';
+    const savedTheme = localStorage.getItem('theme') || 'dark';
     const savedLang = localStorage.getItem('language') || 'en';
 
-    // Tema o'rnatish
     function setTheme(theme) {
       if (theme === 'dark') {
         body.classList.add('dark');
-        logo.src = 'rasmlar/darkrise.png'; // Dark logo
-        themeToggle.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-        </svg>`;
+        logo.src = 'rasmlar/darkrise.png';
+        themeToggle.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>`;
       } else {
         body.classList.remove('dark');
-        logo.src = 'rasmlar/lightrise.png'; // Light logo
-        themeToggle.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.485-11.515l-.707.707M5.636 18.364l-.707.707m13.435-2.828l-.707-.707M5.636 5.636l-.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z" />
-        </svg>`;
+        logo.src = 'rasmlar/lightrise.png';
+        themeToggle.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 3v1m0 16v1m8.485-11.515l-.707.707M5.636 18.364l-.707.707m13.435-2.828l-.707-.707M5.636 5.636l-.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z" />
+          </svg>`;
       }
       localStorage.setItem('theme', theme);
     }
 
-    // Til o'rnatish
     function setLanguage(lang) {
       document.querySelectorAll('[data-key]').forEach(el => {
         const key = el.getAttribute('data-key');
@@ -227,7 +414,6 @@
       localStorage.setItem('language', lang);
     }
 
-    // Toggle funksiyasi
     themeToggle.addEventListener('click', () => {
       const currentTheme = body.classList.contains('dark') ? 'light' : 'dark';
       setTheme(currentTheme);
@@ -237,149 +423,141 @@
       setLanguage(e.target.value);
     });
 
-    // Ilk yuklashda saqlangan sozlamalarni qo'llash
     setTheme(savedTheme);
     setLanguage(savedLang);
+
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
   </script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  // Agar sahifada auth form bo'lmasa — hech narsa qilmaymiz
-  const authForm = document.getElementById('authForm');
-  if (!authForm) return;
 
-  
+  <!-- AUTH JS (seniki, shu sahifada xato bermaydi) -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const authForm = document.getElementById('authForm');
+    if (!authForm) return;
 
-  // SAFELY get elements (may be null)
-  const loginTab = document.getElementById('loginTab');
-  const registerTab = document.getElementById('registerTab');
-  const nameField = document.getElementById('nameField');
-  const confirmField = document.getElementById('confirmField');
-  const formTitle = document.getElementById('formTitle');
-  const formSubtitle = document.getElementById('formSubtitle');
-  const submitBtn = document.getElementById('submitBtn');
-  const toggleText = document.getElementById('toggleText');
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const nameField = document.getElementById('nameField');
+    const confirmField = document.getElementById('confirmField');
+    const formTitle = document.getElementById('formTitle');
+    const formSubtitle = document.getElementById('formSubtitle');
+    const submitBtn = document.getElementById('submitBtn');
+    const toggleText = document.getElementById('toggleText');
 
-  // helper to attach listener only if element exists
-  const safeAdd = (el, ev, fn) => { if (el) el.addEventListener(ev, fn); };
+    const safeAdd = (el, ev, fn) => { if (el) el.addEventListener(ev, fn); };
 
-  // Switch tab — guarded (classList toggles only if element exists)
-  function switchTab(type) {
-    const isLogin = type === 'login';
+    function switchTab(type) {
+      const isLogin = type === 'login';
 
-    if (nameField) nameField.classList.toggle('hidden', isLogin);
-    if (confirmField) confirmField.classList.toggle('hidden', isLogin);
+      if (nameField) nameField.classList.toggle('hidden', isLogin);
+      if (confirmField) confirmField.classList.toggle('hidden', isLogin);
 
-    if (loginTab) {
-      loginTab.classList.toggle('bg-white', isLogin);
-      loginTab.classList.toggle('text-purple-600', isLogin);
-    }
-    if (registerTab) {
-      registerTab.classList.toggle('bg-white', !isLogin);
-      registerTab.classList.toggle('text-purple-600', !isLogin);
-    }
-
-    if (formTitle) formTitle.innerText = isLogin ? 'Welcome Back' : 'Create Account';
-    if (formSubtitle) formSubtitle.innerText = isLogin ? 'Sign in to continue your journey' : 'Join RiseUp and grow every day';
-    if (submitBtn) submitBtn.innerText = isLogin ? 'Sign In' : 'Sign Up';
-
-    if (toggleText) {
-      toggleText.innerHTML = isLogin
-        ? `Don't have an account? <a href="#" id="createLink" class="text-purple-600 font-semibold hover:underline">Create one</a>`
-        : `Already have an account? <a href="#" id="createLink" class="text-purple-600 font-semibold hover:underline">Login</a>`;
-    }
-  }
-
-  safeAdd(loginTab, 'click', (e) => { e.preventDefault(); switchTab('login'); });
-  safeAdd(registerTab, 'click', (e) => { e.preventDefault(); switchTab('register'); });
-
-  // postJSON with safe JSON parse
-  async function postJSON(url, body) {
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      const text = await res.text();
-      let data = {};
-      try { data = text ? JSON.parse(text) : {}; } catch (err) { data = { raw: text }; }
-      return { ok: res.ok, status: res.status, data };
-    } catch (err) {
-      return { ok: false, status: 0, data: { error: 'Network error' } };
-    }
-  }
-
-  // utility: clear & show errors
-  function clearErrors() {
-    document.querySelectorAll('.error').forEach(e => e.classList.add('hidden'));
-    document.querySelectorAll('.input-field').forEach(e => e.classList.remove('border-red-500'));
-  }
-
-  function showError(input, message) {
-    if (!input) { alert(message); return; }
-    input.classList.add('border-red-500');
-    const errorText = input.parentElement ? input.parentElement.querySelector('.error') : null;
-    if (errorText) {
-      errorText.textContent = message;
-      errorText.classList.remove('hidden');
-    } else {
-      alert(message);
-    }
-  }
-
-  // FORM submit
-  authForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearErrors();
-
-    const isRegister = !(nameField && nameField.classList.contains('hidden'));
-    const emailEl = document.getElementById('emailInput');
-    const passEl = document.getElementById('passwordInput');
-
-    const email = emailEl ? emailEl.value.trim() : '';
-    const password = passEl ? passEl.value : '';
-
-    if (!email) return showError(emailEl, 'Email is required');
-    if (!password) return showError(passEl, 'Password is required');
-
-    if (isRegister) {
-      const nameEl = document.getElementById('nameInput');
-      const confirmEl = document.getElementById('confirmInput');
-      const name = nameEl ? nameEl.value.trim() : '';
-      const confirm = confirmEl ? confirmEl.value : '';
-
-      if (!name) return showError(nameEl, 'Name is required');
-      if (!confirm) return showError(confirmEl, 'Confirm your password');
-      if (password !== confirm) return showError(confirmEl, 'Passwords do not match');
-
-      const { ok, data } = await postJSON(`${API_BASE}/register/`, { name, email, password });
-      if (ok) {
-        if (data.access) localStorage.setItem('access', data.access);
-        if (data.refresh) localStorage.setItem('refresh', data.refresh);
-        if (data.username) localStorage.setItem('username', data.username);
-        alert('✅ Registration successful');
-        window.location.href = 'dashboard.html';
-      } else {
-        alert(data.error || data.detail || ('Registration failed (status ' + (data.status || 'unknown') + ')'));
+      if (loginTab) {
+        loginTab.classList.toggle('bg-white', isLogin);
+        loginTab.classList.toggle('text-purple-600', isLogin);
       }
-    } else {
-      const { ok, data } = await postJSON(`${API_BASE}/login/`, { email, password });
-      if (ok) {
-        if (data.access) localStorage.setItem('access', data.access);
-        if (data.refresh) localStorage.setItem('refresh', data.refresh);
-        if (data.username) localStorage.setItem('username', data.username);
-        alert('✅ Login successful');
-        window.location.href = 'dashboard.html';
-      } else {
-        alert(data.error || data.detail || 'Login failed');
+      if (registerTab) {
+        registerTab.classList.toggle('bg-white', !isLogin);
+        registerTab.classList.toggle('text-purple-600', !isLogin);
+      }
+
+      if (formTitle) formTitle.innerText = isLogin ? 'Welcome Back' : 'Create Account';
+      if (formSubtitle) formSubtitle.innerText = isLogin ? 'Sign in to continue your journey' : 'Join RiseUp and grow every day';
+      if (submitBtn) submitBtn.innerText = isLogin ? 'Sign In' : 'Sign Up';
+
+      if (toggleText) {
+        toggleText.innerHTML = isLogin
+          ? `Don't have an account? <a href="#" id="createLink" class="text-purple-600 font-semibold hover:underline">Create one</a>`
+          : `Already have an account? <a href="#" id="createLink" class="text-purple-600 font-semibold hover:underline">Login</a>`;
       }
     }
+
+    safeAdd(loginTab, 'click', (e) => { e.preventDefault(); switchTab('login'); });
+    safeAdd(registerTab, 'click', (e) => { e.preventDefault(); switchTab('register'); });
+
+    async function postJSON(url, body) {
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const text = await res.text();
+        let data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch (err) { data = { raw: text }; }
+        return { ok: res.ok, status: res.status, data };
+      } catch (err) {
+        return { ok: false, status: 0, data: { error: 'Network error' } };
+      }
+    }
+
+    function clearErrors() {
+      document.querySelectorAll('.error').forEach(e => e.classList.add('hidden'));
+      document.querySelectorAll('.input-field').forEach(e => e.classList.remove('border-red-500'));
+    }
+
+    function showError(input, message) {
+      if (!input) { alert(message); return; }
+      input.classList.add('border-red-500');
+      const errorText = input.parentElement ? input.parentElement.querySelector('.error') : null;
+      if (errorText) {
+        errorText.textContent = message;
+        errorText.classList.remove('hidden');
+      } else {
+        alert(message);
+      }
+    }
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearErrors();
+
+      const isRegister = !(nameField && nameField.classList.contains('hidden'));
+      const emailEl = document.getElementById('emailInput');
+      const passEl = document.getElementById('passwordInput');
+
+      const email = emailEl ? emailEl.value.trim() : '';
+      const password = passEl ? passEl.value : '';
+
+      if (!email) return showError(emailEl, 'Email is required');
+      if (!password) return showError(passEl, 'Password is required');
+
+      if (isRegister) {
+        const nameEl = document.getElementById('nameInput');
+        const confirmEl = document.getElementById('confirmInput');
+        const name = nameEl ? nameEl.value.trim() : '';
+        const confirm = confirmEl ? confirmEl.value : '';
+
+        if (!name) return showError(nameEl, 'Name is required');
+        if (!confirm) return showError(confirmEl, 'Confirm your password');
+        if (password !== confirm) return showError(confirmEl, 'Passwords do not match');
+
+        const { ok, data } = await postJSON(`${API_BASE}/register/`, { name, email, password });
+        if (ok) {
+          if (data.access) localStorage.setItem('access', data.access);
+          if (data.refresh) localStorage.setItem('refresh', data.refresh);
+          if (data.username) localStorage.setItem('username', data.username);
+          alert('✅ Registration successful');
+          window.location.href = 'dashboard.html';
+        } else {
+          alert(data.error || data.detail || ('Registration failed (status ' + (data.status || 'unknown') + ')'));
+        }
+      } else {
+        const { ok, data } = await postJSON(`${API_BASE}/login/`, { email, password });
+        if (ok) {
+          if (data.access) localStorage.setItem('access', data.access);
+          if (data.refresh) localStorage.setItem('refresh', data.refresh);
+          if (data.username) localStorage.setItem('username', data.username);
+          alert('✅ Login successful');
+          window.location.href = 'dashboard.html';
+        } else {
+          alert(data.error || data.detail || 'Login failed');
+        }
+      }
+    });
+
   });
-
-}); // DOMContentLoaded
-</script>
-
-
+  </script>
 
 </body>
 </html>

@@ -26,7 +26,7 @@ dp = Dispatcher()
 
 @dp.message(Command("help"))
 async def helper(message: Message):
-    await message.answer("Bot ma'lumotlari:\n/start - ishga tushirish\n/help - yordam\n/ask - AI orqali muloqot")
+    await message.answer("Bot ma'lumotlari:\n/start - ishga tushirish\n/help - yordam\n/ask - AI-yordamchi orqali muloqot")
 
 async def main():
     logging.basicConfig(level=logging.INFO)
@@ -34,8 +34,8 @@ async def main():
     await bot.set_my_commands([
         BotCommand(command = "/start", description="Botni ishga tushirish"),
         BotCommand(command = "/help", description="Yordam"),
-        BotCommand(command = "/menu", description = "Menular"),
-        BotCommand(command = "/ask", description = "AI")
+        BotCommand(command = "/course", description = "Kurslar ro'yxati"),
+        BotCommand(command = "/ask", description = "AI-yordamchi")
 
     ])
     await init()

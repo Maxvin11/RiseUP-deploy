@@ -3,194 +3,431 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Progress • RiseUp</title>
   <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          backgroundImage: {
+            'grid': 'radial-gradient(circle at 1px 1px, rgba(148,163,184,0.18) 1px, transparent 0)',
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
-      <div class="p-8">
-        <div class="max-w-7xl mx-auto">
-          
-          <!-- Stats Cards -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-slate-600 text-sm mb-1">Total Courses</p>
-                  <p class="text-3xl font-bold text-blue-600">3</p>
-                </div>
-                <span class="text-4xl">📚</span>
-              </div>
+
+<body class="min-h-screen bg-slate-950 text-slate-50 font-sans antialiased">
+
+  <!-- BACKGROUND -->
+  <div class="pointer-events-none fixed inset-0 -z-30 bg-slate-950"></div>
+  <div class="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
+    <div class="absolute -top-32 -left-10 h-72 w-72 rounded-full bg-indigo-500/30 blur-3xl"></div>
+    <div class="absolute -bottom-40 -right-10 h-80 w-80 rounded-full bg-fuchsia-500/30 blur-3xl"></div>
+    <div class="absolute inset-0 opacity-[0.08] bg-grid bg-[length:24px_24px]"></div>
+  </div>
+  <div class="pointer-events-none fixed inset-x-0 top-24 -z-10 flex justify-center">
+    <div class="h-64 w-[650px] rounded-[999px] bg-gradient-to-r from-indigo-500/40 via-sky-400/40 to-fuchsia-500/40 blur-3xl opacity-80"></div>
+  </div>
+
+  <div class="relative p-5 md:p-8">
+    <div class="max-w-7xl mx-auto space-y-6">
+
+      <!-- HEADER -->
+      <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-sky-300/90 mb-1">
+            Dashboard
+          </p>
+          <h1 class="text-2xl md:text-3xl font-bold text-white flex items-center gap-3">
+            <span id="userGreeting">Welcome back</span>
+            <span class="text-base font-normal text-slate-400 hidden sm:inline" id="userNameLabel"></span>
+          </h1>
+          <p class="text-sm text-slate-300 mt-1">
+            Track your learning streak, course progress and study time in one place.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2 rounded-2xl bg-slate-950/70 border border-slate-700/80 px-3 py-1.5 text-xs text-slate-200">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Today focus: <span id="todayMinutes" class="font-semibold text-emerald-300">36</span> min</span>
+          </div>
+          <div class="flex items-center gap-1 text-xs text-slate-400 border border-slate-700/80 rounded-2xl bg-slate-950/70 px-3 py-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+            <span id="streakLabel">7-day streak</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- TOP ROW: STATS + FOCUS SESSION -->
+      <section class="grid grid-cols-1 lg:grid-cols-4 gap-5">
+
+        <!-- main stats (3 cards) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 lg:col-span-3">
+
+          <!-- Card 1 -->
+          <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-4 shadow-lg shadow-slate-950/70 backdrop-blur-xl flex items-center justify-between">
+            <div>
+              <p class="text-xs text-slate-400 mb-1">Total Courses</p>
+              <p class="text-2xl font-bold text-sky-300" id="totalCourses">3</p>
+              <p class="text-[11px] text-slate-500 mt-1">All-time enrolled</p>
             </div>
-            
-            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-slate-600 text-sm mb-1">Completed</p>
-                  <p class="text-3xl font-bold text-green-600">2</p>
-                </div>
-                <span class="text-4xl">✅</span>
-              </div>
-            </div>
-            
-            <div class="bg-white rounded-xl shadow-md p-6 border border-slate-200">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-slate-600 text-sm mb-1">Average Progress</p>
-                  <p class="text-3xl font-bold text-purple-600">70%</p>
-                </div>
-                <span class="text-4xl">📈</span>
-              </div>
+            <div class="h-10 w-10 rounded-2xl bg-sky-500/20 border border-sky-400/70 flex items-center justify-center text-xl">
+              📚
             </div>
           </div>
 
-          <!-- Courses Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            
-            <!-- Course Card 1 -->
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 border border-slate-200">
-              <div class="h-40 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
-                <div class="text-center">
-                  <p class="text-5xl font-bold text-white">JS</p>
-                  <p class="text-white text-sm mt-1">JavaScript</p>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="text-lg font-bold text-slate-900 mb-2">JavaScript Fundamentals</h3>
-                <p class="text-slate-600 text-sm mb-4">Master the basics of JavaScript with hands-on exercises and real-world projects.</p>
-                
-                <div class="mb-4">
-                  <div class="flex justify-between items-center mb-2">
-                    <span class="text-sm font-medium text-slate-700">Progress</span>
-                    <span class="text-sm font-bold text-blue-600">75%</span>
-                  </div>
-                  <div class="w-full bg-slate-200 rounded-full h-2.5">
-                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2.5 rounded-full" style="width: 75%"></div>
-                  </div>
-                </div>
-                
-                <button class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium py-2.5 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-200">
-                  Continue Learning
-                </button>
-              </div>
+          <!-- Card 2 -->
+          <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-4 shadow-lg shadow-slate-950/70 backdrop-blur-xl flex items-center justify-between">
+            <div>
+              <p class="text-xs text-slate-400 mb-1">Completed</p>
+              <p class="text-2xl font-bold text-emerald-300" id="completedCourses">2</p>
+              <p class="text-[11px] text-slate-500 mt-1">Courses finished</p>
             </div>
-
-            <!-- Course Card 2 -->
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 border border-slate-200">
-              <div class="h-40 bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center">
-                <div class="text-center">
-                  <p class="text-5xl font-bold text-white">⚛️</p>
-                  <p class="text-white text-sm mt-1">React</p>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="text-lg font-bold text-slate-900 mb-2">React Development</h3>
-                <p class="text-slate-600 text-sm mb-4">Build modern web applications using React components, hooks, and state management.</p>
-                
-                <div class="mb-4">
-                  <div class="flex justify-between items-center mb-2">
-                    <span class="text-sm font-medium text-slate-700">Progress</span>
-                    <span class="text-sm font-bold text-green-600">45%</span>
-                  </div>
-                  <div class="w-full bg-slate-200 rounded-full h-2.5">
-                    <div class="bg-gradient-to-r from-green-500 to-teal-600 h-2.5 rounded-full" style="width: 45%"></div>
-                  </div>
-                </div>
-                
-                <button class="w-full bg-gradient-to-r from-green-600 to-teal-600 text-white font-medium py-2.5 rounded-lg hover:from-green-700 hover:to-teal-700 transition-all duration-200">
-                  Continue Learning
-                </button>
-              </div>
-            </div>
-
-            <!-- Course Card 3 -->
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 border border-slate-200">
-              <div class="h-40 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
-                <p class="text-6xl">🐍</p>
-              </div>
-              <div class="p-6">
-                <h3 class="text-lg font-bold text-slate-900 mb-2">Python Data Science</h3>
-                <p class="text-slate-600 text-sm mb-4">Analyze data, create visualizations, and build machine learning models with Python.</p>
-                
-                <div class="mb-4">
-                  <div class="flex justify-between items-center mb-2">
-                    <span class="text-sm font-medium text-slate-700">Progress</span>
-                    <span class="text-sm font-bold text-purple-600">90%</span>
-                  </div>
-                  <div class="w-full bg-slate-200 rounded-full h-2.5">
-                    <div class="bg-gradient-to-r from-purple-500 to-pink-600 h-2.5 rounded-full" style="width: 90%"></div>
-                  </div>
-                </div>
-                
-                <button class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium py-2.5 rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-200">
-                  Continue Learning
-                </button>
-              </div>
+            <div class="h-10 w-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/70 flex items-center justify-center text-xl">
+              ✅
             </div>
           </div>
 
-          <!-- Progress Chart Section -->
-          <div class="bg-white rounded-xl shadow-md border border-slate-200 p-8">
-            <div class="flex items-center justify-between mb-6">
-              <div>
-                <h2 class="text-2xl font-bold text-slate-900">Learning Progress</h2>
-                <p class="text-slate-600 text-sm">Overview of your learning distribution</p>
-              </div>
-              <span class="text-4xl">📊</span>
+          <!-- Card 3 -->
+          <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-4 shadow-lg shadow-slate-950/70 backdrop-blur-xl flex items-center justify-between">
+            <div>
+              <p class="text-xs text-slate-400 mb-1">Average Progress</p>
+              <p class="text-2xl font-bold text-fuchsia-300" id="avgProgress">70%</p>
+              <p class="text-[11px] text-slate-500 mt-1">Across active courses</p>
             </div>
-
-            <div class="flex flex-col md:flex-row items-center justify-center gap-8">
-              <div class="relative w-[400px] h-[400px]">
-                <canvas id="progressChart"></canvas>
-                <div class="absolute inset-0 flex flex-col items-center justify-center">
-                  <p class="text-3xl font-bold text-blue-600" id="progressValue">65%</p>
-                  <p class="text-sm text-slate-600">Completed</p>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 gap-4">
-                <div class="flex items-center gap-3">
-                  <div class="w-4 h-4 bg-slate-300 rounded"></div>
-                  <span class="text-slate-700">Not Started</span>
-                </div>
-                <div class="flex items-center gap-3">
-                  <div class="w-4 h-4 bg-blue-500 rounded"></div>
-                  <span class="text-slate-700">In Progress</span>
-                </div>
-                <div class="flex items-center gap-3">
-                  <div class="w-4 h-4 bg-green-500 rounded"></div>
-                  <span class="text-slate-700">Completed</span>
-                </div>
-              </div>
+            <div class="h-10 w-10 rounded-2xl bg-fuchsia-500/20 border border-fuchsia-400/70 flex items-center justify-center text-xl">
+              📈
             </div>
           </div>
         </div>
-      </div>
 
+        <!-- focus session -->
+        <div class="bg-slate-900/80 border border-indigo-500/80 rounded-2xl p-4 shadow-xl shadow-indigo-500/40 backdrop-blur-xl relative overflow-hidden">
+          <div class="pointer-events-none absolute -top-10 -right-10 h-24 w-24 rounded-full bg-indigo-500/40 blur-2xl"></div>
+          <div class="relative">
+            <p class="text-xs uppercase tracking-[0.18em] text-indigo-200 mb-1">Focus Session</p>
+            <h2 class="text-sm font-semibold text-white mb-2">Today’s learning target</h2>
+            <p class="text-[11px] text-slate-300 mb-3">
+              Try to reach at least <span class="font-semibold text-sky-200">45 minutes</span> of deep work.
+            </p>
 
-       <script>
-    function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      const logoText = document.getElementById('logoText');
-      const navLabels = document.querySelectorAll('.nav-label');
-      const isCollapsed = sidebar.classList.contains('collapsed');
+            <div class="flex items-center gap-3">
+              <div class="relative h-20 w-20">
+                <svg class="h-20 w-20 -rotate-90">
+                  <circle cx="40" cy="40" r="30" class="stroke-slate-700" stroke-width="7" fill="none"></circle>
+                  <circle id="focusCircle" cx="40" cy="40" r="30" class="stroke-sky-400" stroke-width="7" fill="none"
+                          stroke-linecap="round" stroke-dasharray="188.4" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="focusPercent" class="text-sm font-semibold text-sky-200">80%</span>
+                  <span class="text-[9px] text-slate-400">of goal</span>
+                </div>
+              </div>
+              <div class="flex-1 space-y-1">
+                <p class="text-xs text-slate-200">
+                  Time today: <span class="font-semibold text-emerald-300" id="focusMinutesLabel">36 min</span>
+                </p>
+                <div class="w-full bg-slate-800 rounded-full h-1.5">
+                  <div id="focusBar" class="h-1.5 rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400" style="width:80%"></div>
+                </div>
+                <p class="text-[10px] text-slate-400">
+                  Tip: Short 25-min pomodoro sessions give better focus.
+                </p>
+              </div>
+            </div>
 
-      if (isCollapsed) {
-        // Expand sidebar
-        sidebar.classList.remove('collapsed', 'w-20');
-        sidebar.classList.add('w-64');
-        logoText.classList.remove('hidden');
-        navLabels.forEach(label => label.classList.remove('hidden'));
-      } else {
-        // Collapse sidebar
-        sidebar.classList.add('collapsed', 'w-20');
-        sidebar.classList.remove('w-64');
-        logoText.classList.add('hidden');
-        navLabels.forEach(label => label.classList.add('hidden'));
+            <button
+              class="mt-3 w-full rounded-xl bg-slate-950/80 border border-sky-400/80 text-[11px] text-sky-200 py-2 flex items-center justify-center gap-2 hover:bg-sky-500/10 transition">
+              Start 25-min focus timer
+              <span>⏱</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- MIDDLE: COURSE CARDS -->
+      <section class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-stretch mt-2">
+
+        <!-- COURSES LIST -->
+        <div class="xl:col-span-2 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-slate-100 uppercase tracking-[0.16em]">
+              Active Courses
+            </h2>
+            <span class="text-[11px] text-slate-400">
+              Recommended order: <span class="text-sky-300 font-medium">JS → React → Python</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+            <!-- JS -->
+            <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl overflow-hidden shadow-lg shadow-slate-950/80 hover:border-sky-400/80 transition-all duration-200">
+              <div class="h-32 bg-gradient-to-br from-orange-400 via-amber-500 to-red-500 flex items-center justify-center">
+                <div class="text-center">
+                  <p class="text-3xl font-extrabold text-white drop-shadow-lg">JS</p>
+                  <p class="text-white/90 text-[10px] mt-1 uppercase tracking-[0.16em]">JavaScript</p>
+                </div>
+              </div>
+              <div class="p-4">
+                <h3 class="text-sm font-semibold text-white mb-1">JavaScript Fundamentals</h3>
+                <p class="text-[11px] text-slate-300 mb-3">
+                  Variables, loops, functions and DOM basics.
+                </p>
+                <div class="mb-3">
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-[11px] text-slate-300">Progress</span>
+                    <span class="text-[11px] font-semibold text-sky-300">75%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-1.5">
+                    <div class="bg-gradient-to-r from-sky-400 to-sky-500 h-1.5 rounded-full" style="width:75%"></div>
+                  </div>
+                </div>
+                <button
+                  class="w-full bg-gradient-to-r from-sky-500 to-sky-600 text-slate-950 font-medium py-2 rounded-xl text-[11px] hover:from-sky-400 hover:to-sky-500 transition-all duration-150 shadow shadow-sky-500/40">
+                  Resume • Lesson 8
+                </button>
+              </div>
+            </div>
+
+            <!-- React -->
+            <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl overflow-hidden shadow-lg shadow-slate-950/80 hover:border-emerald-400/80 transition-all duration-200">
+              <div class="h-32 bg-gradient-to-br from-cyan-400 via-sky-500 to-blue-600 flex items-center justify-center">
+                <div class="text-center">
+                  <p class="text-3xl font-extrabold text-white drop-shadow-lg">⚛️</p>
+                  <p class="text-white/90 text-[10px] mt-1 uppercase tracking-[0.16em]">React</p>
+                </div>
+              </div>
+              <div class="p-4">
+                <h3 class="text-sm font-semibold text-white mb-1">React Development</h3>
+                <p class="text-[11px] text-slate-300 mb-3">
+                  Components, hooks and single-page apps.
+                </p>
+                <div class="mb-3">
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-[11px] text-slate-300">Progress</span>
+                    <span class="text-[11px] font-semibold text-emerald-300">45%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-1.5">
+                    <div class="bg-gradient-to-r from-emerald-400 to-teal-500 h-1.5 rounded-full" style="width:45%"></div>
+                  </div>
+                </div>
+                <button
+                  class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-medium py-2 rounded-xl text-[11px] hover:from-emerald-400 hover:to-teal-400 transition-all duration-150 shadow shadow-emerald-500/40">
+                  Resume • Hooks
+                </button>
+              </div>
+            </div>
+
+            <!-- Python -->
+            <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl overflow-hidden shadow-lg shadow-slate-950/80 hover:border-fuchsia-400/80 transition-all duration-200">
+              <div class="h-32 bg-gradient-to-br from-purple-500 via-fuchsia-500 to-pink-600 flex items-center justify-center">
+                <p class="text-4xl drop-shadow-lg">🐍</p>
+              </div>
+              <div class="p-4">
+                <h3 class="text-sm font-semibold text-white mb-1">Python Data Science</h3>
+                <p class="text-[11px] text-slate-300 mb-3">
+                  Numpy, pandas, charts and basic ML.
+                </p>
+                <div class="mb-3">
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-[11px] text-slate-300">Progress</span>
+                    <span class="text-[11px] font-semibold text-fuchsia-300">90%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-1.5">
+                    <div class="bg-gradient-to-r from-purple-400 to-pink-500 h-1.5 rounded-full" style="width:90%"></div>
+                  </div>
+                </div>
+                <button
+                  class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-slate-950 font-medium py-2 rounded-xl text-[11px] hover:from-purple-400 hover:to-pink-400 transition-all duration-150 shadow shadow-fuchsia-500/40">
+                  Resume • Project
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: ACTIVITY LIST -->
+        <aside class="bg-slate-900/80 border border-slate-700/80 rounded-2xl shadow-lg shadow-slate-950/80 p-4 backdrop-blur-xl flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.16em] text-sky-200 mb-1">Recent activity</p>
+              <h2 class="text-sm font-semibold text-white">Last study sessions</h2>
+            </div>
+            <span class="text-lg">📅</span>
+          </div>
+
+          <div class="space-y-3 text-[11px] flex-1">
+            <div class="flex items-center justify-between rounded-xl bg-slate-950/70 border border-slate-700/80 px-3 py-2">
+              <div>
+                <p class="text-slate-100 font-medium">Finished “Loops” lesson</p>
+                <p class="text-slate-400 text-[10px]">JavaScript • 24 min • Today</p>
+              </div>
+              <span class="text-[10px] text-emerald-300">+24 XP</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl bg-slate-950/70 border border-slate-700/80 px-3 py-2">
+              <div>
+                <p class="text-slate-100 font-medium">Watched React hooks video</p>
+                <p class="text-slate-400 text-[10px]">React • 18 min • Yesterday</p>
+              </div>
+              <span class="text-[10px] text-sky-300">+18 XP</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl bg-slate-950/70 border border-slate-700/80 px-3 py-2">
+              <div>
+                <p class="text-slate-100 font-medium">Solved 5 Python tasks</p>
+                <p class="text-slate-400 text-[10px]">Python • 32 min • 2 days ago</p>
+              </div>
+              <span class="text-[10px] text-fuchsia-300">+32 XP</span>
+            </div>
+          </div>
+
+          <button
+            class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950/70 text-[11px] text-slate-200 py-2 hover:bg-slate-900 transition flex items-center justify-center gap-2">
+            View full history
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </aside>
+      </section>
+
+      <!-- BOTTOM: 2 CHARTS (DONUT + LINE) -->
+      <section class="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-2">
+        <!-- Donut -->
+        <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl shadow-lg shadow-slate-950/80 p-6 backdrop-blur-xl">
+          <div class="flex items-start justify-between mb-5">
+            <div>
+              <h2 class="text-sm font-semibold text-white">Course status distribution</h2>
+              <p class="text-xs text-slate-300 mt-1">
+                How many of your courses are completed, active or not started.
+              </p>
+            </div>
+            <span class="text-xl">📊</span>
+          </div>
+
+          <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+            <div class="relative w-[230px] h-[230px]">
+              <canvas id="progressChart"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <p class="text-2xl font-bold text-sky-300" id="progressValue">65%</p>
+                <p class="text-xs text-slate-300 mt-1">Overall completion</p>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center gap-3">
+                <div class="w-3.5 h-3.5 rounded bg-slate-400/80"></div>
+                <div>
+                  <p class="text-slate-100 font-medium">Not Started</p>
+                  <p class="text-[11px] text-slate-400">Courses you haven’t touched yet</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-3.5 h-3.5 rounded bg-sky-400/90"></div>
+                <div>
+                  <p class="text-slate-100 font-medium">In Progress</p>
+                  <p class="text-[11px] text-slate-400">Currently active learning</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-3.5 h-3.5 rounded bg-emerald-400/90"></div>
+                <div>
+                  <p class="text-slate-100 font-medium">Completed</p>
+                  <p class="text-[11px] text-slate-400">Fully finished courses</p>
+                </div>
+              </div>
+              <button
+                class="mt-2 inline-flex items-center gap-2 rounded-xl border border-sky-400/70 bg-slate-900/80 px-3 py-2 text-[11px] font-medium text-sky-200 hover:bg-sky-500/10 hover:border-sky-300 transition">
+                Go to detailed statistics
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none"
+                     viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly line chart -->
+        <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl shadow-lg shadow-slate-950/80 p-6 backdrop-blur-xl">
+          <div class="flex items-start justify-between mb-5">
+            <div>
+              <h2 class="text-sm font-semibold text-white">Study time this week</h2>
+              <p class="text-xs text-slate-300 mt-1">
+                Minutes of focused learning per day (goal: 45 min/day).
+              </p>
+            </div>
+            <span class="text-xl">⏱</span>
+          </div>
+
+          <div class="h-[220px]">
+            <canvas id="weeklyChart"></canvas>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between text-[11px] text-slate-300">
+            <p>
+              Average per day:
+              <span id="avgPerDay" class="font-semibold text-sky-300">0 min</span>
+            </p>
+            <p>
+              Best day:
+              <span class="font-semibold text-emerald-300">Thu (52 min)</span>
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // ---- USER NAME ----
+    (function setUserName() {
+      const username = localStorage.getItem('username') || localStorage.getItem('user') || '';
+      const nameLabel = document.getElementById('userNameLabel');
+      if (!username) return;
+      const pretty = username.split('@')[0];
+      if (nameLabel) nameLabel.textContent = `· ${pretty}`;
+    })();
+
+    // ---- FOCUS MINI-GOAL (front-end dummy) ----
+    (function focusGoal() {
+      const goalMinutes = 45;
+      const todayMinutes = 36; // shu yerda hozircha statik
+      const percent = Math.min(100, Math.round(todayMinutes / goalMinutes * 100));
+
+      const focusPercentEl = document.getElementById('focusPercent');
+      const focusMinutesLabel = document.getElementById('focusMinutesLabel');
+      const todayMinutesEl = document.getElementById('todayMinutes');
+      const focusBar = document.getElementById('focusBar');
+      const focusCircle = document.getElementById('focusCircle');
+
+      if (focusPercentEl) focusPercentEl.textContent = percent + '%';
+      if (focusMinutesLabel) focusMinutesLabel.textContent = todayMinutes + ' min';
+      if (todayMinutesEl) todayMinutesEl.textContent = todayMinutes + '';
+      if (focusBar) focusBar.style.width = percent + '%';
+
+      if (focusCircle) {
+        const r = 30;
+        const circumference = 2 * Math.PI * r;
+        const offset = circumference - (percent / 100) * circumference;
+        focusCircle.style.strokeDasharray = circumference;
+        focusCircle.style.strokeDashoffset = offset;
       }
-    }
+    })();
 
+    // ---- DONUT CHART ----
     const ctx = document.getElementById('progressChart');
     const progressChart = new Chart(ctx, {
       type: 'doughnut',
@@ -199,45 +436,42 @@
         datasets: [{
           data: [10, 25, 65],
           backgroundColor: [
-            'rgba(203, 213, 225, 0.6)',
-            'rgba(59, 130, 246, 0.8)',
-            'rgba(16, 185, 129, 0.8)'
+            'rgba(148, 163, 184, 0.5)',   // slate
+            'rgba(56, 189, 248, 0.9)',    // sky
+            'rgba(52, 211, 153, 0.9)'     // emerald
           ],
           borderColor: [
-            'rgba(203, 213, 225, 1)',
-            'rgba(59, 130, 246, 1)',
-            'rgba(16, 185, 129, 1)'
+            'rgba(148, 163, 184, 1)',
+            'rgba(56, 189, 248, 1)',
+            'rgba(52, 211, 153, 1)'
           ],
           borderWidth: 2,
-          cutout: '60%'
+          cutout: '65%'
         }]
       },
       options: {
         responsive: true,
-        maintainAspectRatio: true,
+        maintainAspectRatio: false,
         plugins: {
-          legend: {
-            position: 'bottom',
-            labels: {
-              padding: 15,
-              font: { size: 13 },
-              color: '#374151'
-            }
-          },
+          legend: { display: false },
           tooltip: {
-            backgroundColor: '#1f2937',
+            backgroundColor: '#020617',
             padding: 10,
             cornerRadius: 8,
-            titleFont: { size: 13 }
+            titleFont: { size: 12 },
+            bodyFont: { size: 11 },
+            bodyColor: '#e5e7eb'
           }
         }
       }
     });
 
-    let progressValue = document.getElementById('progressValue');
+    // Center percent animation
+    const progressValue = document.getElementById('progressValue');
     let counter = 0;
-    let target = 65;
+    const target = 65;
     const interval = setInterval(() => {
+      if (!progressValue) return clearInterval(interval);
       if (counter >= target) {
         clearInterval(interval);
       } else {
@@ -245,6 +479,63 @@
         progressValue.textContent = counter + '%';
       }
     }, 20);
+
+    // ---- WEEKLY LINE CHART ----
+    const weeklyCtx = document.getElementById('weeklyChart');
+    const weekLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const weekData = [30, 24, 40, 52, 35, 18, 10]; // minutes
+
+    new Chart(weeklyCtx, {
+      type: 'line',
+      data: {
+        labels: weekLabels,
+        datasets: [{
+          label: 'Minutes',
+          data: weekData,
+          borderColor: 'rgba(56,189,248,1)',
+          backgroundColor: 'rgba(56,189,248,0.12)',
+          tension: 0.35,
+          fill: true,
+          borderWidth: 2,
+          pointRadius: 3,
+          pointBackgroundColor: 'rgba(56,189,248,1)'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#020617',
+            padding: 8,
+            cornerRadius: 8,
+            titleFont: { size: 11 },
+            bodyFont: { size: 11 },
+            bodyColor: '#e5e7eb'
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(30,64,175,0.3)' },
+            ticks: { color: '#cbd5f5', font: { size: 11 } }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(15,23,42,0.7)' },
+            ticks: { color: '#9ca3af', font: { size: 10 }, stepSize: 10 }
+          }
+        }
+      }
+    });
+
+    // avg per day
+    (function calcAvgPerDay() {
+      const sum = weekData.reduce((a, b) => a + b, 0);
+      const avg = Math.round(sum / weekData.length);
+      const avgEl = document.getElementById('avgPerDay');
+      if (avgEl) avgEl.textContent = avg + ' min';
+    })();
   </script>
 
 </body>

@@ -3,87 +3,189 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Statistika</title>
+  <title>Statistika • RiseUp</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
-  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          backgroundImage: {
+            'grid': 'radial-gradient(circle at 1px 1px, rgba(148,163,184,0.18) 1px, transparent 0)',
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
+<body class="min-h-screen bg-slate-950 text-slate-50 font-sans antialiased">
 
-  <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <!-- GLOBAL BACKGROUND (main/progress/task bilan bir xil stil) -->
+  <div class="pointer-events-none fixed inset-0 -z-30 bg-slate-950"></div>
 
-    <!-- Statistics Cards -->
-    <div class="grid grid-cols-2 gap-4">
-      <div style="background: linear-gradient(135deg, #dbeafe, #e0f2fe); border-radius:14px; padding:20px; box-shadow: 0 8px 30px rgba(2,6,23,0.06); text-center">
-        <div style="font-size:28px; margin-bottom:8px">⭐</div>
-        <h3 style="color: #1e40af; font-weight: 700; margin:0 0 8px 0">Jami Balllar</h3>
-        <p id="totalPoints" style="font-size:32px; font-weight: 700; color: #0f172a; margin:0">0</p>
+  <div class="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
+    <div class="absolute -top-40 -left-10 h-80 w-80 rounded-full bg-indigo-500/35 blur-3xl"></div>
+    <div class="absolute -bottom-40 -right-10 h-96 w-96 rounded-full bg-fuchsia-500/35 blur-3xl"></div>
+    <div class="absolute inset-0 opacity-[0.07] bg-grid bg-[length:26px_26px]"></div>
+  </div>
+
+  <div class="pointer-events-none fixed inset-x-0 top-20 -z-10 flex justify-center">
+    <div class="h-64 w-[650px] rounded-[999px] bg-gradient-to-r from-indigo-500/40 via-sky-400/40 to-fuchsia-400/40 blur-3xl opacity-70"></div>
+  </div>
+  <!-- END GLOBAL BACKGROUND -->
+
+  <main class="relative max-w-6xl mx-auto px-6 py-10 space-y-8">
+
+    <!-- TITLE / HEADER -->
+    <header class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="h-11 w-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-400 flex items-center justify-center shadow-lg shadow-indigo-500/40">
+          <span class="text-xl font-bold text-white">St</span>
+        </div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-semibold text-slate-50 tracking-tight">
+            Statistika paneli
+          </h1>
+          <p class="text-sm text-slate-400">
+            Ballaringiz, to‘g‘ri/noto‘g‘ri javoblaringiz va umumiy muvaffaqiyat darajasi.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- STATS GRID -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Jami Balllar -->
+      <div class="rounded-2xl border border-slate-800/70 bg-slate-900/70 backdrop-blur-xl p-5 shadow-xl shadow-slate-950/60">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <p class="text-xs uppercase tracking-[0.14em] text-slate-400 font-semibold">Jami balllar</p>
+            <p class="mt-2 text-3xl md:text-4xl font-bold text-indigo-400" id="totalPoints">0</p>
+          </div>
+          <div class="h-12 w-12 rounded-2xl bg-indigo-500/20 flex items-center justify-center text-2xl">
+            ⭐
+          </div>
+        </div>
+        <p class="text-xs text-slate-500">
+          Savollarga javob berib olgan umumiy balllaringiz.
+        </p>
       </div>
 
-      <div style="background: linear-gradient(135deg, #dcfce7, #ecfdf5); border-radius:14px; padding:20px; box-shadow: 0 8px 30px rgba(2,6,23,0.06); text-center">
-        <div style="font-size:28px; margin-bottom:8px">✅</div>
-        <h3 style="color: #15803d; font-weight: 700; margin:0 0 8px 0">To'g'ri Javoblar</h3>
-        <p id="correctAnswers" style="font-size:32px; font-weight: 700; color: #0f172a; margin:0">0</p>
+      <!-- To'g'ri javoblar -->
+      <div class="rounded-2xl border border-emerald-700/70 bg-emerald-950/50 backdrop-blur-xl p-5 shadow-xl shadow-emerald-900/70">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <p class="text-xs uppercase tracking-[0.14em] text-emerald-300/80 font-semibold">
+              To‘g‘ri javoblar
+            </p>
+            <p class="mt-2 text-3xl md:text-4xl font-bold text-emerald-400" id="correctAnswers">0</p>
+          </div>
+          <div class="h-12 w-12 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-2xl">
+            ✅
+          </div>
+        </div>
+        <p class="text-xs text-emerald-100/70">
+          To‘g‘ri belgilangan javoblar soni.
+        </p>
       </div>
 
-      <div style="background: linear-gradient(135deg, #fef2f2, #fecaca); border-radius:14px; padding:20px; box-shadow: 0 8px 30px rgba(2,6,23,0.06); text-center">
-        <div style="font-size:28px; margin-bottom:8px">❌</div>
-        <h3 style="color: #991b1b; font-weight: 700; margin:0 0 8px 0">Noto'g'ri Javoblar</h3>
-        <p id="incorrectAnswers" style="font-size:32px; font-weight: 700; color: #0f172a; margin:0">0</p>
+      <!-- Noto'g'ri javoblar -->
+      <div class="rounded-2xl border border-rose-800/70 bg-rose-950/60 backdrop-blur-xl p-5 shadow-xl shadow-rose-900/70">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <p class="text-xs uppercase tracking-[0.14em] text-rose-200/80 font-semibold">
+              Noto‘g‘ri javoblar
+            </p>
+            <p class="mt-2 text-3xl md:text-4xl font-bold text-rose-400" id="incorrectAnswers">0</p>
+          </div>
+          <div class="h-12 w-12 rounded-2xl bg-rose-500/20 flex items-center justify-center text-2xl">
+            ⚠️
+          </div>
+        </div>
+        <p class="text-xs text-rose-100/80">
+          Xatolar orqali ham o‘rganamiz – bu ham progress.
+        </p>
       </div>
 
-      <div style="background: linear-gradient(135deg, #f3e8ff, #ede9fe); border-radius:14px; padding:20px; box-shadow: 0 8px 30px rgba(2,6,23,0.06); text-center">
-        <div style="font-size:28px; margin-bottom:8px">📊</div>
-        <h3 style="color: #7e22ce; font-weight: 700; margin:0 0 8px 0">Muvaffaqiyat</h3>
-        <p id="successRate" style="font-size:32px; font-weight: 700; color: #0f172a; margin:0">0%</p>
+      <!-- Muvaffaqiyat foizi -->
+      <div class="rounded-2xl border border-sky-700/70 bg-sky-950/60 backdrop-blur-xl p-5 shadow-xl shadow-sky-900/70">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <p class="text-xs uppercase tracking-[0.14em] text-sky-200/80 font-semibold">
+              Muvaffaqiyat darajasi
+            </p>
+            <p class="mt-2 text-3xl md:text-4xl font-bold text-sky-300" id="successRate">0%</p>
+          </div>
+          <div class="h-12 w-12 rounded-2xl bg-sky-500/20 flex items-center justify-center text-2xl">
+            📈
+          </div>
+        </div>
+        <p class="text-xs text-sky-100/80">
+          To‘g‘ri javoblaringiz ulushi (%).
+        </p>
       </div>
-    </div>
+    </section>
 
-    <!-- Chart -->
-    <div style="background: white; padding:20px; border-radius:14px; box-shadow: 0 8px 30px rgba(2,6,23,0.06); border:1px solid rgba(15,23,42,0.04)">
-      <h2 style="color:#0f172a; font-weight:700; font-size:16px; margin:0 0 16px 0">Ball Qo'shilishi</h2>
-      <canvas id="pointsChart" height="80"></canvas>
-    </div>
+    <!-- CHART SECTION (pastga tushirilgan, kattaroq) -->
+    <section class="rounded-2xl border border-slate-800/70 bg-slate-900/70 backdrop-blur-xl p-6 md:p-7 shadow-2xl shadow-slate-950/70 mt-4">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg md:text-xl font-semibold text-slate-50">
+            Ball qo‘shilishi grafigi
+          </h2>
+          <p class="text-xs text-slate-400">
+            O‘tgan vaqt mobaynida qanday qilib ball yig‘ganingizni ko‘rsatadi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Chart wrapper: balandligi kattaroq -->
+      <div class="mt-6 h-[320px] md:h-[420px]">
+        <canvas id="pointsChart"></canvas>
+      </div>
+    </section>
 
   </main>
 
   <script>
-    // Get data from localStorage
+    // === LocalStorage’dan ma’lumot olish ===
     function getUserPoints() {
       try { return JSON.parse(localStorage.getItem('userPoints') || "0"); }
       catch { return 0; }
     }
-
-    function getUserSubmissions() {
-      try { return JSON.parse(localStorage.getItem('userSubmissions') || "{}"); }
-      catch { return {}; }
+    function getCorrectAnswers() {
+      try { return JSON.parse(localStorage.getItem('correctAnswers') || "0"); }
+      catch { return 0; }
+    }
+    function getIncorrectAnswers() {
+      try { return JSON.parse(localStorage.getItem('incorrectAnswers') || "0"); }
+      catch { return 0; }
     }
 
-    // Calculate statistics
     const userPoints = getUserPoints();
-    const submissions = getUserSubmissions();
-    
-    const correctAnswers = Object.values(submissions).filter(s => s.correct).length;
-    const incorrectAnswers = Object.values(submissions).filter(s => !s.correct).length;
+    const correctAnswers = getCorrectAnswers();
+    const incorrectAnswers = getIncorrectAnswers();
     const totalAnswers = correctAnswers + incorrectAnswers;
     const successRate = totalAnswers > 0 ? Math.round((correctAnswers / totalAnswers) * 100) : 0;
 
-    // Update DOM
+    // Statisticlarni DOMga qo‘yish
     document.getElementById("totalPoints").textContent = userPoints;
     document.getElementById("correctAnswers").textContent = correctAnswers;
     document.getElementById("incorrectAnswers").textContent = incorrectAnswers;
     document.getElementById("successRate").textContent = successRate + "%";
 
-    // Create chart showing points progression
+    // === Chart uchun ma’lumotlar (ball o‘sishi tarixi) ===
     const pointsHistory = [];
     const maxPoints = Math.max(userPoints, 100);
-    for(let i = 0; i <= userPoints; i += Math.max(1, Math.ceil(userPoints / 10))) {
+
+    for (let i = 0; i <= userPoints; i += Math.max(1, Math.ceil(userPoints / 10))) {
       pointsHistory.push(i);
     }
-    if(pointsHistory[pointsHistory.length - 1] !== userPoints) {
+    if (pointsHistory[pointsHistory.length - 1] !== userPoints) {
       pointsHistory.push(userPoints);
     }
 
@@ -91,12 +193,12 @@
     const pointsChart = new Chart(ctx, {
       type: 'line',
       data: {
-        labels: pointsHistory.map((_, i) => 'Q' + (i + 1)),
+        labels: pointsHistory.map((_, i) => 'Qadam ' + (i + 1)),
         datasets: [{
           label: 'Ball',
           data: pointsHistory,
           fill: true,
-          backgroundColor: 'rgba(99,102,241,0.1)',
+          backgroundColor: 'rgba(99,102,241,0.16)',
           borderColor: '#6366f1',
           borderWidth: 2,
           tension: 0.4,
@@ -107,16 +209,43 @@
       },
       options: {
         responsive: true,
-        maintainAspectRatio: true,
+        maintainAspectRatio: false, // ✅ container bo‘yicha cho‘ziladi
         plugins: {
           legend: { display: false },
-          tooltip: { enabled: true }
+          tooltip: {
+            enabled: true,
+            backgroundColor: 'rgba(15,23,42,0.95)',
+            borderColor: '#4f46e5',
+            borderWidth: 1,
+            titleColor: '#e5e7eb',
+            bodyColor: '#cbd5f5',
+            padding: 10,
+            cornerRadius: 8
+          }
         },
         scales: {
-          y: { 
-            beginAtZero: true, 
+          x: {
+            ticks: {
+              color: '#94a3b8',
+              font: { size: 11 }
+            },
+            grid: {
+              color: 'rgba(148,163,184,0.24)',
+              drawBorder: false
+            }
+          },
+          y: {
+            beginAtZero: true,
             max: maxPoints,
-            ticks: { stepSize: Math.ceil(maxPoints / 5) }
+            ticks: {
+              stepSize: Math.ceil(maxPoints / 5),
+              color: '#94a3b8',
+              font: { size: 11 }
+            },
+            grid: {
+              color: 'rgba(148,163,184,0.22)',
+              drawBorder: false
+            }
           }
         }
       }

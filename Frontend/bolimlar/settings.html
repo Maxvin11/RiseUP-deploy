@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter','system-ui','sans-serif'],
+          },
+          backgroundImage: {
+            'grid': 'radial-gradient(circle at 1px 1px, rgba(148,163,184,0.18) 1px, transparent 0)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-50 font-sans antialiased">
+
+  <!-- GLOBAL COSMIC BACKGROUND (main/progress/task bilan bir xil stil) -->
+  <div class="pointer-events-none fixed inset-0 -z-30 bg-slate-950"></div>
+
+  <div class="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
+    <div class="absolute -top-40 -left-10 h-80 w-80 rounded-full bg-indigo-500/35 blur-3xl"></div>
+    <div class="absolute -bottom-40 -right-10 h-96 w-96 rounded-full bg-fuchsia-500/35 blur-3xl"></div>
+    <div class="absolute inset-0 opacity-[0.07] bg-grid bg-[length:26px_26px]"></div>
+  </div>
+
+  <div class="pointer-events-none fixed inset-x-0 top-24 -z-10 flex justify-center">
+    <div class="h-64 w-[650px] rounded-[999px] bg-gradient-to-r from-indigo-500/40 via-sky-400/40 to-fuchsia-400/40 blur-3xl opacity-70"></div>
+  </div>
+  <!-- END BACKGROUND -->
+
+  <!-- MAIN CARD -->
+  <div class="max-w-3xl mx-auto mt-10 rounded-2xl border border-slate-800/70 bg-slate-900/80 backdrop-blur-xl shadow-2xl shadow-slate-950/80 px-6 py-7 md:px-8 md:py-8">
+    <h1 class="text-2xl md:text-3xl font-bold text-slate-50 mb-2 tracking-tight">
+      Profile Settings
+    </h1>
+    <p class="text-sm md:text-base text-slate-400 mb-6">
+      Update your personal information
+    </p>
+
+    <!-- PROFILE PHOTO -->
+    <div class="mb-8">
+      <label class="block text-sm font-semibold text-slate-200 mb-2">
+        Profile Photo
+      </label>
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <img
+          id="profileImg"
+          src="https://api.dicebear.com/7.x/bottts/svg?seed=RiseUp"
+          class="w-20 h-20 rounded-xl object-cover border border-slate-700 bg-slate-900 shadow-lg shadow-slate-950/60"
+          alt="Profile avatar"
+        />
+
+        <div class="flex flex-col gap-2">
+          <label
+            class="cursor-pointer bg-slate-800/80 border border-slate-700 text-slate-100 px-4 py-2 rounded-lg font-medium text-sm hover:bg-slate-700/80 transition-colors inline-flex items-center gap-2"
+          >
+            <span>Upload New Photo</span>
+            <input type="file" id="uploadPhoto" class="hidden" accept="image/*">
+          </label>
+
+          <button
+            id="removePhoto"
+            class="text-rose-300 flex items-center gap-1 text-xs font-semibold hover:text-rose-200 transition-colors"
+          >
+            🗑 Remove Photo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL NAME -->
+    <div class="mb-10">
+      <label class="block text-sm font-semibold text-slate-200 mb-2">
+        Full Name
+      </label>
+      <input
+        id="fullName"
+        type="text"
+        class="w-full border border-slate-700 rounded-lg px-4 py-2.5 bg-slate-900/80 text-slate-100 placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/70 focus:border-indigo-400"
+        placeholder="Your Name"
+      >
+    </div>
+
+    <!-- PASSWORD SECTION -->
+    <div class="mt-10 border-t border-slate-800 pt-8">
+      <h2 class="text-xl md:text-2xl font-bold text-slate-50 mb-3">
+        Password & Security
+      </h2>
+      <p class="text-sm text-slate-400 mb-6">
+        Manage your password and account security
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-200 mb-2">
+            New Password
+          </label>
+          <input
+            id="newPass"
+            type="password"
+            class="w-full border border-slate-700 rounded-lg px-4 py-2.5 bg-slate-900/80 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/70 focus:border-indigo-400"
+          >
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-200 mb-2">
+            Confirm Password
+          </label>
+          <input
+            id="confirmPass"
+            type="password"
+            class="w-full border border-slate-700 rounded-lg px-4 py-2.5 bg-slate-900/80 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/70 focus:border-indigo-400"
+          >
+        </div>
+      </div>
+
+      <button
+        id="updatePassBtn"
+        class="mt-5 bg-slate-100 text-slate-900 px-6 py-2 rounded-lg text-sm font-semibold hover:bg-white transition-colors"
+      >
+        Change Password
+      </button>
+    </div>
+
+    <button
+      id="saveAll"
+      class="mt-10 bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-500 text-white px-8 py-3 rounded-xl font-semibold text-base hover:from-indigo-400 hover:via-purple-400 hover:to-fuchsia-400 shadow-lg shadow-fuchsia-500/40 transition-colors w-full sm:w-auto"
+    >
+      Save Changes
+    </button>
+  </div>
+
+  <!-- TOAST -->
+  <div
+    id="toast"
+    class="hidden fixed bottom-5 right-5 bg-slate-900/95 border border-slate-700 text-slate-100 px-5 py-3 rounded-lg shadow-2xl shadow-slate-950/80 text-sm"
+  >
+    Saved successfully!
+  </div>
+
+  <!-- JAVASCRIPT (mantiq o‘sha-o‘sha, faqat rasm URL’lari yangilangan) -->
+  <script>
+    let tempPassword = null; // Parol vaqtinchalik shu yerda turadi
+    const DEFAULT_AVATAR = "https://api.dicebear.com/7.x/bottts/svg?seed=RiseUp";
+
+    window.onload = () => {
+      const savedName = localStorage.getItem("fullName");
+      const savedImg = localStorage.getItem("profileImg");
+
+      if (savedName) fullName.value = savedName;
+      if (savedImg) profileImg.src = savedImg;
+      else profileImg.src = DEFAULT_AVATAR;
+    };
+
+    // Upload new photo
+    uploadPhoto.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const url = URL.createObjectURL(file);
+        profileImg.src = url;
+      }
+    });
+
+    // Remove photo
+    removePhoto.addEventListener("click", () => {
+      profileImg.src = DEFAULT_AVATAR;
+    });
+
+    // Change Password (faqat tekshiradi, lekin localStoragega yozmaydi!)
+    updatePassBtn.addEventListener("click", () => {
+      if (!newPass.value || !confirmPass.value)
+        return showToast("Fill in both password fields!");
+
+      if (newPass.value !== confirmPass.value)
+        return showToast("Passwords do not match!");
+
+      tempPassword = newPass.value; // vaqtinchalik saqlaymiz
+
+      newPass.value = "";
+      confirmPass.value = "";
+
+      showToast("Password ready to save!");
+    });
+
+    // Save Changes (hammasini bitta bosishda saqlaydi)
+    saveAll.addEventListener("click", () => {
+      const nameVal = fullName.value.trim();
+      localStorage.setItem("fullName", nameVal);
+      // also set common username key so other pages (dashboard/login) pick it up
+      if (nameVal) localStorage.setItem('username', nameVal);
+      localStorage.setItem("profileImg", profileImg.src);
+
+      if (tempPassword) {
+        localStorage.setItem("userPassword", tempPassword);
+        tempPassword = null;
+      }
+
+      // notify parent if loaded in iframe (immediate UI update)
+      try {
+        if (window.parent && typeof window.parent.setWelcomeName === 'function') {
+          window.parent.setWelcomeName();
+        }
+      } catch (err) {
+        // ignore cross-origin or other errors
+      }
+
+      showToast("All changes saved!");
+    });
+
+    // Toast
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.innerText = msg;
+      t.classList.remove("hidden");
+
+      setTimeout(() => {
+        t.classList.add("hidden");
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
