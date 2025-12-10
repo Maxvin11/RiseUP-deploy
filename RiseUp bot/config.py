@@ -1,4 +1,4 @@
-TOKEN = "8493550998:AAGxe-5eJ6RhEUZvbPzD0D2nR2AZngwjCU0"
+TOKEN = "8531570304:AAFjC3NZ4iBYha95p2hQHZkkcZHwY3TgtOM"
 user = "postgres.vkjesuovppcmwtdonplg"
 password = "Asadbek_2010"
 port = 6543

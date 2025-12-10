@@ -164,13 +164,31 @@ async def evaluate_answer(task: dict, user_answer_raw: str) -> tuple[bool, str]:
 
 @router.message(CommandStart())
 async def start(message: Message, state: FSMContext):
+    tg_id = message.from_user.id
+
+    # 🔍 Agar avval login qilgan bo'lsa (USER_TOKENS ichida bo'lsa)
+    existing = USER_TOKENS.get(tg_id)
+    if existing:
+        # Har ehtimolga qarshi state ni tozalaymiz
+        await state.clear()
+
+        username = existing.get("username") or message.from_user.full_name or "foydalanuvchi"
+        await message.answer(
+            f"Assalomu alaykum, {username}! 👋\n\n"
+            "Siz allaqachon akkauntingizni botga bog‘lab bo‘lgansiz ✅\n\n"
+            "Quyidagi buyruqlardan foydalanishingiz mumkin:\n"
+            "📌 /task — sayt orqali yaratilgan savollaringiz ro'yxati\n"
+            "📌 /course — kurslar menyusi\n\n"
+            "Yangi savollar yaratish uchun yoki natijangizni bilish uchun riseuply.uz saytiga kiring 😉"
+        )
+        return
+
+    # 🆕 Agar birinchi marta kelayotgan bo'lsa, login jarayonini boshlaymiz
     await state.set_state(sign.login)
     await message.answer(
         "Assalomu alaykum! 👋\n"
-        "Iltimos, website dagi emailingizni kiriting:"
+        "Iltimos, riseuply.uz website dagi emailingizni kiriting:"
     )
-
-
 @router.message(sign.login)
 async def get_login(message: Message, state: FSMContext):
     await state.update_data(login=message.text.strip())
@@ -274,7 +292,7 @@ async def show_tasks(message: Message, state: FSMContext):
         tasks = await resp.json()
 
     if not tasks:
-        await message.answer("📭 Sizda hozircha birorta ham task yo'q.")
+        await message.answer("📭 Sizda hozircha birorta ham task yo'q.\n riseuply.uz saytidan kirib hoziroq boshlang!")
         return
 
     # Inline tugmalar
@@ -289,7 +307,7 @@ async def show_tasks(message: Message, state: FSMContext):
     kb.adjust(1)
 
     await message.answer(
-        f"📚 Sizda jami {len(tasks)} ta task mavjud.\n\n"
+        f"📚 Sizda jami {len(tasks)} ta savollar mavjud.\n\n"
         f"Ko‘rmoqchi bo‘lgan savolingizni tanlang:",
         reply_markup=kb.as_markup()
     )

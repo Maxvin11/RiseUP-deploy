@@ -35,7 +35,8 @@ async def main():
         BotCommand(command = "/start", description="Botni ishga tushirish"),
         BotCommand(command = "/help", description="Yordam"),
         BotCommand(command = "/course", description = "Kurslar ro'yxati"),
-        BotCommand(command = "/ask", description = "AI-yordamchi")
+        BotCommand(command = "/task", description = "Vazifalar ro'yxati"),
+        BotCommand(command = "/ask", description = "AI-yordamchi orqali muloqot"),
 
     ])
     await init()
