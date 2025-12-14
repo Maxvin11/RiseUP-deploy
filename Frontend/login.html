@@ -170,35 +170,14 @@
               <p class="error hidden text-red-400 text-xs mt-1.5">Passwords do not match</p>
             </div>
 
-            <div class="flex items-center justify-between text-xs sm:text-sm" id="extraLogin">
-              <label class="flex items-center space-x-2 text-slate-200 cursor-pointer">
-                <input type="checkbox" class="rounded border-slate-500 text-primary-400 focus:ring-primary-500 bg-slate-900/80">
-                <span data-key="remember_me">Remember me</span>
-              </label>
-              <a href="#" class="text-primary-300 hover:underline font-medium" data-key="forgot_password">Forgot password?</a>
-            </div>
+            
 
             <button type="submit"
               class="w-full bg-gradient-to-r from-primary-500 via-purple-500 to-fuchsia-500 hover:from-primary-600 hover:via-purple-600 hover:to-fuchsia-600 text-white font-medium py-3 rounded-xl shadow-lg shadow-fuchsia-500/40 btn-hover transition-all duration-300" id="submitBtn" data-key="sign_in">
               Sign In
             </button>
 
-            <div class="flex items-center justify-center my-6">
-              <div class="border-t border-slate-700 w-full"></div>
-              <span class="text-slate-400 text-xs mx-3" data-key="or">or</span>
-              <div class="border-t border-slate-700 w-full"></div>
-            </div>
-
-            <button type="button"
-              class="w-full flex items-center justify-center border border-slate-700 py-3 rounded-xl hover:bg-slate-900/70 btn-hover text-slate-100 font-medium transition-all duration-200">
-              <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google" class="h-5 mr-2">
-              <span data-key="continue_google">Continue with Google</span>
-            </button>
-
-            <p class="text-center text-sm text-slate-400 mt-6" id="toggleText" data-key="no_account">
-              Don't have an account?
-              <a href="#" class="text-primary-300 font-semibold hover:underline" id="createLink">Create one</a>
-            </p>
+            
           </form>
         </div>
       </div>
@@ -355,6 +334,27 @@
         localStorage.setItem('access', data.access || '');
         localStorage.setItem('refresh', data.refresh || '');
         localStorage.setItem('username', data.username || (email.split('@')[0]));
+
+      
+        try {
+          const ADMIN_EMAIL = 'admin@gmail.com';
+          const ADMIN_PASSWORD = 'admin123';
+          if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+            localStorage.setItem('admin_session', '1');
+            localStorage.setItem('admin_email', email);
+            localStorage.setItem('admin_name', data.username || 'Admin');
+            localStorage.setItem('admin_role', 'Super admin');
+          } else {
+            // ensure any previous admin flags are removed for non-admin users
+            localStorage.removeItem('admin_session');
+            localStorage.removeItem('admin_email');
+            localStorage.removeItem('admin_name');
+            localStorage.removeItem('admin_role');
+          }
+        } catch (e) {
+          console.warn('Admin localStorage update failed', e);
+        }
+
         alert('✅ Login successful');
         window.location.href = 'dashboard.html';
       } else {

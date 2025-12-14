@@ -149,85 +149,174 @@
   </div>
 
   <!-- JAVASCRIPT (mantiq o‘sha-o‘sha, faqat rasm URL’lari yangilangan) -->
-  <script>
-    let tempPassword = null; // Parol vaqtinchalik shu yerda turadi
-    const DEFAULT_AVATAR = "https://api.dicebear.com/7.x/bottts/svg?seed=RiseUp";
+<script>
+const API = "http://127.0.0.1:8000";
+const token = localStorage.getItem("access"); // используем твой токен
 
-    window.onload = () => {
-      const savedName = localStorage.getItem("fullName");
-      const savedImg = localStorage.getItem("profileImg");
+function authHeader() {
+    return { "Authorization": `Bearer ${token}` };
+}
 
-      if (savedName) fullName.value = savedName;
-      if (savedImg) profileImg.src = savedImg;
-      else profileImg.src = DEFAULT_AVATAR;
-    };
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.remove("hidden");
+    setTimeout(() => toast.classList.add("hidden"), 2500);
+}
 
-    // Upload new photo
-    uploadPhoto.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        const url = URL.createObjectURL(file);
-        profileImg.src = url;
-      }
-    });
+// Helper to resolve avatar URL (prefix with API if relative)
+function resolveAvatarUrl(url) {
+  if (!url) return url;
+  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('//')) return url;
+  // ensure no double slash when joining
+  if (API.endsWith('/') && url.startsWith('/')) return API.slice(0, -1) + url;
+  if (!API.endsWith('/') && !url.startsWith('/')) return API + '/' + url;
+  return API + url;
+}
 
-    // Remove photo
-    removePhoto.addEventListener("click", () => {
-      profileImg.src = DEFAULT_AVATAR;
-    });
+// Загрузка данных профиля
+async function loadSettings() {
+    try {
+        const res = await fetch(`${API}/api/settings/profile/`, {
+            method: "GET",
+            headers: authHeader()
+        });
 
-    // Change Password (faqat tekshiradi, lekin localStoragega yozmaydi!)
-    updatePassBtn.addEventListener("click", () => {
-      if (!newPass.value || !confirmPass.value)
-        return showToast("Fill in both password fields!");
-
-      if (newPass.value !== confirmPass.value)
-        return showToast("Passwords do not match!");
-
-      tempPassword = newPass.value; // vaqtinchalik saqlaymiz
-
-      newPass.value = "";
-      confirmPass.value = "";
-
-      showToast("Password ready to save!");
-    });
-
-    // Save Changes (hammasini bitta bosishda saqlaydi)
-    saveAll.addEventListener("click", () => {
-      const nameVal = fullName.value.trim();
-      localStorage.setItem("fullName", nameVal);
-      // also set common username key so other pages (dashboard/login) pick it up
-      if (nameVal) localStorage.setItem('username', nameVal);
-      localStorage.setItem("profileImg", profileImg.src);
-
-      if (tempPassword) {
-        localStorage.setItem("userPassword", tempPassword);
-        tempPassword = null;
-      }
-
-      // notify parent if loaded in iframe (immediate UI update)
-      try {
-        if (window.parent && typeof window.parent.setWelcomeName === 'function') {
-          window.parent.setWelcomeName();
+        if (!res.ok) {
+            console.error("Ошибка авторизации:", res.status);
+            return;
         }
-      } catch (err) {
-        // ignore cross-origin or other errors
-      }
 
-      showToast("All changes saved!");
-    });
+        const data = await res.json();
+        const fullNameInput = document.getElementById("fullName");
+        const profileImg = document.getElementById("profileImg");
 
-    // Toast
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.innerText = msg;
-      t.classList.remove("hidden");
+        fullNameInput.value = data.first_name || "";
+        profileImg.src = data.avatar
+          ? resolveAvatarUrl(data.avatar)
+          : `https://api.dicebear.com/7.x/bottts/svg?seed=${localStorage.getItem("username") || "User"}`;
 
-      setTimeout(() => {
-        t.classList.add("hidden");
-      }, 2000);
+    } catch (e) {
+        console.error("Ошибка загрузки профиля:", e);
     }
-  </script>
+}
+
+// Сохранение имени
+document.getElementById("saveAll").addEventListener("click", async () => {
+    const fullName = document.getElementById("fullName").value.trim();
+    if (!fullName) return showToast("Введите имя");
+
+    try {
+        const res = await fetch(`${API}/api/settings/name/`, {
+            method: "POST",
+            headers: {
+                ...authHeader(),
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ name: fullName })
+        });
+
+        const data = await res.json();
+        if (data.success) showToast("Имя сохранено");
+        else showToast("Ошибка при сохранении имени");
+
+    } catch (e) {
+        console.error("Ошибка сохранения имени:", e);
+    }
+});
+
+// Загрузка аватара
+document.getElementById("uploadPhoto").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const form = new FormData();
+    form.append("avatar", file);
+
+    try {
+        const res = await fetch(`${API}/api/settings/avatar/`, {
+            method: "POST",
+            headers: authHeader(),
+            body: form
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          // use resolved URL and add cache-buster so browser loads the new file
+          const resolved = resolveAvatarUrl(data.avatar);
+          const sep = resolved.includes('?') ? '&' : '?';
+          document.getElementById("profileImg").src = resolved + sep + new Date().getTime();
+          showToast("Аватар обновлён");
+        }
+
+    } catch (e) {
+        console.error("Ошибка загрузки аватара:", e);
+    }
+});
+
+// Удаление аватара
+document.getElementById("removePhoto").addEventListener("click", async () => {
+    try {
+        const res = await fetch(`${API}/api/settings/avatar/remove/`, {
+            method: "POST",
+            headers: authHeader()
+        });
+
+        const data = await res.json();
+        if (data.success) {
+            document.getElementById("profileImg").src = `https://api.dicebear.com/7.x/bottts/svg?seed=${localStorage.getItem("username") || "User"}`;
+            showToast("Аватар удалён");
+        }
+
+    } catch (e) {
+        console.error("Ошибка удаления аватара:", e);
+    }
+});
+
+// Смена пароля
+document.getElementById("updatePassBtn").addEventListener("click", async () => {
+    const oldPass = prompt("Введите текущий пароль:");
+    if (!oldPass) return;
+
+    const newPassVal = document.getElementById("newPass").value;
+    const confPassVal = document.getElementById("confirmPass").value;
+
+    if (newPassVal !== confPassVal) return showToast("Пароли не совпадают");
+    if (!newPassVal) return showToast("Введите новый пароль");
+
+    try {
+        const res = await fetch(`${API}/api/settings/password/`, {
+            method: "POST",
+            headers: {
+                ...authHeader(),
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                old_password: oldPass,
+                new_password: newPassVal,
+                confirm_password: confPassVal
+            })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+            showToast("Пароль изменён");
+            document.getElementById("newPass").value = "";
+            document.getElementById("confirmPass").value = "";
+        } else {
+            showToast(data.error || "Ошибка смены пароля");
+        }
+
+    } catch (e) {
+        console.error("Ошибка смены пароля:", e);
+    }
+});
+
+// Инициализация
+window.addEventListener("DOMContentLoaded", loadSettings);
+</script>
+
+
 
 </body>
 </html>

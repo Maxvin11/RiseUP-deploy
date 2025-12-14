@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
 from .models import Task
+from .models import UserStats, Profile
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
@@ -55,3 +56,41 @@ class TaskSerializer(serializers.ModelSerializer):
             for opt in options_data:
                 Option.objects.create(task=instance, **opt)
         return instance
+
+class UserStatsSerializer(serializers.ModelSerializer):
+    success_rate = serializers.FloatField(read_only=True)
+
+    class Meta:
+        model = UserStats
+        fields = ["total_points", "correct_answers", "wrong_answers", "success_rate"]
+
+
+class ProfileSerializer(serializers.ModelSerializer):
+    avatar_url = serializers.SerializerMethodField()
+    
+    class Meta:
+        model = Profile
+        fields = ['avatar', 'avatar_url']
+    
+    def get_avatar_url(self, obj):
+        if obj.avatar:
+            return self.context['request'].build_absolute_uri(obj.avatar.url)
+        return None
+
+class UserSerializer(serializers.ModelSerializer):
+    profile = ProfileSerializer()
+    full_name = serializers.CharField(source='first_name', allow_blank=True)
+
+    class Meta:
+        model = User
+        fields = ['id', 'username', 'email', 'full_name', 'profile']
+
+class ChangePasswordSerializer(serializers.Serializer):
+    old_password = serializers.CharField(required=True)
+    new_password1 = serializers.CharField(required=True)
+    new_password2 = serializers.CharField(required=True)
+
+    def validate(self, data):
+        if data['new_password1'] != data['new_password2']:
+            raise serializers.ValidationError("New passwords do not match")
+        return data

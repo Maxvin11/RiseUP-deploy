@@ -2,60 +2,43 @@ import os
 import sys
 import time
 import requests
+from datetime import timedelta
 
 import django
 from django.utils import timezone
-from datetime import timedelta
+from django.db import close_old_connections
 
 # ============================================
-# 1) PATHLAR VA BOT TOKENNI ULASH
+# 0) DJANGO SETUP (MUHIM: importlardan oldin)
 # ============================================
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-# RISEUP/
-#   Backend/       ← bu fayl shu yerda
-#   RiseUp bot/    ← bot shu yerda
-BOT_FOLDER = os.path.normpath(os.path.join(BASE_DIR, "..", "RiseUp bot"))
-sys.path.append(BOT_FOLDER)
-
-# Bot tokeni config.py ichida: TOKEN = "12345:AAAA..."
-from config import TOKEN as BOT_TOKEN  # config.py ichida TOKEN bo‘lishi shart
-
-# ============================================
-# 2) DJANGO SETUP
-# ============================================
+sys.path.insert(0, BASE_DIR)
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "riseup.settings")
 django.setup()
 
-from core.models import Task  # app nomi core
-
+from django.conf import settings
+from core.models import Task  # django.setup() dan keyin!
 
 # ============================================
-# 3) YORDAMCHI FUNKSIYALAR
+# 1) BOT TOKEN (ENG TO‘G‘RI: .env / settings)
 # ============================================
+BOT_TOKEN = getattr(settings, "BOT_TOKEN", None) or os.getenv("BOT_TOKEN")
 
+# ============================================
+# 2) HELPERS
+# ============================================
 def format_datetime(dt):
-    """
-    datetime obyektni chiroyli formatga o'tkazamiz.
-    """
     if not dt:
         return "—"
-
     if timezone.is_naive(dt):
-        dt = timezone.make_aware(dt, timezone.get_current_timezone())
-
-    local_dt = timezone.localtime(dt)
-    return local_dt.strftime("%d.%m.%Y • %H:%M")
+        dt = timezone.make_aware(dt)
+    return timezone.localtime(dt).strftime("%d.%m.%Y • %H:%M")
 
 
 def send_task_to_telegram(task: Task) -> bool:
-    """
-    Bitta taskni o'z egasining Telegram'iga yuboradi.
-    """
     if not BOT_TOKEN:
-        print("❌ BOT_TOKEN topilmadi. config.py ni tekshiring.")
+        print("❌ TELEGRAM_BOT_TOKEN topilmadi (.env yoki settings.py).")
         return False
 
     profile = getattr(task.user, "profile", None)
@@ -85,71 +68,48 @@ def send_task_to_telegram(task: Task) -> bool:
         lines.append(f"📅 *Vaqti:* {format_datetime(task.scheduled_time)}")
 
     lines.append("")
-
-    if task.type == "short":
-        lines.append("✍️ Javobingizni *shu xabarga reply qilib* matn ko‘rinishida yozib yuboring.")
-    else:
-        options = list(task.options.all())
-        if options:
-            lines.append("📌 *Variantlar:*")
-            for i, opt in enumerate(options, start=1):
-                lines.append(f"{i}) {opt.text}")
-        else:
-            lines.append("⚠️ Bu savol uchun variantlar topilmadi.")
-        lines.append("")
-        lines.append("✍️ Javobingizni *shu xabarga reply qilib* yozing (masalan: `1` yoki `Backend`).")
-
-    lines.append("")
-    lines.append("ℹ️ Barcha tasklaringizni ko‘rish uchun /task buyrug‘idan foydalanishingiz mumkin.")
-
-    text = "\n".join(lines)
+    lines.append("✍️ Javobingizni *shu xabarga reply qilib* yozing.")
+    lines.append("ℹ️ /task orqali barcha savollaringizni ko‘rishingiz mumkin.")
 
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     payload = {
         "chat_id": chat_id,
-        "text": text,
+        "text": "\n".join(lines),
         "parse_mode": "Markdown",
     }
 
     try:
         resp = requests.post(url, json=payload, timeout=10)
+        if resp.status_code == 200:
+            print(f"✅ Task #{task.id} {chat_id} ga yuborildi.")
+            return True
+        print(f"❌ Telegram error: {resp.text}")
+        return False
     except Exception as e:
-        print(f"❌ Task #{task.id} yuborishda xatolik: {e}")
-        return False
-
-    if resp.status_code == 200:
-        print(f"✅ Task #{task.id} {chat_id} ga yuborildi.")
-        return True
-    else:
-        print(f"❌ Task #{task.id} yuborilmadi. Telegram javobi:", resp.text)
+        print(f"❌ Telegram request error: {e}")
         return False
 
 
 # ============================================
-# 4) ASOSIY LOOP – ANIQLIK UCHUN VAQT OYNASI
+# 3) LOOP
 # ============================================
-
-# Necha daqiqa ichida rejalashtirilgan tasklar "o‘z vaqtida" deb hisoblanadi
-WINDOW_MINUTES = 2   # 2 daqiqa oynasi: [now - 2m, now]
-
+WINDOW_MINUTES = 2
 
 def main_loop():
     print("🚀 send_tasks.py ishga tushdi. Har 60 sekundda tekshiradi...")
 
-    try:
-        while True:
-            now = timezone.now()
-            print("\n======================")
-            print("🕒 Hozirgi vaqt (server):", format_datetime(now))
+    while True:
+        try:
+            close_old_connections()  # 🔥 Supabase/pooler uchun MUHIM
 
-            # faqat oxirgi WINDOW_MINUTES daqiqa ichida rejalashtirilganlar
+            now = timezone.now()
             window_start = now - timedelta(minutes=WINDOW_MINUTES)
 
             tasks = (
                 Task.objects.filter(
                     scheduled_time__isnull=False,
-                    scheduled_time__gt=window_start,   # juda eski bo‘lmasin
-                    scheduled_time__lte=now,           # vaqti allaqachon yetgan
+                    scheduled_time__gt=window_start,
+                    scheduled_time__lte=now,
                     sent_to_telegram=False,
                     user__profile__telegram_id__isnull=False,
                 )
@@ -158,24 +118,20 @@ def main_loop():
             )
 
             if tasks.exists():
-                print(f"⏰ Oxirgi {WINDOW_MINUTES} daqiqaga mos {tasks.count()} ta task topildi:")
-                for t in tasks:
-                    print(f"   - #{t.id} | scheduled_time = {format_datetime(t.scheduled_time)}")
+                print(f"⏰ {tasks.count()} ta task topildi.")
             else:
-                print(f"🔎 Oxirgi {WINDOW_MINUTES} daqiqa ichida yuboriladigan task topilmadi.")
+                print("🔎 Task topilmadi.")
 
             for task in tasks:
-                ok = send_task_to_telegram(task)
-                if ok:
+                if send_task_to_telegram(task):
                     task.sent_to_telegram = True
                     task.save(update_fields=["sent_to_telegram"])
 
-            # 60 sekund uxlaymiz
             time.sleep(60)
 
-    except KeyboardInterrupt:
-        print("\n🛑 Skript to‘xtatildi (Ctrl+C).")
-
+        except Exception as e:
+            print("❌ LOOP ERROR:", e)
+            time.sleep(10)
 
 if __name__ == "__main__":
     main_loop()

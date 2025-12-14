@@ -66,12 +66,8 @@
       <nav class="hidden md:flex items-center gap-6 text-[18px] font-medium">
         
         
-        <a href="admin/admin-login.html"
-           class="text-slate-200 hover:text-rose-400 transition-colors relative group"
-           data-key="admin">
-          <span>Admin</span>
-          <span class="absolute -bottom-1 left-0 h-[2px] w-0 bg-gradient-to-r from-rose-400 to-orange-400 rounded-full transition-all duration-200 group-hover:w-full"></span>
-        </a>
+        <!-- MODIFIED: add `id="adminLink"` and controlled by localStorage.admin_session -->
+      
       </nav>
 
       <!-- Right controls -->
@@ -558,6 +554,33 @@
 
   });
   </script>
+
+</main>
+
+<!-- MODIFIED: hide Admin nav link unless frontend admin session exists -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      const adminLink = document.getElementById('adminLink');
+      if (!adminLink) return;
+      function updateAdminVisibility() {
+        if (localStorage.getItem('admin_session') === '1') {
+          adminLink.style.display = '';
+        } else {
+          adminLink.style.display = 'none';
+        }
+      }
+      // initial
+      updateAdminVisibility();
+      // react to storage changes (other tabs)
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'admin_session') updateAdminVisibility();
+      });
+    } catch (err) {
+      console.warn('adminLink visibility script error', err);
+    }
+  });
+</script>
 
 </body>
 </html>

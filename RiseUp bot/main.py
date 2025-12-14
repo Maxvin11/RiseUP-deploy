@@ -4,19 +4,8 @@ import logging
 from aiogram.filters import CommandStart, Command
 from aiogram.types import Message, BotCommand
 from handlers.handlers import router
-from tortoise import Tortoise, run_async
-from models import User
 import config
 import os
-
-
-async def init():
-    await Tortoise.init(
-        db_url=f"postgres://{config.user}:{config.password}@{config.host}:{config.port}/{config.dbname}",
-        modules={'models': ['models']}
-    )
-    await Tortoise.generate_schemas()
-
 
 # bazaga ulanish kerak
 
@@ -39,7 +28,6 @@ async def main():
         BotCommand(command = "/ask", description = "AI-yordamchi orqali muloqot"),
 
     ])
-    await init()
     await bot.delete_webhook(drop_pending_updates=True)
     await dp.start_polling(bot, polling_timeout=1)
     

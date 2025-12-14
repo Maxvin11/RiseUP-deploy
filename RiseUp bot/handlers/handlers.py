@@ -14,13 +14,12 @@ from keyboards.engreply import engreply
 from keyboards.frontend import front
 from keyboards.rufront import rufront
 from keyboards.engfront import engfront
-from keyboards.balans import balans
-from models import User
 
 import re
 import os
 import aiohttp
 import asyncio
+import time
 from datetime import datetime
 
 router = Router()
@@ -34,6 +33,63 @@ API_TASK_DETAIL = "http://127.0.0.1:8000/api/tasks/{id}/"
 
 # telegram_id -> {"access": ..., "refresh": ..., "email": ..., "username": ...}
 USER_TOKENS = {}
+
+# ==================== GLOBAL AIOHTTP SESSION (LAG + UNCLOSED FIX) ====================
+
+HTTP_SESSION: aiohttp.ClientSession | None = None
+
+
+def set_api_base(url: str):
+    """
+    Productionga chiqqanda 127.0.0.1 o'rniga domain qo'yish uchun:
+    set_api_base("https://api.riseuply.uz")
+    """
+    global API_LOGIN, API_LINK_TG, API_TASKS, API_TASK_DETAIL
+    url = url.rstrip("/")
+    API_LOGIN = f"{url}/api/auth/login/"
+    API_LINK_TG = f"{url}/api/auth/link-telegram/"
+    API_TASKS = f"{url}/api/tasks/"
+    API_TASK_DETAIL = f"{url}/api/tasks/{{id}}/"
+
+
+async def init_http_session():
+    """main.py startup'ida chaqirasiz."""
+    global HTTP_SESSION
+    if HTTP_SESSION is None or HTTP_SESSION.closed:
+        timeout = aiohttp.ClientTimeout(total=20, connect=10, sock_read=20)
+        connector = aiohttp.TCPConnector(limit=50, ttl_dns_cache=300)
+        HTTP_SESSION = aiohttp.ClientSession(timeout=timeout, connector=connector)
+
+
+async def close_http_session():
+    """main.py shutdown'ida chaqirasiz."""
+    global HTTP_SESSION
+    if HTTP_SESSION and not HTTP_SESSION.closed:
+        await HTTP_SESSION.close()
+    HTTP_SESSION = None
+
+
+async def api_request(method: str, url: str, *, access: str | None = None, json: dict | None = None):
+    """
+    Barcha API call shu orqali o'tsin.
+    Unclosed connection bo'lmasligi uchun 'async with' ishlatadi.
+    """
+    if HTTP_SESSION is None or HTTP_SESSION.closed:
+        await init_http_session()
+
+    headers = {}
+    if access:
+        headers["Authorization"] = f"Bearer {access}"
+
+    async with HTTP_SESSION.request(method, url, json=json, headers=headers) as resp:
+        # Connection reuse (keep-alive) uchun body o'qilishi muhim
+        ctype = resp.headers.get("Content-Type", "")
+        if "application/json" in ctype:
+            data = await resp.json()
+        else:
+            data = await resp.text()
+
+        return resp.status, data
 
 
 # ==================== YORDAMCHI FUNKSIYALAR ====================
@@ -189,6 +245,8 @@ async def start(message: Message, state: FSMContext):
         "Assalomu alaykum! 👋\n"
         "Iltimos, riseuply.uz website dagi emailingizni kiriting:"
     )
+
+
 @router.message(sign.login)
 async def get_login(message: Message, state: FSMContext):
     await state.update_data(login=message.text.strip())
@@ -204,37 +262,37 @@ async def get_password(message: Message, state: FSMContext):
     email = data["login"]
     password = data["password"]
 
-    async with aiohttp.ClientSession() as session:
-        # 1) LOGIN
-        resp = await session.post(API_LOGIN, json={
-            "email": email,
-            "password": password
-        })
+    # 1) LOGIN
+    status, tokens = await api_request("POST", API_LOGIN, json={
+        "email": email,
+        "password": password
+    })
 
-        if resp.status != 200:
-            await message.answer("❌ Email yoki parol noto‘g‘ri!\n/start bilan qaytadan urinib ko‘ring.")
-            await state.clear()
-            return
+    if status != 200:
+        await message.answer("❌ Email yoki parol noto‘g‘ri!\n/start bilan qaytadan urinib ko‘ring.")
+        await state.clear()
+        return
 
-        tokens = await resp.json()
-        access = tokens["access"]
-        username = tokens["username"]
+    access = tokens["access"]
+    username = tokens.get("username") or "foydalanuvchi"
 
-        # 2) TELEGRAM ID NI BOG‘LAYMIZ
-        tg_id = message.from_user.id
-        await session.post(
-            API_LINK_TG,
-            json={"telegram_id": tg_id},
-            headers={"Authorization": f"Bearer {access}"}
-        )
+    # 2) TELEGRAM ID NI BOG‘LAYMIZ
+    tg_id = message.from_user.id
+    await api_request(
+        "POST",
+        API_LINK_TG,
+        access=access,
+        json={"telegram_id": tg_id}
+    )
 
-        # 2.1) TOKENLARNI XOTIRAGA SAQLAYMIZ
-        USER_TOKENS[tg_id] = {
-            "access": tokens["access"],
-            "refresh": tokens.get("refresh"),
-            "email": email,
-            "username": username,
-        }
+    # 2.1) TOKENLARNI XOTIRAGA SAQLAYMIZ
+    USER_TOKENS[tg_id] = {
+        "access": tokens["access"],
+        "refresh": tokens.get("refresh"),
+        "email": email,
+        "username": username,
+        "saved_at": time.time(),
+    }
 
     # 3) Foydalanuvchiga salom
     await message.answer(
@@ -254,7 +312,6 @@ async def show_tasks(message: Message, state: FSMContext):
     /task -> backend'dan aynan shu foydalanuvchining tasklarini olib keladi
     va inline tugmalar bilan chiqaradi.
     """
-    # eski javob state bo‘lsa, tozalab yuboramiz
     await state.clear()
 
     tg_id = message.from_user.id
@@ -272,32 +329,25 @@ async def show_tasks(message: Message, state: FSMContext):
 
     access = tokens["access"]
 
-    async with aiohttp.ClientSession() as session:
-        resp = await session.get(
-            API_TASKS,
-            headers={"Authorization": f"Bearer {access}"}
+    status, tasks = await api_request("GET", API_TASKS, access=access)
+
+    if status == 401:
+        await message.answer(
+            "⛔ Sessiyangiz tugagan ko'rinadi.\n"
+            "Iltimos, /start orqali qaytadan login qiling."
         )
+        return
 
-        if resp.status == 401:
-            await message.answer(
-                "⛔ Sessiyangiz tugagan ko'rinadi.\n"
-                "Iltimos, /start orqali qaytadan login qiling."
-            )
-            return
-
-        if resp.status != 200:
-            await message.answer("⚠️ Tasklarni olishda xatolik yuz berdi. Keyinroq qayta urinib ko‘ring.")
-            return
-
-        tasks = await resp.json()
+    if status != 200:
+        await message.answer("⚠️ Tasklarni olishda xatolik yuz berdi. Keyinroq qayta urinib ko‘ring.")
+        return
 
     if not tasks:
         await message.answer("📭 Sizda hozircha birorta ham task yo'q.\n riseuply.uz saytidan kirib hoziroq boshlang!")
         return
 
-    # Inline tugmalar
     kb = InlineKeyboardBuilder()
-    for t in tasks[:10]:  # ko'pi bilan 10 ta tugma
+    for t in tasks[:10]:
         title = t["title"]
         short_title = title if len(title) <= 20 else title[:17] + "..."
         kb.button(
@@ -315,11 +365,6 @@ async def show_tasks(message: Message, state: FSMContext):
 
 @router.callback_query(F.data.startswith("task_"))
 async def show_task_detail(callback: CallbackQuery, state: FSMContext):
-    """
-    Inline tugmadan kelgan callback -> aniq bitta task haqida
-    batafsil ma'lumot (savol, turi, variantlar, sana-vaqt) va
-    foydalanuvchini javob yozish state'iga o'tkazamiz.
-    """
     tg_id = callback.from_user.id
     tokens = USER_TOKENS.get(tg_id)
 
@@ -331,18 +376,12 @@ async def show_task_detail(callback: CallbackQuery, state: FSMContext):
     access = tokens["access"]
     task_id = int(callback.data.split("_")[1])
 
-    async with aiohttp.ClientSession() as session:
-        resp = await session.get(
-            API_TASK_DETAIL.format(id=task_id),
-            headers={"Authorization": f"Bearer {access}"}
-        )
+    status, task = await api_request("GET", API_TASK_DETAIL.format(id=task_id), access=access)
 
-        if resp.status != 200:
-            await callback.message.answer("⚠️ Bu taskni olishda xatolik yuz berdi.")
-            await callback.answer()
-            return
-
-        task = await resp.json()
+    if status != 200:
+        await callback.message.answer("⚠️ Bu taskni olishda xatolik yuz berdi.")
+        await callback.answer()
+        return
 
     type_map = {
         "short": "Qisqa javob",
@@ -364,7 +403,6 @@ async def show_task_detail(callback: CallbackQuery, state: FSMContext):
 
     lines.append("")
 
-    # Savol turi bo'yicha extra ma'lumot
     if task["type"] == "short":
         lines.append("✍️ Bu savol qisqa javob talab qiladi.")
         lines.append("Javobingizni matn ko‘rinishida yozib yuboring (masalan: Backend).")
@@ -387,25 +425,19 @@ async def show_task_detail(callback: CallbackQuery, state: FSMContext):
 
     await callback.message.edit_text("\n".join(lines))
 
-    # state ga task_id ni saqlaymiz
     await state.set_state(TaskSolve.waiting_answer)
     await state.update_data(task_id=task_id)
-
     await callback.answer()
 
 
 @router.message(Command("cancel"))
 async def cancel_answer(message: Message, state: FSMContext):
-    """Task javob berishni bekor qilish."""
     await state.clear()
     await message.answer("❌ Javob berish bekor qilindi. Istasangiz /task bilan qayta tanlashingiz mumkin.")
 
 
 @router.message(TaskSolve.waiting_answer)
 async def check_task_answer(message: Message, state: FSMContext):
-    """
-    Foydalanuvchi /task orqali tanlangan taskga javob yozganda avtomatik tekshiradi.
-    """
     tg_id = message.from_user.id
     tokens = USER_TOKENS.get(tg_id)
 
@@ -423,38 +455,25 @@ async def check_task_answer(message: Message, state: FSMContext):
 
     access = tokens["access"]
 
-    async with aiohttp.ClientSession() as session:
-        resp = await session.get(
-            API_TASK_DETAIL.format(id=task_id),
-            headers={"Authorization": f"Bearer {access}"}
-        )
+    status, task = await api_request("GET", API_TASK_DETAIL.format(id=task_id), access=access)
 
-        if resp.status != 200:
-            await message.answer("⚠️ Taskni olishda xatolik yuz berdi.")
-            await state.clear()
-            return
-
-        task = await resp.json()
+    if status != 200:
+        await message.answer("⚠️ Taskni olishda xatolik yuz berdi.")
+        await state.clear()
+        return
 
     correct, result_text = await evaluate_answer(task, message.text or "")
     await message.answer(result_text, parse_mode="Markdown")
 
-    # task javob berish tugadi
     await state.clear()
     await message.answer("🔁 Yana savol ko‘rmoqchi bo‘lsangiz, /task buyrug‘ini yuboring.")
 
 
-# === YANGI HANDLER: scheduler yuborgan xabarga REPLY qilib yozganda ===
 @router.message(F.reply_to_message & F.text & ~F.text.startswith("/"))
 async def reply_task_answer(message: Message):
-    """
-    Foydalanuvchi send_tasks.py yuborgan xabarga Reply qilib javob yozsa,
-    xabar matnidan `Task #id` ni topamiz va javobni tekshiramiz.
-    """
     tg_id = message.from_user.id
     tokens = USER_TOKENS.get(tg_id)
     if not tokens:
-        # user login bo'lmagan bo'lsa, tekshirmaymiz
         return
 
     replied = message.reply_to_message
@@ -467,17 +486,11 @@ async def reply_task_answer(message: Message):
 
     task_id = int(m.group(1))
 
-    async with aiohttp.ClientSession() as session:
-        resp = await session.get(
-            API_TASK_DETAIL.format(id=task_id),
-            headers={"Authorization": f"Bearer {tokens['access']}"}
-        )
+    status, task = await api_request("GET", API_TASK_DETAIL.format(id=task_id), access=tokens["access"])
 
-        if resp.status != 200:
-            await message.answer("⚠️ Savolni olishda xatolik yuz berdi.")
-            return
-
-        task = await resp.json()
+    if status != 200:
+        await message.answer("⚠️ Savolni olishda xatolik yuz berdi.")
+        return
 
     correct, result_text = await evaluate_answer(task, message.text or "")
     await message.answer(result_text, parse_mode="Markdown")
@@ -535,6 +548,7 @@ Speaking va writing odatlarini shakllantirish
 🤖 Velmaro AI dan /ask buyrug'ini bosib foydalanishingiz mumkin har safar 1 martalik savol bilan 
 """)
 
+# ==================== Kurslar menyusi ====================
 
 @router.message(F.text == "Backend")
 async def backen(message: Message):

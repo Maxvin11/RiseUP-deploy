@@ -4,7 +4,9 @@ Django settings for riseup project.
 
 from pathlib import Path
 from datetime import timedelta
+import os
 
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'django-insecure-p=4%n$c&-mzp6k)2$=#0ug16-=e)e2$g2efysdy1$7n@0g@wko'
@@ -65,9 +67,18 @@ WSGI_APPLICATION = 'riseup.wsgi.application'
 #  DATABASE
 # ==========================================================
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "postgres",
+        "USER": "postgres.svkgdvjlancqxcyfinqb",
+        "PASSWORD": "Riseup_2025",
+        "HOST": "aws-1-ap-northeast-2.pooler.supabase.com",
+        "PORT": "6543",
+        "OPTIONS": {
+            "sslmode": "require",
+            "connect_timeout": 10,
+        },
+        "CONN_MAX_AGE": 0, 
     }
 }
 
