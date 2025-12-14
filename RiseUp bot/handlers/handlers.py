@@ -298,8 +298,8 @@ async def get_password(message: Message, state: FSMContext):
     await message.answer(
         f"✅ Akkauntingiz botga muvaffaqiyatli bog‘landi!\n"
         f"Xush kelibsiz, {username.title()}! 🎉\n\n"
-        f"📌 /course — kurslar menyusi\n"
-        f"📌 /task — sayt orqali yaratilgan savollaringiz ro'yxati"
+        f"📌/task — sayt orqali yaratilgan savollaringiz ro'yxati\n"
+        f"📌/course — kurslar menyusi"
     )
     await state.clear()
 
@@ -464,7 +464,14 @@ async def check_task_answer(message: Message, state: FSMContext):
 
     correct, result_text = await evaluate_answer(task, message.text or "")
     await message.answer(result_text, parse_mode="Markdown")
-
+    
+    async with aiohttp.ClientSession() as session:
+        await session.post(
+            "http://127.0.0.1:8000/api/stats/update/",
+            json={"correct": correct},
+            headers={"Authorization": f"Bearer {tokens['access']}"}
+        )
+        
     await state.clear()
     await message.answer("🔁 Yana savol ko‘rmoqchi bo‘lsangiz, /task buyrug‘ini yuboring.")
 
@@ -495,9 +502,14 @@ async def reply_task_answer(message: Message):
     correct, result_text = await evaluate_answer(task, message.text or "")
     await message.answer(result_text, parse_mode="Markdown")
 
+    async with aiohttp.ClientSession() as session:
+        await session.post(
+            "http://127.0.0.1:8000/api/stats/update/",
+            json={"correct": correct},
+            headers={"Authorization": f"Bearer {tokens['access']}"}
+        )
 
-# ==================== KURS MENYU / BOSHQA HANDLERLAR ====================
-# (pastdagi barcha eski handlerlaring o‘sha holicha)
+# ==================== KURS MENYU ====================
 
 @router.message(Command("course"))
 async def start_menu(message: Message):

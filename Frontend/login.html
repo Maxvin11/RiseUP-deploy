@@ -323,7 +323,8 @@
         localStorage.setItem('access', data.access || '');
         localStorage.setItem('refresh', data.refresh || '');
         localStorage.setItem('username', data.username || (name || email.split('@')[0]));
-        alert('✅ Registration successful');
+        try { localStorage.setItem('lastContentPage', 'bolimlar/progress.html'); } catch(e) { /* ignore */ }
+        alert('✅ Registratsiya muvaffaqiyatli yakunlandi');
         window.location.href = 'dashboard.html';
       } else {
         alert(data.error || 'Registration failed');
@@ -355,7 +356,8 @@
           console.warn('Admin localStorage update failed', e);
         }
 
-        alert('✅ Login successful');
+        try { localStorage.setItem('lastContentPage', 'bolimlar/progress.html'); } catch(e) { /* ignore */ }
+        alert('✅ Kirish muvaffaqiyatli yakunlandi');
         window.location.href = 'dashboard.html';
       } else {
         alert(data.error || 'Login failed');

@@ -38,38 +38,13 @@
   <div class="relative p-5 md:p-8">
     <div class="max-w-7xl mx-auto space-y-6">
 
-      <!-- HEADER -->
-      <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <p class="text-xs uppercase tracking-[0.18em] text-sky-300/90 mb-1">
-            Dashboard
-          </p>
-          <h1 class="text-2xl md:text-3xl font-bold text-white flex items-center gap-3">
-            <span id="userGreeting">Welcome back</span>
-            <span class="text-base font-normal text-slate-400 hidden sm:inline" id="userNameLabel"></span>
-          </h1>
-          <p class="text-sm text-slate-300 mt-1">
-            Track your learning streak, course progress and study time in one place.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <div class="flex items-center gap-2 rounded-2xl bg-slate-950/70 border border-slate-700/80 px-3 py-1.5 text-xs text-slate-200">
-            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Today focus: <span id="todayMinutes" class="font-semibold text-emerald-300">36</span> min</span>
-          </div>
-          <div class="flex items-center gap-1 text-xs text-slate-400 border border-slate-700/80 rounded-2xl bg-slate-950/70 px-3 py-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-            <span id="streakLabel">7-day streak</span>
-          </div>
-        </div>
-      </header>
+      
 
       <!-- TOP ROW: STATS + FOCUS SESSION -->
       <section class="grid grid-cols-1 lg:grid-cols-4 gap-5">
 
         <!-- main stats (3 cards) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 lg:col-span-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-4 lg:col-span-3">
 
           <!-- Card 1 -->
           <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-4 shadow-lg shadow-slate-950/70 backdrop-blur-xl flex items-center justify-between">
@@ -108,53 +83,12 @@
           </div>
         </div>
 
-        <!-- focus session -->
-        <div class="bg-slate-900/80 border border-indigo-500/80 rounded-2xl p-4 shadow-xl shadow-indigo-500/40 backdrop-blur-xl relative overflow-hidden">
-          <div class="pointer-events-none absolute -top-10 -right-10 h-24 w-24 rounded-full bg-indigo-500/40 blur-2xl"></div>
-          <div class="relative">
-            <p class="text-xs uppercase tracking-[0.18em] text-indigo-200 mb-1">Focus Session</p>
-            <h2 class="text-sm font-semibold text-white mb-2">Today’s learning target</h2>
-            <p class="text-[11px] text-slate-300 mb-3">
-              Try to reach at least <span class="font-semibold text-sky-200">45 minutes</span> of deep work.
-            </p>
-
-            <div class="flex items-center gap-3">
-              <div class="relative h-20 w-20">
-                <svg class="h-20 w-20 -rotate-90">
-                  <circle cx="40" cy="40" r="30" class="stroke-slate-700" stroke-width="7" fill="none"></circle>
-                  <circle id="focusCircle" cx="40" cy="40" r="30" class="stroke-sky-400" stroke-width="7" fill="none"
-                          stroke-linecap="round" stroke-dasharray="188.4" stroke-dashoffset="0"></circle>
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center">
-                  <span id="focusPercent" class="text-sm font-semibold text-sky-200">80%</span>
-                  <span class="text-[9px] text-slate-400">of goal</span>
-                </div>
-              </div>
-              <div class="flex-1 space-y-1">
-                <p class="text-xs text-slate-200">
-                  Time today: <span class="font-semibold text-emerald-300" id="focusMinutesLabel">36 min</span>
-                </p>
-                <div class="w-full bg-slate-800 rounded-full h-1.5">
-                  <div id="focusBar" class="h-1.5 rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400" style="width:80%"></div>
-                </div>
-                <p class="text-[10px] text-slate-400">
-                  Tip: Short 25-min pomodoro sessions give better focus.
-                </p>
-              </div>
-            </div>
-
-            <button
-              class="mt-3 w-full rounded-xl bg-slate-950/80 border border-sky-400/80 text-[11px] text-sky-200 py-2 flex items-center justify-center gap-2 hover:bg-sky-500/10 transition">
-              Start 25-min focus timer
-              <span>⏱</span>
-            </button>
-          </div>
-        </div>
+        
 
       </section>
 
       <!-- MIDDLE: COURSE CARDS -->
-      <section class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-stretch mt-2">
+      <section class="grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch mt-2">
 
         <!-- COURSES LIST -->
         <div class="xl:col-span-2 space-y-4">
@@ -167,10 +101,10 @@
             </span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
 
             <!-- JS -->
-            <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl overflow-hidden shadow-lg shadow-slate-950/80 hover:border-sky-400/80 transition-all duration-200">
+            <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl overflow-hidden shadow-lg shadow-slate-950/80 hover:border-sky-400/80 transition-all duration-200 h-full flex flex-col">
               <div class="h-32 bg-gradient-to-br from-orange-400 via-amber-500 to-red-500 flex items-center justify-center">
                 <div class="text-center">
                   <p class="text-3xl font-extrabold text-white drop-shadow-lg">JS</p>
@@ -199,7 +133,7 @@
             </div>
 
             <!-- React -->
-            <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl overflow-hidden shadow-lg shadow-slate-950/80 hover:border-emerald-400/80 transition-all duration-200">
+            <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl overflow-hidden shadow-lg shadow-slate-950/80 hover:border-emerald-400/80 transition-all duration-200 h-full flex flex-col">
               <div class="h-32 bg-gradient-to-br from-cyan-400 via-sky-500 to-blue-600 flex items-center justify-center">
                 <div class="text-center">
                   <p class="text-3xl font-extrabold text-white drop-shadow-lg">⚛️</p>
@@ -228,7 +162,7 @@
             </div>
 
             <!-- Python -->
-            <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl overflow-hidden shadow-lg shadow-slate-950/80 hover:border-fuchsia-400/80 transition-all duration-200">
+            <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl overflow-hidden shadow-lg shadow-slate-950/80 hover:border-fuchsia-400/80 transition-all duration-200 h-full flex flex-col">
               <div class="h-32 bg-gradient-to-br from-purple-500 via-fuchsia-500 to-pink-600 flex items-center justify-center">
                 <p class="text-4xl drop-shadow-lg">🐍</p>
               </div>
@@ -256,50 +190,7 @@
           </div>
         </div>
 
-        <!-- RIGHT SIDE: ACTIVITY LIST -->
-        <aside class="bg-slate-900/80 border border-slate-700/80 rounded-2xl shadow-lg shadow-slate-950/80 p-4 backdrop-blur-xl flex flex-col">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <p class="text-[10px] uppercase tracking-[0.16em] text-sky-200 mb-1">Recent activity</p>
-              <h2 class="text-sm font-semibold text-white">Last study sessions</h2>
-            </div>
-            <span class="text-lg">📅</span>
-          </div>
-
-          <div class="space-y-3 text-[11px] flex-1">
-            <div class="flex items-center justify-between rounded-xl bg-slate-950/70 border border-slate-700/80 px-3 py-2">
-              <div>
-                <p class="text-slate-100 font-medium">Finished “Loops” lesson</p>
-                <p class="text-slate-400 text-[10px]">JavaScript • 24 min • Today</p>
-              </div>
-              <span class="text-[10px] text-emerald-300">+24 XP</span>
-            </div>
-            <div class="flex items-center justify-between rounded-xl bg-slate-950/70 border border-slate-700/80 px-3 py-2">
-              <div>
-                <p class="text-slate-100 font-medium">Watched React hooks video</p>
-                <p class="text-slate-400 text-[10px]">React • 18 min • Yesterday</p>
-              </div>
-              <span class="text-[10px] text-sky-300">+18 XP</span>
-            </div>
-            <div class="flex items-center justify-between rounded-xl bg-slate-950/70 border border-slate-700/80 px-3 py-2">
-              <div>
-                <p class="text-slate-100 font-medium">Solved 5 Python tasks</p>
-                <p class="text-slate-400 text-[10px]">Python • 32 min • 2 days ago</p>
-              </div>
-              <span class="text-[10px] text-fuchsia-300">+32 XP</span>
-            </div>
-          </div>
-
-          <button
-            class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950/70 text-[11px] text-slate-200 py-2 hover:bg-slate-900 transition flex items-center justify-center gap-2">
-            View full history
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24"
-                 stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </button>
-        </aside>
+        <!-- Recent activity removed per request -->
       </section>
 
       <!-- BOTTOM: 2 CHARTS (DONUT + LINE) -->
@@ -330,7 +221,7 @@
                 <div class="w-3.5 h-3.5 rounded bg-slate-400/80"></div>
                 <div>
                   <p class="text-slate-100 font-medium">Not Started</p>
-                  <p class="text-[11px] text-slate-400">Courses you haven’t touched yet</p>
+                  <p class="text-[11px] text-slate-400">Courses you haven't touched yet</p>
                 </div>
               </div>
               <div class="flex items-center gap-3">
@@ -392,21 +283,48 @@
   </div>
 
   <script>
-    // ---- USER NAME ----
-    (function setUserName() {
-      const username = localStorage.getItem('username') || localStorage.getItem('user') || '';
+    // Modularized progress page script
+    function loadData() {
+      return {
+        username: localStorage.getItem('username') || localStorage.getItem('user') || '',
+        totals: {
+          totalCourses: 3,
+          completedCourses: 2,
+          avgProgress: 70
+        },
+        focus: {
+          goalMinutes: 45,
+          todayMinutes: 36
+        },
+        donut: {
+          labels: ['Not Started', 'In Progress', 'Completed'],
+          data: [10, 25, 65]
+        },
+        weekly: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          data: [30, 24, 40, 52, 35, 18, 10]
+        }
+      };
+    }
+
+    function renderUser(state) {
       const nameLabel = document.getElementById('userNameLabel');
-      if (!username) return;
-      const pretty = username.split('@')[0];
+      if (!state.username) return;
+      const pretty = state.username.split('@')[0];
       if (nameLabel) nameLabel.textContent = `· ${pretty}`;
-    })();
+    }
 
-    // ---- FOCUS MINI-GOAL (front-end dummy) ----
-    (function focusGoal() {
-      const goalMinutes = 45;
-      const todayMinutes = 36; // shu yerda hozircha statik
-      const percent = Math.min(100, Math.round(todayMinutes / goalMinutes * 100));
+    function renderTotals(state) {
+      const tc = document.getElementById('totalCourses');
+      const cc = document.getElementById('completedCourses');
+      const ap = document.getElementById('avgProgress');
+      if (tc) tc.textContent = state.totals.totalCourses + '';
+      if (cc) cc.textContent = state.totals.completedCourses + '';
+      if (ap) ap.textContent = state.totals.avgProgress + '%';
+    }
 
+    function updateFocusUI(focus) {
+      const percent = Math.min(100, Math.round(focus.todayMinutes / focus.goalMinutes * 100));
       const focusPercentEl = document.getElementById('focusPercent');
       const focusMinutesLabel = document.getElementById('focusMinutesLabel');
       const todayMinutesEl = document.getElementById('todayMinutes');
@@ -414,8 +332,8 @@
       const focusCircle = document.getElementById('focusCircle');
 
       if (focusPercentEl) focusPercentEl.textContent = percent + '%';
-      if (focusMinutesLabel) focusMinutesLabel.textContent = todayMinutes + ' min';
-      if (todayMinutesEl) todayMinutesEl.textContent = todayMinutes + '';
+      if (focusMinutesLabel) focusMinutesLabel.textContent = focus.todayMinutes + ' min';
+      if (todayMinutesEl) todayMinutesEl.textContent = focus.todayMinutes + '';
       if (focusBar) focusBar.style.width = percent + '%';
 
       if (focusCircle) {
@@ -425,117 +343,136 @@
         focusCircle.style.strokeDasharray = circumference;
         focusCircle.style.strokeDashoffset = offset;
       }
-    })();
+    }
 
-    // ---- DONUT CHART ----
-    const ctx = document.getElementById('progressChart');
-    const progressChart = new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-        labels: ['Not Started', 'In Progress', 'Completed'],
-        datasets: [{
-          data: [10, 25, 65],
-          backgroundColor: [
-            'rgba(148, 163, 184, 0.5)',   // slate
-            'rgba(56, 189, 248, 0.9)',    // sky
-            'rgba(52, 211, 153, 0.9)'     // emerald
-          ],
-          borderColor: [
-            'rgba(148, 163, 184, 1)',
-            'rgba(56, 189, 248, 1)',
-            'rgba(52, 211, 153, 1)'
-          ],
-          borderWidth: 2,
-          cutout: '65%'
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: '#020617',
-            padding: 10,
-            cornerRadius: 8,
-            titleFont: { size: 12 },
-            bodyFont: { size: 11 },
-            bodyColor: '#e5e7eb'
+    function createDonutChart(ctxEl, donut) {
+      if (!ctxEl) return null;
+      return new Chart(ctxEl, {
+        type: 'doughnut',
+        data: {
+          labels: donut.labels,
+          datasets: [{
+            data: donut.data,
+            backgroundColor: [
+              'rgba(148, 163, 184, 0.5)',
+              'rgba(56, 189, 248, 0.9)',
+              'rgba(52, 211, 153, 0.9)'
+            ],
+            borderColor: [
+              'rgba(148, 163, 184, 1)',
+              'rgba(56, 189, 248, 1)',
+              'rgba(52, 211, 153, 1)'
+            ],
+            borderWidth: 2,
+            cutout: '65%'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#020617',
+              padding: 10,
+              cornerRadius: 8,
+              titleFont: { size: 12 },
+              bodyFont: { size: 11 },
+              bodyColor: '#e5e7eb'
+            }
           }
         }
-      }
-    });
+      });
+    }
 
-    // Center percent animation
-    const progressValue = document.getElementById('progressValue');
-    let counter = 0;
-    const target = 65;
-    const interval = setInterval(() => {
-      if (!progressValue) return clearInterval(interval);
-      if (counter >= target) {
-        clearInterval(interval);
-      } else {
+    function createWeeklyChart(ctxEl, weekly) {
+      if (!ctxEl) return null;
+      return new Chart(ctxEl, {
+        type: 'line',
+        data: {
+          labels: weekly.labels,
+          datasets: [{
+            label: 'Minutes',
+            data: weekly.data,
+            borderColor: 'rgba(56,189,248,1)',
+            backgroundColor: 'rgba(56,189,248,0.12)',
+            tension: 0.35,
+            fill: true,
+            borderWidth: 2,
+            pointRadius: 3,
+            pointBackgroundColor: 'rgba(56,189,248,1)'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#020617',
+              padding: 8,
+              cornerRadius: 8,
+              titleFont: { size: 11 },
+              bodyFont: { size: 11 },
+              bodyColor: '#e5e7eb'
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(30,64,175,0.3)' },
+              ticks: { color: '#cbd5f5', font: { size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(15,23,42,0.7)' },
+              ticks: { color: '#9ca3af', font: { size: 10 }, stepSize: 10 }
+            }
+          }
+        }
+      });
+    }
+
+    function animateProgressValue(target) {
+      const progressValue = document.getElementById('progressValue');
+      if (!progressValue) return;
+      let counter = 0;
+      const interval = setInterval(() => {
+        if (counter >= target) return clearInterval(interval);
         counter++;
         progressValue.textContent = counter + '%';
-      }
-    }, 20);
+      }, 20);
+    }
 
-    // ---- WEEKLY LINE CHART ----
-    const weeklyCtx = document.getElementById('weeklyChart');
-    const weekLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    const weekData = [30, 24, 40, 52, 35, 18, 10]; // minutes
-
-    new Chart(weeklyCtx, {
-      type: 'line',
-      data: {
-        labels: weekLabels,
-        datasets: [{
-          label: 'Minutes',
-          data: weekData,
-          borderColor: 'rgba(56,189,248,1)',
-          backgroundColor: 'rgba(56,189,248,0.12)',
-          tension: 0.35,
-          fill: true,
-          borderWidth: 2,
-          pointRadius: 3,
-          pointBackgroundColor: 'rgba(56,189,248,1)'
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: '#020617',
-            padding: 8,
-            cornerRadius: 8,
-            titleFont: { size: 11 },
-            bodyFont: { size: 11 },
-            bodyColor: '#e5e7eb'
-          }
-        },
-        scales: {
-          x: {
-            grid: { color: 'rgba(30,64,175,0.3)' },
-            ticks: { color: '#cbd5f5', font: { size: 11 } }
-          },
-          y: {
-            beginAtZero: true,
-            grid: { color: 'rgba(15,23,42,0.7)' },
-            ticks: { color: '#9ca3af', font: { size: 10 }, stepSize: 10 }
-          }
-        }
-      }
-    });
-
-    // avg per day
-    (function calcAvgPerDay() {
-      const sum = weekData.reduce((a, b) => a + b, 0);
-      const avg = Math.round(sum / weekData.length);
+    function renderAvgPerDay(weekly) {
+      const sum = weekly.data.reduce((a, b) => a + b, 0);
+      const avg = Math.round(sum / weekly.data.length);
       const avgEl = document.getElementById('avgPerDay');
       if (avgEl) avgEl.textContent = avg + ' min';
-    })();
+    }
+
+    function renderUI(state) {
+      renderUser(state);
+      renderTotals(state);
+      updateFocusUI(state.focus);
+      renderAvgPerDay(state.weekly);
+      const donutCtx = document.getElementById('progressChart');
+      const weeklyCtx = document.getElementById('weeklyChart');
+      createDonutChart(donutCtx, state.donut);
+      createWeeklyChart(weeklyCtx, state.weekly);
+      animateProgressValue(state.donut.data[2] || 65);
+    }
+
+    function init() {
+      const state = loadData();
+      renderUI(state);
+    }
+
+    // Initialize on DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   </script>
 
 </body>

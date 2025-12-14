@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Statistika • RiseUp</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
@@ -24,7 +24,7 @@
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-50 font-sans antialiased">
 
-  <!-- GLOBAL BACKGROUND (main/progress/task bilan bir xil stil) -->
+  <!-- GLOBAL BACKGROUND -->
   <div class="pointer-events-none fixed inset-0 -z-30 bg-slate-950"></div>
 
   <div class="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
@@ -55,6 +55,9 @@
           </p>
         </div>
       </div>
+      <button onclick="refreshStats()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium transition-colors">
+        Yangilash
+      </button>
     </header>
 
     <!-- STATS GRID -->
@@ -130,7 +133,7 @@
       </div>
     </section>
 
-    <!-- CHART SECTION (pastga tushirilgan, kattaroq) -->
+    <!-- CHART SECTION -->
     <section class="rounded-2xl border border-slate-800/70 bg-slate-900/70 backdrop-blur-xl p-6 md:p-7 shadow-2xl shadow-slate-950/70 mt-4">
       <div class="flex items-center justify-between gap-3 mb-4">
         <div>
@@ -141,115 +144,314 @@
             O‘tgan vaqt mobaynida qanday qilib ball yig‘ganingizni ko‘rsatadi.
           </p>
         </div>
+        <div id="statsStatus" class="text-sm text-slate-400">
+          Yuklanmoqda...
+        </div>
       </div>
 
-      <!-- Chart wrapper: balandligi kattaroq -->
+      <!-- Chart wrapper -->
       <div class="mt-6 h-[320px] md:h-[420px]">
         <canvas id="pointsChart"></canvas>
       </div>
     </section>
-
   </main>
 
+
   <script>
-    // === LocalStorage’dan ma’lumot olish ===
-    function getUserPoints() {
-      try { return JSON.parse(localStorage.getItem('userPoints') || "0"); }
-      catch { return 0; }
-    }
-    function getCorrectAnswers() {
-      try { return JSON.parse(localStorage.getItem('correctAnswers') || "0"); }
-      catch { return 0; }
-    }
-    function getIncorrectAnswers() {
-      try { return JSON.parse(localStorage.getItem('incorrectAnswers') || "0"); }
-      catch { return 0; }
-    }
+  let pointsChart = null;
 
-    const userPoints = getUserPoints();
-    const correctAnswers = getCorrectAnswers();
-    const incorrectAnswers = getIncorrectAnswers();
-    const totalAnswers = correctAnswers + incorrectAnswers;
-    const successRate = totalAnswers > 0 ? Math.round((correctAnswers / totalAnswers) * 100) : 0;
-
-    // Statisticlarni DOMga qo‘yish
-    document.getElementById("totalPoints").textContent = userPoints;
-    document.getElementById("correctAnswers").textContent = correctAnswers;
-    document.getElementById("incorrectAnswers").textContent = incorrectAnswers;
-    document.getElementById("successRate").textContent = successRate + "%";
-
-    // === Chart uchun ma’lumotlar (ball o‘sishi tarixi) ===
-    const pointsHistory = [];
-    const maxPoints = Math.max(userPoints, 100);
-
-    for (let i = 0; i <= userPoints; i += Math.max(1, Math.ceil(userPoints / 10))) {
-      pointsHistory.push(i);
-    }
-    if (pointsHistory[pointsHistory.length - 1] !== userPoints) {
-      pointsHistory.push(userPoints);
-    }
-
-    const ctx = document.getElementById('pointsChart').getContext('2d');
-    const pointsChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: pointsHistory.map((_, i) => 'Qadam ' + (i + 1)),
-        datasets: [{
-          label: 'Ball',
-          data: pointsHistory,
-          fill: true,
-          backgroundColor: 'rgba(99,102,241,0.16)',
-          borderColor: '#6366f1',
-          borderWidth: 2,
-          tension: 0.4,
-          pointBackgroundColor: '#6366f1',
-          pointRadius: 4,
-          pointHoverRadius: 6
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false, // ✅ container bo‘yicha cho‘ziladi
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            enabled: true,
-            backgroundColor: 'rgba(15,23,42,0.95)',
-            borderColor: '#4f46e5',
-            borderWidth: 1,
-            titleColor: '#e5e7eb',
-            bodyColor: '#cbd5f5',
-            padding: 10,
-            cornerRadius: 8
+  // === ОБНОВЛЕНИЕ ТОКЕНА ===
+  async function refreshToken() {
+      try {
+          const refresh = localStorage.getItem('refresh');
+          if (!refresh) {
+              window.location.href = 'login.html';
+              return false;
           }
-        },
-        scales: {
-          x: {
-            ticks: {
-              color: '#94a3b8',
-              font: { size: 11 }
-            },
-            grid: {
-              color: 'rgba(148,163,184,0.24)',
-              drawBorder: false
-            }
-          },
-          y: {
-            beginAtZero: true,
-            max: maxPoints,
-            ticks: {
-              stepSize: Math.ceil(maxPoints / 5),
-              color: '#94a3b8',
-              font: { size: 11 }
-            },
-            grid: {
-              color: 'rgba(148,163,184,0.22)',
-              drawBorder: false
-            }
+
+          const response = await fetch('http://127.0.0.1:8000/api/auth/refresh/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ refresh })
+          });
+
+          if (!response.ok) {
+              window.location.href = 'login.html';
+              return false;
           }
-        }
+
+          const data = await response.json();
+          localStorage.setItem('access', data.access);
+          return true;
+      } catch (error) {
+          console.error('Token refresh failed:', error);
+          window.location.href = 'login.html';
+          return false;
       }
-    });
+  }
+
+  // === ЗАГРУЗКА СТАТИСТИКИ ===
+  async function getUserStats() {
+    try {
+        const token = localStorage.getItem('access');
+        if (!token) {
+            throw new Error("Foydalanuvchi avtorizatsiyadan o'tmagan");
+        }
+
+        console.log("=== MAKING API REQUEST ===");
+        console.log("Token exists:", !!token);
+        console.log("Request URL: http://127.0.0.1:8000/api/stats/");
+        
+        const startTime = Date.now();
+        const response = await fetch('http://127.0.0.1:8000/api/stats/', {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        const endTime = Date.now();
+        console.log(`Request took: ${endTime - startTime}ms`);
+        console.log("Response status:", response.status);
+        console.log("Response status text:", response.statusText);
+        console.log("Response headers:", Object.fromEntries(response.headers.entries()));
+        
+        // Пытаемся прочитать ответ
+        const responseText = await response.text();
+        console.log("Response text:", responseText);
+        
+        let data;
+        try {
+            data = JSON.parse(responseText);
+            console.log("Parsed JSON data:", data);
+        } catch (parseError) {
+            console.error("Failed to parse JSON:", parseError);
+            throw new Error(`Invalid JSON response: ${responseText.substring(0, 100)}...`);
+        }
+        
+        // Проверяем наличие ошибки в данных
+        if (data.error) {
+            console.warn("API returned with error field:", data.error);
+            console.warn("Error message:", data.message);
+            // Все равно возвращаем данные, они содержат нулевые значения
+        }
+        
+        return data;
+
+    } catch (error) {
+        console.error("CRITICAL ERROR in getUserStats:", error);
+        console.error("Error stack:", error.stack);
+        throw error;
+    }
+}
+
+  // === ОБНОВЛЕНИЕ СТАТУСА ===
+  function setStatus(text) {
+      const el = document.getElementById("statsStatus");
+      if (el) {
+          el.textContent = text;
+          // Автоматически скрываем через 3 секунды если это статус
+          if (text.includes("✅") || text.includes("❌") || text.includes("Yuklandi")) {
+              setTimeout(() => {
+                  el.textContent = "";
+              }, 3000);
+          }
+      }
+  }
+
+  // === ОБНОВЛЕНИЕ ИНТЕРФЕЙСА ===
+  function updateUI(data) {
+      if (!data) {
+          setStatus("Ma'lumotlar yo'q ❌");
+          return;
+      }
+
+      // Извлекаем данные из ответа API
+      const points = data.user_stats?.total_points || 0;
+      const correct = data.answers?.correct || 0;
+      const incorrect = data.answers?.wrong || 0;
+      const accuracy = data.user_stats?.success_rate || data.answers?.accuracy || 0;
+
+      // Обновляем DOM элементы
+      document.getElementById("totalPoints").textContent = points;
+      document.getElementById("correctAnswers").textContent = correct;
+      document.getElementById("incorrectAnswers").textContent = incorrect;
+      document.getElementById("successRate").textContent = `${Math.round(accuracy)}%`;
+
+      // Создаем график прогресса
+      createChart(data);
+  }
+
+  // === СОЗДАНИЕ ГРАФИКА ===
+  function createChart(data) {
+      const ctx = document.getElementById('pointsChart').getContext('2d');
+      
+      // Удаляем предыдущий график если есть
+      if (pointsChart) {
+          pointsChart.destroy();
+      }
+
+      const points = data.user_stats?.total_points || 0;
+      const chartData = [];
+      const chartLabels = [];
+
+      // Используем реальные данные по датам если они есть
+      if (data.tasks?.by_date && data.tasks.by_date.length > 0) {
+          const tasksByDate = data.tasks.by_date;
+          
+          // Сортируем по дате
+          tasksByDate.sort((a, b) => new Date(a.created_at__date) - new Date(b.created_at__date));
+          
+          // Накопительное суммирование баллов (предполагаем 10 баллов за задание)
+          let cumulativePoints = 0;
+          tasksByDate.forEach((item, index) => {
+              cumulativePoints += item.count * 10;
+              chartData.push(cumulativePoints);
+              
+              // Форматируем дату
+              const date = new Date(item.created_at__date);
+              const day = date.getDate();
+              const month = date.getMonth() + 1;
+              chartLabels.push(`${day < 10 ? '0' : ''}${day}.${month < 10 ? '0' : ''}${month}`);
+          });
+      } else {
+          // Если нет данных по датам, создаем линейный прогресс
+          const steps = Math.min(10, Math.max(3, Math.ceil(points / 20)));
+          for (let i = 0; i <= steps; i++) {
+              const progress = i / steps;
+              chartData.push(Math.round(points * progress));
+              chartLabels.push(`Qadam ${i + 1}`);
+          }
+      }
+
+      const maxPoints = Math.max(points, 50); // Минимум 50 для наглядности
+
+      pointsChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+              labels: chartLabels,
+              datasets: [{
+                  label: 'Ball',
+                  data: chartData,
+                  fill: true,
+                  backgroundColor: 'rgba(99,102,241,0.16)',
+                  borderColor: '#6366f1',
+                  borderWidth: 2,
+                  tension: 0.4,
+                  pointBackgroundColor: '#6366f1',
+                  pointRadius: 4,
+                  pointHoverRadius: 6
+              }]
+          },
+          options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                  legend: { display: false },
+                  tooltip: {
+                      enabled: true,
+                      backgroundColor: 'rgba(15,23,42,0.95)',
+                      borderColor: '#4f46e5',
+                      borderWidth: 1,
+                      titleColor: '#e5e7eb',
+                      bodyColor: '#cbd5f5',
+                      padding: 10,
+                      cornerRadius: 8
+                  }
+              },
+              scales: {
+                  x: {
+                      ticks: {
+                          color: '#94a3b8',
+                          font: { size: 11 }
+                      },
+                      grid: {
+                          color: 'rgba(148,163,184,0.24)',
+                          drawBorder: false
+                      }
+                  },
+                  y: {
+                      beginAtZero: true,
+                      max: maxPoints,
+                      ticks: {
+                          stepSize: Math.max(10, Math.ceil(maxPoints / 5)),
+                          color: '#94a3b8',
+                          font: { size: 11 }
+                      },
+                      grid: {
+                          color: 'rgba(148,163,184,0.22)',
+                          drawBorder: false
+                      }
+                  }
+              }
+          }
+      });
+  }
+
+  // === ОСНОВНАЯ ФУНКЦИЯ ЗАГРУЗКИ ===
+  async function loadAndDisplayStats() {
+      setStatus("Yuklanmoqda...");
+      
+      try {
+          const stats = await getUserStats();
+          
+          // Проверяем есть ли ошибка в ответе
+          if (stats.error) {
+              console.warn("API returned error but we continue:", stats.error);
+          }
+          
+          updateUI(stats);
+          setStatus("Yuklandi ✅");
+          
+      } catch (error) {
+          console.error("Statistikani yuklab bo'lmadi:", error);
+          setStatus("Xatolik yuz berdi ❌");
+          
+          // Показываем нулевые данные (лучше чем ничего)
+          updateUI({
+              user_stats: { total_points: 0, success_rate: 0 },
+              answers: { correct: 0, wrong: 0, total: 0, accuracy: 0 },
+              tasks: { total: 0, by_type: [], by_category: [], by_date: [] }
+          });
+      }
+  }
+
+  // === РУЧНОЕ ОБНОВЛЕНИЕ ===
+  function refreshStats() {
+      if (pointsChart) {
+          pointsChart.destroy();
+          pointsChart = null;
+      }
+      loadAndDisplayStats();
+  }
+
+  // === ВЫХОД ИЗ СИСТЕМЫ ===
+  function logout() {
+      localStorage.removeItem('access');
+      localStorage.removeItem('refresh');
+      localStorage.removeItem('username');
+      window.location.href = 'login.html';
+  }
+
+  // === ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ ===
+  document.addEventListener('DOMContentLoaded', () => {
+      // Проверяем авторизацию
+      const token = localStorage.getItem('access');
+      if (!token) {
+          window.location.href = 'login.html';
+          return;
+      }
+      
+      // Загружаем статистику
+      loadAndDisplayStats();
+      
+      // Автоматическое обновление каждые 2 минуты
+      setInterval(() => {
+          refreshStats();
+      }, 2 * 60 * 1000);
+  });
   </script>
 
 </body>

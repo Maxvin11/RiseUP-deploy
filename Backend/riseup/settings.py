@@ -70,9 +70,9 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": "postgres",
-        "USER": "postgres.svkgdvjlancqxcyfinqb",
+        "USER": "postgres.owsaijcchqlifdmdtign",
         "PASSWORD": "Riseup_2025",
-        "HOST": "aws-1-ap-northeast-2.pooler.supabase.com",
+        "HOST": "aws-1-ap-southeast-1.pooler.supabase.com",
         "PORT": "6543",
         "OPTIONS": {
             "sslmode": "require",

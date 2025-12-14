@@ -333,11 +333,9 @@ def daily_bonus(request):
 @permission_classes([IsAuthenticated])
 def get_profile(request):
     profile, _ = Profile.objects.get_or_create(user=request.user)
-    avatar_url = request.build_absolute_uri(profile.avatar.url) if profile.avatar else None
 
     return Response({
         "first_name": request.user.first_name or "",
-        "avatar": avatar_url,
         "default_avatar": f"https://api.dicebear.com/7.x/bottts/svg?seed={request.user.username}"
     })
 
@@ -348,33 +346,6 @@ def update_name(request):
     request.user.save()
     return Response({"success": True, "first_name": request.user.first_name})
 
-
-@api_view(['POST'])
-@permission_classes([IsAuthenticated])
-def upload_avatar(request):
-    profile, _ = Profile.objects.get_or_create(user=request.user)
-    
-    if "avatar" not in request.FILES:
-        return Response({"error": "fayl yo'q"}, status=400)
-    
-    profile.avatar = request.FILES["avatar"]
-    profile.save()
-    
-    return Response({
-        "success": True,
-        "avatar": request.build_absolute_uri(profile.avatar.url)
-    })
-
-
-@api_view(['POST'])
-@permission_classes([IsAuthenticated])
-def remove_avatar(request):
-    profile = request.user.profile
-    if profile.avatar:
-        profile.avatar.delete(save=False)
-        profile.avatar = None
-        profile.save()
-    return Response({"success": True, "avatar": None})
 
 
 @api_view(['POST'])
@@ -495,7 +466,7 @@ def admin_delete_user(request, pk):
     
     if user.id == request.user.id:
         return Response(
-            {"error": "O'zizi ochira olmaysiz"},
+            {"error": "O'zingizni o'chira olmaysiz"},
             status=400
         )
     user.delete()

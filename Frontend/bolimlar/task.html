@@ -355,8 +355,20 @@
           "
         >
 
-        <!-- Single column layout for saved list -->
+        <!-- Loader shown while questions load -->
+        <div id="savedLoader" style="display:none; align-items:center; justify-content:center; height:120px;">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+            <svg width="36" height="36" viewBox="0 0 50 50" style="animation: spin 1s linear infinite;">
+              <circle cx="25" cy="25" r="20" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="31.4 31.4"></circle>
+            </svg>
+            <div style="color:#94a3b8; font-size:13px;">Yuklanmoqda...</div>
+          </div>
+        </div>
         <div id="savedList" style="max-height: 65vh; overflow-y: auto;"></div>
+
+        <style>
+          @keyframes spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+        </style>
       </aside>
 
     </div>
@@ -749,19 +761,29 @@ async function deleteQuestionHandler(id) {
 
 // ===================== RENDER LIST =====================
 async function renderSaved(filter = "") {
-    const all = await loadQuestions();
+  // show loader while fetching
+  const loader = document.getElementById('savedLoader');
+  const list = document.getElementById('savedList');
+  if (loader) loader.style.display = 'flex';
+  if (list) list.style.display = 'none';
 
-    const filtered = all.filter(q =>
-        (q.title + " " + (q.category || "")).toLowerCase().includes(filter.toLowerCase())
-    );
+  const all = await loadQuestions();
 
-    savedList.innerHTML = "";
-    if(filtered.length === 0) {
-        savedList.innerHTML = "<div style='color: #64748b; padding: 10px; text-align: center;'>Savollar yo'q</div>";
-        return;
+  const filtered = all.filter(q =>
+    (q.title + " " + (q.category || "")).toLowerCase().includes(filter.toLowerCase())
+  );
+
+  if (list) list.innerHTML = "";
+  if(filtered.length === 0) {
+    if (loader) loader.style.display = 'none';
+    if (list) {
+      list.style.display = 'block';
+      list.innerHTML = "<div style='color: #64748b; padding: 10px; text-align: center;'>Savollar yo'q</div>";
     }
+    return;
+  }
 
-    filtered.forEach(q => {
+  filtered.forEach(q => {
         const box = document.createElement("div");
         box.style.cssText = "padding: 16px; border: 1px solid #1e293b; border-radius: 12px; margin-bottom: 12px; cursor: pointer; background: #020617; transition: all 0.2s ease;";
         box.onmouseover = () => {
@@ -815,8 +837,11 @@ async function renderSaved(filter = "") {
         `;
 
         box.onclick = () => openQuestionWithCheckbox(q);
-        savedList.appendChild(box);
+        if (list) list.appendChild(box);
     });
+
+      if (loader) loader.style.display = 'none';
+      if (list) list.style.display = 'block';
 }
 
 searchEl.oninput = () => renderSaved(searchEl.value);

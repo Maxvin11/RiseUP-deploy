@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Course Dashboard - LearnTrack</title>
+  <link rel="shortcut icon" href="rasmlar/dark.png" type="image/x-icon">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -73,6 +74,15 @@
       <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
         <!-- Home / Admin placeholder (modified): populated by JS based on localStorage.admin_session -->
         <div id="homeContainer"></div>
+        <!-- Progress / Dashboard -->
+        <a
+          href="bolimlar/progress.html"
+          target="contentFrame"
+          class="flex items-center gap-3 px-4 py-3 text-slate-300 rounded-lg hover:bg-slate-800/80 hover:text-indigo-300 transition-all"
+        >
+          <span class="text-xl">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
 
         <!-- Tasks -->
         <a
@@ -83,15 +93,6 @@
           <span class="nav-label">My Tasks</span>
         </a>
 
-        <!-- Progress / Dashboard -->
-        <a
-          href="bolimlar/progress.html"
-          target="contentFrame"
-          class="flex items-center gap-3 px-4 py-3 text-slate-300 rounded-lg hover:bg-slate-800/80 hover:text-indigo-300 transition-all"
-        >
-          <span class="text-xl">📊</span>
-          <span class="nav-label">Dashboard</span>
-        </a>
 
         <!-- Statistics -->
         <a
@@ -264,7 +265,7 @@
       localStorage.removeItem('user');
       localStorage.removeItem('name');
 
-      alert("You have been logged out.");
+      confirm("Chiqishni xohlaysizmi?");
       window.location.href = "login.html";   
     }
     

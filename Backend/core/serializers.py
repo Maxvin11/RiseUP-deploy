@@ -1,7 +1,8 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
-from .models import Task
-from .models import UserStats, Profile
+from .models import Task, UserStats, Option, Profile
+import base64
+from django.core.files.base import ContentFile
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
@@ -22,8 +23,6 @@ class UserSerializer(serializers.ModelSerializer):
         model = User
         fields = ('id','username','email')
 
-from rest_framework import serializers
-from .models import Task, Option
 
 class OptionSerializer(serializers.ModelSerializer):
     class Meta:

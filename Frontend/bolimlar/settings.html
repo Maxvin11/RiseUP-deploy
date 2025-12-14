@@ -183,7 +183,7 @@ async function loadSettings() {
         });
 
         if (!res.ok) {
-            console.error("Ошибка авторизации:", res.status);
+            console.error("Avtorizatsiya xatosi:", res.status);
             return;
         }
 
@@ -197,14 +197,14 @@ async function loadSettings() {
           : `https://api.dicebear.com/7.x/bottts/svg?seed=${localStorage.getItem("username") || "User"}`;
 
     } catch (e) {
-        console.error("Ошибка загрузки профиля:", e);
+        console.error("Profil yuklashda xatolik:", e);
     }
 }
 
 // Сохранение имени
 document.getElementById("saveAll").addEventListener("click", async () => {
     const fullName = document.getElementById("fullName").value.trim();
-    if (!fullName) return showToast("Введите имя");
+    if (!fullName) return showToast("Ismni kiriting");
 
     try {
         const res = await fetch(`${API}/api/settings/name/`, {
@@ -217,11 +217,11 @@ document.getElementById("saveAll").addEventListener("click", async () => {
         });
 
         const data = await res.json();
-        if (data.success) showToast("Имя сохранено");
-        else showToast("Ошибка при сохранении имени");
+        if (data.success) showToast("Ism saqlandi");
+        else showToast("Ism saqlashdagi xatolik");
 
     } catch (e) {
-        console.error("Ошибка сохранения имени:", e);
+        console.error("Ism saqlashda xatolik:", e);
     }
 });
 
@@ -246,11 +246,11 @@ document.getElementById("uploadPhoto").addEventListener("change", async (e) => {
           const resolved = resolveAvatarUrl(data.avatar);
           const sep = resolved.includes('?') ? '&' : '?';
           document.getElementById("profileImg").src = resolved + sep + new Date().getTime();
-          showToast("Аватар обновлён");
+          showToast("Avatar yangilandi");
         }
 
     } catch (e) {
-        console.error("Ошибка загрузки аватара:", e);
+        console.error("Avatar yuklashda xatolik:", e);
     }
 });
 
@@ -265,24 +265,24 @@ document.getElementById("removePhoto").addEventListener("click", async () => {
         const data = await res.json();
         if (data.success) {
             document.getElementById("profileImg").src = `https://api.dicebear.com/7.x/bottts/svg?seed=${localStorage.getItem("username") || "User"}`;
-            showToast("Аватар удалён");
+            showToast("Avatar o'chirildi");
         }
 
     } catch (e) {
-        console.error("Ошибка удаления аватара:", e);
+        console.error("Avatar o'chirishda xatolik:", e);
     }
 });
 
 // Смена пароля
 document.getElementById("updatePassBtn").addEventListener("click", async () => {
-    const oldPass = prompt("Введите текущий пароль:");
+    const oldPass = prompt("Hozirgi parolingizni kiriting:");
     if (!oldPass) return;
 
     const newPassVal = document.getElementById("newPass").value;
     const confPassVal = document.getElementById("confirmPass").value;
 
-    if (newPassVal !== confPassVal) return showToast("Пароли не совпадают");
-    if (!newPassVal) return showToast("Введите новый пароль");
+    if (newPassVal !== confPassVal) return showToast("Parol mos emas");
+    if (!newPassVal) return showToast("Yangi parolni kiriting");
 
     try {
         const res = await fetch(`${API}/api/settings/password/`, {
@@ -304,11 +304,11 @@ document.getElementById("updatePassBtn").addEventListener("click", async () => {
             document.getElementById("newPass").value = "";
             document.getElementById("confirmPass").value = "";
         } else {
-            showToast(data.error || "Ошибка смены пароля");
+            showToast(data.error || "Error changing password");
         }
 
     } catch (e) {
-        console.error("Ошибка смены пароля:", e);
+        console.error("Error changing password:", e);
     }
 });
 
