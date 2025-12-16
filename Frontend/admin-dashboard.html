@@ -271,7 +271,7 @@
   // ==============================
   //  GLOBAL CONFIG
   // ==============================
-  const API_BASE = 'http://127.0.0.1:8000/api'; // kerak bo'lsa o'zgartirasan
+  const API_BASE = 'http://127.0.0.1:8000/api/admin/dashboard/'; // kerak bo'lsa o'zgartirasan
   let cachedUsers = [];
 
   // ==============================
@@ -422,10 +422,10 @@
       const res = await authFetch(`${API_BASE}/admin/stats/`);
       if (!res.ok) throw new Error('Statsni olishda xatolik');
       const data = await res.json();
-      document.getElementById('statTotalUsers').textContent = data.total_users ?? '0';
-      document.getElementById('statTelegramUsers').textContent = data.telegram_users ?? '0';
-      document.getElementById('statTotalTasks').textContent = data.total_tasks ?? '0';
-      document.getElementById('statTodayTasks').textContent = data.today_scheduled_tasks ?? '0';
+      document.getElementById('totalUsers').textContent = data.total_users;
+      document.getElementById('telegramConnected').textContent = data.telegram_connected;
+      document.getElementById('totalTasks').textContent = data.total_tasks;
+      document.getElementById('todayTasks').textContent = data.today_tasks;
     } catch (err) {
       console.error(err);
       showToast('Statsni yuklashda xatolik', 'error');

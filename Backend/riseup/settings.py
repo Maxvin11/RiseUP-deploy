@@ -42,6 +42,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'core.middleware.DailyBonusMiddleware',  # Daily bonus middleware
 ]
 
 ROOT_URLCONF = 'riseup.urls'
@@ -78,7 +79,7 @@ DATABASES = {
             "sslmode": "require",
             "connect_timeout": 10,
         },
-        "CONN_MAX_AGE": 0, 
+        "CONN_MAX_AGE": 60, 
     }
 }
 

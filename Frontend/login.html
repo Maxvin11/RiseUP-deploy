@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Login / Register</title>
+  <link rel="shortcut icon" href="rasmlar/dark.png" type="image/x-icon">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -297,7 +298,7 @@
   }
 
   // Form submit (single handler)
-  async function handleFormSubmit(e) {
+ async function handleFormSubmit(e) {
     e.preventDefault();
     clearErrors();
     const isRegister = body.classList.contains('register-mode');
@@ -324,7 +325,7 @@
         localStorage.setItem('refresh', data.refresh || '');
         localStorage.setItem('username', data.username || (name || email.split('@')[0]));
         try { localStorage.setItem('lastContentPage', 'bolimlar/progress.html'); } catch(e) { /* ignore */ }
-        alert('✅ Registratsiya muvaffaqiyatli yakunlandi');
+        alert('✅ Ro\'yxatdan o‘tish muvaffaqiyatli amalga oshirildi');
         window.location.href = 'dashboard.html';
       } else {
         alert(data.error || 'Registration failed');
@@ -334,30 +335,20 @@
       if (ok) {
         localStorage.setItem('access', data.access || '');
         localStorage.setItem('refresh', data.refresh || '');
-        localStorage.setItem('username', data.username || (email.split('@')[0]));
+        localStorage.setItem('username', data.username || email.split('@')[0]);
 
-      
-        try {
-          const ADMIN_EMAIL = 'admin@gmail.com';
-          const ADMIN_PASSWORD = 'admin123';
-          if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-            localStorage.setItem('admin_session', '1');
-            localStorage.setItem('admin_email', email);
-            localStorage.setItem('admin_name', data.username || 'Admin');
-            localStorage.setItem('admin_role', 'Super admin');
-          } else {
-            // ensure any previous admin flags are removed for non-admin users
-            localStorage.removeItem('admin_session');
-            localStorage.removeItem('admin_email');
-            localStorage.removeItem('admin_name');
-            localStorage.removeItem('admin_role');
-          }
-        } catch (e) {
-          console.warn('Admin localStorage update failed', e);
+        if (data.is_superuser || data.is_staff) {
+          localStorage.setItem('admin_session', '1');
+          localStorage.setItem('admin_name', data.username || 'Admin');
+          localStorage.setItem('admin_role', 'Super admin');
+        } else {
+          localStorage.removeItem('admin_session');
+          localStorage.removeItem('admin_name');
+          localStorage.removeItem('admin_role');
         }
 
         try { localStorage.setItem('lastContentPage', 'bolimlar/progress.html'); } catch(e) { /* ignore */ }
-        alert('✅ Kirish muvaffaqiyatli yakunlandi');
+        alert('✅ Kirish muvaffaqiyatli amalga oshirildi');
         window.location.href = 'dashboard.html';
       } else {
         alert(data.error || 'Login failed');
