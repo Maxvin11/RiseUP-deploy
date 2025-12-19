@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Course Dashboard - LearnTrack</title>
+  <title>RiseUp</title>
   <link rel="shortcut icon" href="rasmlar/dark.png" type="image/x-icon">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -54,7 +54,7 @@
               <img class="rounded-lg" src="rasmlar/darkrise.png" alt="">
             </div>
             <div id="logoText" class="whitespace-nowrap transition-opacity duration-300 opacity-100">
-              <h1 id="welcomeText" class="text-lg font-bold text-slate-50">LearnHub</h1>
+              <h1 id="welcomeText" class="text-lg font-bold text-slate-50">RiseUp</h1>
               <p id="logoSub" class="text-sm text-slate-400">Learning Platform</p>
             </div>
           </div>
@@ -80,8 +80,8 @@
           target="contentFrame"
           class="flex items-center gap-3 px-4 py-3 text-slate-300 rounded-lg hover:bg-slate-800/80 hover:text-indigo-300 transition-all"
         >
-          <span class="text-xl">📊</span>
-          <span class="nav-label">Dashboard</span>
+          <span class="text-xl">💻</span>
+          <span class="nav-label">Kurslar</span>
         </a>
 
         <!-- Tasks -->
@@ -90,7 +90,7 @@
           class="cursor-pointer flex items-center gap-3 px-4 py-3 text-slate-300 rounded-lg hover:bg-slate-800/80 hover:text-indigo-300 transition-all"
         >
           <span class="text-xl">📖</span>
-          <span class="nav-label">My Tasks</span>
+          <span class="nav-label">Vazifalar</span>
         </a>
 
 
@@ -103,7 +103,7 @@
             <path d="M3 3v18h18" />
             <path d="M8 13h3v5H8zM13 9h3v9h-3zM18 5h3v13h-3z" />
           </svg>
-          <span class="nav-label">Statistics</span>
+          <span class="nav-label">Statistika</span>
         </a>
 
         <!-- Settings -->
@@ -113,7 +113,7 @@
           class="flex items-center gap-3 px-4 py-3 text-slate-300 rounded-lg hover:bg-slate-800/80 hover:text-indigo-300 transition-all"
         >
           <span class="text-xl">⚙️</span>
-          <span class="nav-label">Settings</span>
+          <span class="nav-label">Sozlamalar</span>
         </a>
       </nav>
 
@@ -124,7 +124,7 @@
           class="cursor-pointer flex items-center gap-3 px-4 py-3 text-slate-300 rounded-lg hover:bg-rose-900/40 hover:text-rose-300 transition-all"
         >
           <span class="text-xl">🚪</span>
-          <span class="nav-label">Logout</span>
+          <span class="nav-label">Chiqish</span>
         </a>
       </div>
     </aside>
@@ -221,7 +221,7 @@
         let name = found;
         if (found.includes('@')) name = found.split('@')[0];
         const pretty = name.charAt(0).toUpperCase() + name.slice(1);
-        welcomeEl.textContent = 'Welcome';
+        welcomeEl.textContent = 'Xush kelibsiz, ' + pretty;
         const sub = document.getElementById('logoSub');
         if (sub) sub.textContent = pretty;
       } else {

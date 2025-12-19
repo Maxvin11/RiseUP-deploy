@@ -1,22 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>My Tasks</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    .material-icons { font-family: 'Material Icons'; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter','system-ui','sans-serif'],
-          },
+          fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
           backgroundImage: {
             'grid': 'radial-gradient(circle at 1px 1px, rgba(148,163,184,0.18) 1px, transparent 0)',
           }
@@ -24,11 +21,24 @@
       }
     }
   </script>
+
+  <style>
+    /* Scroll chiroyli */
+    * { scrollbar-width: thin; scrollbar-color: rgba(148,163,184,.35) rgba(15,23,42,.25); }
+    *::-webkit-scrollbar { height: 10px; width: 10px; }
+    *::-webkit-scrollbar-thumb { background: rgba(148,163,184,.35); border-radius: 999px; }
+    *::-webkit-scrollbar-track { background: rgba(15,23,42,.25); border-radius: 999px; }
+
+    .material-icons { font-family: 'Material Icons'; }
+
+    /* date/time input icon */
+    input[type="date"], input[type="time"] { color-scheme: dark; }
+  </style>
 </head>
 
-<body class="min-h-screen bg-slate-950 text-slate-50 font-sans antialiased" style="padding-bottom: 60px;">
+<body class="min-h-screen bg-slate-950 text-slate-50 font-sans antialiased selection:bg-sky-500/30 selection:text-white pb-16">
 
-  <!-- ⭐ MAIN/PROGRESS STYLE BACKGROUND ⭐ -->
+  <!-- BACKGROUND (progress.html style) -->
   <div class="pointer-events-none fixed inset-0 -z-30 bg-slate-950"></div>
 
   <div class="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
@@ -38,288 +48,143 @@
   </div>
 
   <div class="pointer-events-none fixed inset-x-0 top-24 -z-10 flex justify-center">
-    <div class="h-64 w-[650px] rounded-[999px] bg-gradient-to-r from-indigo-500/40 via-sky-400/40 to-fuchsia-400/40 blur-3xl opacity-70"></div>
+    <div class="h-64 w-[720px] rounded-[999px] bg-gradient-to-r from-indigo-500/40 via-sky-400/40 to-fuchsia-400/40 blur-3xl opacity-70"></div>
   </div>
-  <!-- ⭐ END BACKGROUND ⭐ -->
+  <!-- END BACKGROUND -->
 
-  <div style="
-      max-width: 1120px;
-      margin: 28px auto;
-      padding: 22px;
-      background: radial-gradient(circle at top, rgba(15,23,42,0.98) 0%, rgba(15,23,42,0.96) 40%, rgba(15,23,42,0.98) 100%);
-      border-radius: 22px;
-      box-shadow: 0 28px 80px rgba(15,23,42,0.9);
-      border: 1px solid rgba(148,163,184,0.4);
-    ">
-
-    <!-- Header -->
-    <header style="display: flex; align-items: center; gap: 16px; margin-bottom: 18px;">
-      <div style="
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        background: radial-gradient(circle at 30% 20%, #6366f1, #1f2937);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #e0e7ff;
-        font-weight: 700;
-        font-size: 18px;
-        box-shadow: 0 10px 30px rgba(79,70,229,0.6);
-      ">Q</div>
-      <div>
-        <h1 style="margin: 0; font-size: 20px; letter-spacing: -0.2px; font-family: Inter, sans-serif; color:#e5e7eb;">
+  <div class="max-w-6xl mx-auto mt-7 p-5 md:p-6 bg-slate-900/70 border border-slate-700/70 rounded-2xl shadow-[0_28px_80px_rgba(15,23,42,0.9)] backdrop-blur-xl">
+    <!-- HEADER -->
+    <header class="flex items-center gap-4 mb-5">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-slate-800 flex items-center justify-center text-indigo-100 font-extrabold text-lg shadow-[0_10px_30px_rgba(79,70,229,0.6)]">
+        ❓
+      </div>
+      <div class="min-w-0">
+        <h1 class="m-0 text-xl md:text-2xl font-extrabold tracking-tight text-slate-100">
           Savol tuzish va saqlash
         </h1>
-        <div style="color: #9ca3af; font-size: 13px;">Savollarni yarating, tahrirlang va brauzerda saqlang.</div>
+        <p class="text-sm md:text-base text-slate-300 mt-1">
+          Savollarni yarating, tahrirlang va serverda saqlang.
+        </p>
       </div>
     </header>
 
-    <!-- Main Grid Layout -->
-    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 22px;">
+    <!-- MAIN GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
-      <!-- LEFT SIDE: Form -->
-      <div style="
-        background: linear-gradient(180deg, rgba(15,23,42,0.98), rgba(15,23,42,0.96));
-        padding: 18px;
-        border-radius: 16px;
-        box-shadow: 0 18px 60px rgba(15,23,42,0.9);
-        border: 1px solid rgba(51,65,85,0.9);
-      ">
-        <form id="questionForm" onsubmit="return false;">
+      <!-- LEFT: FORM -->
+      <div class="lg:col-span-2 bg-slate-950/40 border border-slate-700/70 rounded-2xl p-5 shadow-[0_18px_60px_rgba(15,23,42,0.9)]">
+        <form id="questionForm" onsubmit="return false;" class="space-y-4">
 
-          <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #e5e7eb; font-size: 14px;">
-            Savol matni:
-          </label>
-          <textarea
-            id="title"
-            placeholder="Savolni kiriting..."
-            style="
-              width: 100%;
-              padding: 12px 14px;
-              border-radius: 10px;
-              border: 1px solid rgba(71,85,105,0.9);
-              font-size: 14px;
-              background: rgba(15,23,42,0.9);
-              color: #e5e7eb;
-              outline: none;
-              min-height: 100px;
-              font-family: Inter, sans-serif;
-              resize: vertical;
-            "
-          ></textarea>
+          <!-- Savol matni -->
+          <div>
+            <label class="block mb-2 text-sm font-semibold text-slate-200">Savol matni</label>
+            <textarea
+              id="title"
+              placeholder="Savolni kiriting..."
+              class="w-full min-h-[110px] resize-y rounded-2xl border border-slate-700/70 bg-slate-950/60 px-4 py-3 text-sm md:text-base text-slate-100 placeholder:text-slate-500 outline-none focus:border-sky-400/70 transition"
+            ></textarea>
+          </div>
 
-          <div style="display: flex; gap: 10px; margin-top: 12px;">
-            <div style="flex: 1;">
-              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #e5e7eb; font-size: 14px;">
-                Savol turi:
-              </label>
+          <!-- type + category -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-2">
+              <label class="block mb-2 text-sm font-semibold text-slate-200">Savol turi</label>
               <select
                 id="type"
-                style="
-                  width: 100%;
-                  padding: 12px 14px;
-                  border-radius: 10px;
-                  border: 1px solid rgba(71,85,105,0.9);
-                  font-size: 14px;
-                  background: rgba(15,23,42,0.9);
-                  color: #e5e7eb;
-                  outline: none;
-                  font-family: Inter, sans-serif;
-                "
+                class="w-full rounded-2xl border border-slate-700/70 bg-slate-950/60 px-4 py-3 text-sm md:text-base text-slate-100 outline-none focus:border-sky-400/70 transition"
               >
                 <option value="short">Qisqa javob</option>
                 <option value="mcq">Ko'p tanlovli</option>
                 <option value="checkbox">Checkbox</option>
               </select>
             </div>
-            <div style="width: 170px;">
-              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #e5e7eb; font-size: 14px;">
-                Kategoriya:
-              </label>
+
+            <div>
+              <label class="block mb-2 text-sm font-semibold text-slate-200">Kategoriya</label>
               <input
                 id="category"
                 type="text"
                 placeholder="Masalan: Matematika"
-                style="
-                  width: 100%;
-                  padding: 12px 14px;
-                  border-radius: 10px;
-                  border: 1px solid rgba(71,85,105,0.9);
-                  font-size: 14px;
-                  background: rgba(15,23,42,0.9);
-                  color:#e5e7eb;
-                  outline: none;
-                  font-family: Inter, sans-serif;
-                "
-              >
+                class="w-full rounded-2xl border border-slate-700/70 bg-slate-950/60 px-4 py-3 text-sm md:text-base text-slate-100 placeholder:text-slate-500 outline-none focus:border-sky-400/70 transition"
+              />
             </div>
           </div>
 
-          <div style="display: flex; gap: 10px; margin-top: 12px;">
-            <div style="flex: 1;">
-              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #e5e7eb; font-size: 14px;">
-                Sana:
-              </label>
+          <!-- date + time -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block mb-2 text-sm font-semibold text-slate-200">Sana</label>
               <input
                 id="date"
                 type="date"
                 required
-                style="
-                  width: 100%;
-                  padding: 12px 14px;
-                  border-radius: 10px;
-                  border: 1px solid rgba(71,85,105,0.9);
-                  font-size: 14px;
-                  background: rgba(15,23,42,0.9);
-                  color:#e5e7eb;
-                  outline: none;
-                  font-family: Inter, sans-serif;
-                "
-              >
+                class="w-full rounded-2xl border border-slate-700/70 bg-slate-950/60 px-4 py-3 text-sm md:text-base text-slate-100 outline-none focus:border-sky-400/70 transition"
+              />
             </div>
-            <div style="flex: 1;">
-              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #e5e7eb; font-size: 14px;">
-                Vaqt:
-              </label>
+            <div>
+              <label class="block mb-2 text-sm font-semibold text-slate-200">Vaqt</label>
               <input
                 id="time"
                 type="time"
                 required
-                style="
-                  width: 100%;
-                  padding: 12px 14px;
-                  border-radius: 10px;
-                  border: 1px solid rgba(71,85,105,0.9);
-                  font-size: 14px;
-                  background: rgba(15,23,42,0.9);
-                  color:#e5e7eb;
-                  outline: none;
-                  font-family: Inter, sans-serif;
-                "
-              >
+                class="w-full rounded-2xl border border-slate-700/70 bg-slate-950/60 px-4 py-3 text-sm md:text-base text-slate-100 outline-none focus:border-sky-400/70 transition"
+              />
             </div>
           </div>
 
-          <!-- Options area for MCQ/Checkbox questions -->
-          <div
-            id="optionsArea"
-            style="
-              background: rgba(15,23,42,0.95);
-              margin-top: 12px;
-              display: none;
-              padding: 12px;
-              border-radius: 10px;
-              border: 1px solid rgba(71,85,105,0.9);
-            "
-          >
-            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #e5e7eb; font-size: 14px;">
-              Javob variantlari:
-            </label>
-            <div id="optionsList" style="margin-top: 10px;"></div>
+          <!-- OPTIONS AREA -->
+          <div id="optionsArea" class="hidden bg-slate-950/60 border border-slate-700/70 rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-3">
+              <label class="text-sm md:text-base font-extrabold text-slate-100">Javob variantlari</label>
+              <span class="text-sm text-slate-400">MCQ / Checkbox</span>
+            </div>
+
+            <div id="optionsList" class="mt-3 space-y-2"></div>
+
             <button
               id="addOption"
               type="button"
-              style="
-                margin-top: 6px;
-                padding: 10px 14px;
-                border-radius: 12px;
-                border: 1px solid rgba(129,140,248,0.5);
-                background: radial-gradient(circle at 0 0, rgba(129,140,248,0.2), rgba(15,23,42,1));
-                color: #c7d2fe;
-                cursor: pointer;
-                font-weight: 700;
-                font-size: 13px;
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                font-family: Inter, sans-serif;
-              "
+              class="mt-3 inline-flex items-center gap-2 rounded-2xl border border-indigo-400/40 bg-indigo-500/10 px-4 py-2.5 text-sm font-extrabold text-indigo-200 hover:bg-indigo-500/15 transition"
             >
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 16px; height: 16px;">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4">
                 <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               Variant qo'shish
             </button>
           </div>
 
-          <!-- Short answer area -->
-          <div
-            id="shortAnswerArea"
-            style="
-              background: rgba(15,23,42,0.95);
-              margin-top: 12px;
-              display: none;
-              padding: 12px;
-              border-radius: 10px;
-              border: 1px solid rgba(71,85,105,0.9);
-            "
-          >
-            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #e5e7eb; font-size: 14px;">
-              To'g'ri javob (qisqa javob uchun):
+          <!-- SHORT ANSWER -->
+          <div id="shortAnswerArea" class="hidden bg-slate-950/60 border border-slate-700/70 rounded-2xl p-4">
+            <label class="block mb-2 text-sm md:text-base font-extrabold text-slate-100">
+              To'g'ri javob (qisqa javob uchun)
             </label>
             <input
               id="shortAnswer"
               type="text"
               placeholder="Masalan: 42 yoki 'Toshkent'"
-              style="
-                width: 100%;
-                padding: 12px 14px;
-                border-radius: 10px;
-                border: 1px solid rgba(71,85,105,0.9);
-                font-size: 14px;
-                background: rgba(15,23,42,0.9);
-                color:#e5e7eb;
-                outline: none;
-                font-family: Inter, sans-serif;
-              "
-            >
+              class="w-full rounded-2xl border border-slate-700/70 bg-slate-950/60 px-4 py-3 text-sm md:text-base text-slate-100 placeholder:text-slate-500 outline-none focus:border-sky-400/70 transition"
+            />
           </div>
 
-          <div style="margin-top: 14px; display: flex; gap: 10px;">
+          <!-- ACTIONS -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
             <button
               type="button"
               id="saveBtn"
-              style="
-                padding: 10px 14px;
-                border-radius: 12px;
-                border: 0;
-                cursor: pointer;
-                font-weight: 700;
-                background: linear-gradient(90deg, #4f46e5, #22c55e);
-                color: white;
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                font-family: Inter, sans-serif;
-                box-shadow: 0 10px 30px rgba(34,197,94,0.35);
-                font-size: 13px;
-              "
+              class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-500 px-5 py-3 text-sm md:text-base font-extrabold text-white shadow-[0_10px_30px_rgba(34,197,94,0.35)] hover:opacity-95 transition"
             >
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 16px; height: 16px;">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4">
                 <path d="M5 5h14v14H5zM9 9h6v6H9z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               Saqlash
             </button>
+
             <button
               type="button"
               id="clearForm"
-              style="
-                padding: 10px 14px;
-                border-radius: 12px;
-                border: 1px solid rgba(148,163,184,0.6);
-                background: radial-gradient(circle at 0 0, rgba(148,163,184,0.25), rgba(15,23,42,1));
-                color: #e5e7eb;
-                cursor: pointer;
-                font-weight: 700;
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                font-family: Inter, sans-serif;
-                font-size: 13px;
-              "
+              class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-600/70 bg-slate-900/50 px-5 py-3 text-sm md:text-base font-extrabold text-slate-100 hover:bg-slate-800/60 transition"
             >
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 16px; height: 16px;">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4">
                 <path d="M3 6h18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               Tozalash
@@ -328,103 +193,44 @@
         </form>
       </div>
 
-      <!-- RIGHT SIDE: Saved Questions -->
-      <aside style="
-        background: linear-gradient(180deg, rgba(15,23,42,0.98), rgba(15,23,42,0.96));
-        padding: 18px;
-        border-radius: 16px;
-        box-shadow: 0 18px 60px rgba(15,23,42,0.9);
-        border: 1px solid rgba(51,65,85,0.9);
-      ">
-        <h3 style="margin: 0 0 10px 0; font-weight: 700; color: #e5e7eb;">Saqlangan savollar</h3>
+      <!-- RIGHT: SAVED -->
+      <aside class="bg-slate-950/40 border border-slate-700/70 rounded-2xl p-5 shadow-[0_18px_60px_rgba(15,23,42,0.9)]">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="m-0 text-base md:text-lg font-extrabold text-slate-100">Saqlangan savollar</h3>
+          <span class="text-sm text-slate-400" id="savedCount">0</span>
+        </div>
+
         <input
           id="search"
           type="text"
           placeholder="Izlash..."
-          style="
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(71,85,105,0.9);
-            font-size: 14px;
-            background: rgba(15,23,42,0.9);
-            color:#e5e7eb;
-            outline: none;
-            font-family: Inter, sans-serif;
-            margin-bottom: 12px;
-          "
-        >
+          class="w-full rounded-2xl border border-slate-700/70 bg-slate-950/60 px-4 py-3 text-sm md:text-base text-slate-100 placeholder:text-slate-500 outline-none focus:border-sky-400/70 transition mb-4"
+        />
 
-        <!-- Loader shown while questions load -->
-        <div id="savedLoader" style="display:none; align-items:center; justify-content:center; height:120px;">
-          <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
-            <svg width="36" height="36" viewBox="0 0 50 50" style="animation: spin 1s linear infinite;">
+        <!-- Loader -->
+        <div id="savedLoader" class="hidden items-center justify-center h-32">
+          <div class="flex flex-col items-center gap-2">
+            <svg width="36" height="36" viewBox="0 0 50 50" class="animate-spin">
               <circle cx="25" cy="25" r="20" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="31.4 31.4"></circle>
             </svg>
-            <div style="color:#94a3b8; font-size:13px;">Yuklanmoqda...</div>
+            <div class="text-sm text-slate-400">Yuklanmoqda...</div>
           </div>
         </div>
-        <div id="savedList" style="max-height: 65vh; overflow-y: auto;"></div>
 
-        <style>
-          @keyframes spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
-        </style>
+        <div id="savedList" class="max-h-[65vh] overflow-y-auto space-y-3"></div>
       </aside>
-
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" style="
-    position: fixed;
-    right: 18px;
-    bottom: 18px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    z-index: 9999;
-    box-shadow: 0 8px 30px rgba(15,23,42,0.9);
-    opacity: 0;
-    transform: translateY(8px);
-    transition: transform 0.22s ease, opacity 0.22s ease;
-    font-family: Inter, sans-serif;
-  "></div>
+  <!-- TOAST -->
+  <div id="toast" class="fixed right-5 bottom-5 z-[9999] rounded-2xl px-4 py-3 shadow-[0_8px_30px_rgba(15,23,42,0.9)] opacity-0 translate-y-2 transition-all duration-200"></div>
 
-  <!-- Hidden questionView div for showing selected question details -->
-  <div
-    id="questionView"
-    style="
-      display: none;
-      position: absolute;
-      background: #020617;
-      border-radius: 16px;
-      box-shadow: 0 24px 70px rgba(15,23,42,0.95);
-      width: 90%;
-      max-width: 520px;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 1000;
-      padding: 20px;
-      border: 1px solid rgba(148,163,184,0.5);
-      color:#e5e7eb;
-    "
-  ></div>
+  <!-- QUESTION VIEW (MODAL) -->
+  <div id="modalOverlay" class="hidden fixed inset-0 bg-slate-950/70 z-[999] backdrop-blur-md"></div>
 
-  <!-- Modal overlay -->
-  <div
-    id="modalOverlay"
-    style="
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(15,23,42,0.7);
-      z-index: 999;
-      backdrop-filter: blur(6px);
-    "
-  ></div>
+  <div id="questionView" class="hidden fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[1000]
+    w-[92%] max-w-xl rounded-2xl border border-slate-600/60 bg-slate-950 p-5 text-slate-100 shadow-[0_24px_70px_rgba(15,23,42,0.95)]">
+  </div>
 
 <script>
 // ===================== API CONFIG =====================
@@ -449,323 +255,310 @@ const clearFormBtn = document.getElementById("clearForm");
 const savedList = document.getElementById("savedList");
 const searchEl = document.getElementById("search");
 const toastEl = document.getElementById("toast");
+const savedLoader = document.getElementById("savedLoader");
+const savedCount = document.getElementById("savedCount");
+const modalOverlay = document.getElementById("modalOverlay");
+const questionView = document.getElementById("questionView");
 
 // ===================== AUTH =====================
 function checkAuth() {
-    const token = localStorage.getItem('access');
-    if (!token) {
-        window.location.href = 'login.html';
-        return false;
-    }
-    return true;
+  const token = localStorage.getItem('access');
+  if (!token) {
+    window.location.href = 'login.html';
+    return false;
+  }
+  return true;
 }
 
 function getAuthHeaders() {
-    const token = localStorage.getItem('access');
-    return {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-    };
+  const token = localStorage.getItem('access');
+  return {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${token}`
+  };
 }
 
 async function refreshToken() {
-    try {
-        const refresh = localStorage.getItem('refresh');
-        if (!refresh) {
-            window.location.href = 'login.html';
-            return false;
-        }
-
-        const response = await fetch(AUTH_REFRESH_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ refresh })
-        });
-
-        if (!response.ok) {
-            window.location.href = 'login.html';
-            return false;
-        }
-
-        const data = await response.json();
-        localStorage.setItem('access', data.access);
-        return true;
-    } catch (error) {
-        console.error('Token refresh failed:', error);
-        window.location.href = 'login.html';
-        return false;
+  try {
+    const refresh = localStorage.getItem('refresh');
+    if (!refresh) {
+      window.location.href = 'login.html';
+      return false;
     }
+
+    const response = await fetch(AUTH_REFRESH_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh })
+    });
+
+    if (!response.ok) {
+      window.location.href = 'login.html';
+      return false;
+    }
+
+    const data = await response.json();
+    localStorage.setItem('access', data.access);
+    return true;
+  } catch (error) {
+    console.error('Token refresh failed:', error);
+    window.location.href = 'login.html';
+    return false;
+  }
 }
 
 async function authFetch(url, options = {}) {
-    if (!checkAuth()) return null;
+  if (!checkAuth()) return null;
+  options.headers = { ...options.headers, ...getAuthHeaders() };
+
+  let response = await fetch(url, options);
+
+  if (response.status === 401) {
+    const refreshed = await refreshToken();
+    if (!refreshed) return null;
+
     options.headers = { ...options.headers, ...getAuthHeaders() };
+    response = await fetch(url, options);
+  }
 
-    let response = await fetch(url, options);
-
-    if (response.status === 401) {
-        const refreshed = await refreshToken();
-        if (!refreshed) return null;
-
-        options.headers = { ...options.headers, ...getAuthHeaders() };
-        response = await fetch(url, options);
-    }
-
-    return response;
+  return response;
 }
 
 // ===================== HELPERS =====================
 function showToast(text, type = 'success') {
-    toastEl.textContent = text;
-    if(type === 'success') {
-        toastEl.style.background = 'rgba(16,185,129,0.1)';
-        toastEl.style.color = '#bbf7d0';
-        toastEl.style.border = '1px solid #22c55e';
-    } else {
-        toastEl.style.background = 'rgba(248,113,113,0.1)';
-        toastEl.style.color = '#fecaca';
-        toastEl.style.border = '1px solid #ef4444';
-    }
+  toastEl.textContent = text;
+
+  if (type === 'success') {
+    toastEl.style.background = 'rgba(16,185,129,0.10)';
+    toastEl.style.color = '#bbf7d0';
+    toastEl.style.border = '1px solid rgba(34,197,94,0.7)';
+  } else {
+    toastEl.style.background = 'rgba(248,113,113,0.10)';
+    toastEl.style.color = '#fecaca';
+    toastEl.style.border = '1px solid rgba(239,68,68,0.8)';
+  }
+
+  toastEl.style.opacity = '0';
+  toastEl.style.transform = 'translateY(8px)';
+  setTimeout(() => {
+    toastEl.style.opacity = '1';
+    toastEl.style.transform = 'translateY(0)';
+  }, 10);
+
+  clearTimeout(toastEl._hideTimer);
+  toastEl._hideTimer = setTimeout(() => {
     toastEl.style.opacity = '0';
     toastEl.style.transform = 'translateY(8px)';
-    setTimeout(() => {
-        toastEl.style.opacity = '1';
-        toastEl.style.transform = 'translateY(0)';
-    }, 10);
-    clearTimeout(toastEl._hideTimer);
-    toastEl._hideTimer = setTimeout(() => {
-        toastEl.style.opacity = '0';
-        toastEl.style.transform = 'translateY(8px)';
-    }, 2600);
-}
-
-function createOptionRow(text = "", correct = false) {
-    const row = document.createElement("div");
-    row.style.cssText = "display: flex; gap: 8px; align-items: center; margin-bottom: 10px;";
-
-    const input = document.createElement("input");
-    input.type = "text";
-    input.placeholder = "Variant matni";
-    input.value = text;
-    input.style.cssText = "flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(71,85,105,0.9); font-size: 14px; outline: none; font-family: Inter, sans-serif; background:#020617; color:#e5e7eb;";
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = correct;
-    checkbox.style.width = "18px";
-    checkbox.style.height = "18px";
-    checkbox.style.cursor = "pointer";
-
-    const del = document.createElement("button");
-    del.type = "button";
-    del.textContent = "O'chirish";
-    del.style.cssText = "background: rgba(248,113,113,0.16); color: #fecaca; border: 0; padding: 8px 10px; border-radius: 10px; font-size: 13px; cursor: pointer; font-family: Inter, sans-serif;";
-    del.onclick = (e) => {
-        e.preventDefault();
-        row.remove();
-        if(optionsList.children.length === 0) addNewOption();
-    };
-
-    row.appendChild(input);
-    row.appendChild(checkbox);
-    row.appendChild(del);
-    return row;
-}
-
-function addNewOption() {
-    const row = createOptionRow();
-    optionsList.appendChild(row);
-}
-
-function collectOptions() {
-    const rows = [...optionsList.children];
-    return rows.map(r => {
-        const inputs = r.querySelectorAll("input");
-        return {
-            text: inputs[0].value.trim(),
-            correct: inputs[1].checked,
-        };
-    }).filter(v => v.text.length > 0);
-}
-
-function getAIResponse(question) {
-    const responses = {
-        'short': 'Qisqa savollarga javob berish uchun aniq va tushunarli javob bering.',
-        'mcq': 'Ko\'p tanlovli savolda faqat bitta to\'g\'ri variant bor.',
-        'checkbox': 'Checkbox savolida bir nechta to\'g\'ri javoblar bo\'lishi mumkin.',
-    };
-    const type = question.type || 'short';
-    return responses[type] || 'Savollarga javob berishda ehtiyot bo\'ling!';
+  }, 2600);
 }
 
 function escapeHtml(s) {
-    if (!s) return '';
-    return String(s)
-        .replace(/&/g,'&amp;')
-        .replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;');
+  if (!s) return '';
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;');
+}
+
+// Options UI (tailwind classlar bilan)
+function createOptionRow(text = "", correct = false) {
+  const row = document.createElement("div");
+  row.className = "flex items-center gap-3";
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "Variant matni";
+  input.value = text;
+  input.className = "flex-1 rounded-2xl border border-slate-700/70 bg-slate-950/60 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-sky-400/70 transition";
+
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.checked = correct;
+  checkbox.className = "h-5 w-5 accent-emerald-500 cursor-pointer";
+
+  const del = document.createElement("button");
+  del.type = "button";
+  del.textContent = "O'chirish";
+  del.className = "rounded-2xl bg-red-500/10 border border-red-400/30 px-3 py-2 text-sm font-extrabold text-red-200 hover:bg-red-500/15 transition";
+  del.onclick = (e) => {
+    e.preventDefault();
+    row.remove();
+    if (optionsList.children.length === 0) addNewOption();
+  };
+
+  row.appendChild(input);
+  row.appendChild(checkbox);
+  row.appendChild(del);
+  return row;
+}
+
+function addNewOption() {
+  optionsList.appendChild(createOptionRow());
+}
+
+function collectOptions() {
+  const rows = [...optionsList.children];
+  return rows.map(r => {
+    const inputs = r.querySelectorAll("input");
+    return { text: inputs[0].value.trim(), correct: inputs[1].checked };
+  }).filter(v => v.text.length > 0);
 }
 
 // ===================== API CALLS =====================
 async function loadQuestions() {
-    try {
-        const response = await authFetch(TASKS_ENDPOINT);
-        if (!response) return [];
-        if (!response.ok) throw new Error(`HTTP error ${response.status}`);
-        return await response.json();
-    } catch (e) {
-        console.error(e);
-        showToast("Savollar yuklanmadi", "error");
-        return [];
-    }
+  try {
+    const response = await authFetch(TASKS_ENDPOINT);
+    if (!response) return [];
+    if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+    return await response.json();
+  } catch (e) {
+    console.error(e);
+    showToast("Savollar yuklanmadi", "error");
+    return [];
+  }
 }
 
 async function createTask(taskData) {
+  const response = await authFetch(CREATE_TASK_ENDPOINT, {
+    method: 'POST',
+    body: JSON.stringify(taskData)
+  });
+
+  if (!response) return null;
+
+  if (!response.ok) {
+    let errorMsg = 'Failed to create task';
     try {
-        const response = await authFetch(CREATE_TASK_ENDPOINT, {
-            method: 'POST',
-            body: JSON.stringify(taskData)
-        });
+      const errorData = await response.json();
+      errorMsg = errorData.error || errorMsg;
+    } catch {}
+    throw new Error(errorMsg);
+  }
 
-        if (!response) return null;
-        if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.error || 'Failed to create task');
-        }
-
-        return await response.json();
-    } catch (e) {
-        console.error(e);
-        throw e;
-    }
+  return await response.json();
 }
 
 async function deleteTask(id) {
-    try {
-        const response = await authFetch(`${TASKS_ENDPOINT}${id}/delete/`, {
-            method: 'DELETE'
-        });
-        if (!response) return false;
-        return response.ok;
-    } catch (e) {
-        console.error(e);
-        return false;
-    }
+  try {
+    const response = await authFetch(`${TASKS_ENDPOINT}${id}/delete/`, { method: 'DELETE' });
+    if (!response) return false;
+    return response.ok;
+  } catch (e) {
+    console.error(e);
+    return false;
+  }
 }
 
-// ===================== CHECKING (modal) =====================
-// (bu qismni o‘zgartirmadim – oldingidek qoldi)
+// ===================== MODAL (oldingi logika shu yerda bo'ladi) =====================
 function openQuestionWithCheckbox(q) {
-    // ... sening bor kodlaring shu yerda qolaveradi ...
-    // (agar xohlasang keyin ham o‘zgartiramiz)
+  // Bu joyni o'zingdagi eski modal kod bilan almashtirib qo'y.
+  // Hozir demo:
+  modalOverlay.classList.remove("hidden");
+  questionView.classList.remove("hidden");
+
+  questionView.innerHTML = `
+    <div class="flex items-center justify-between mb-3">
+      <div class="text-lg font-extrabold">Savol</div>
+      <button id="closeModal" class="rounded-2xl border border-slate-700/70 bg-slate-900/50 px-3 py-2 text-sm font-extrabold hover:bg-slate-800/60 transition">✖</button>
+    </div>
+    <div class="text-sm text-slate-300 mb-3">Turi: <span class="text-slate-100 font-semibold">${escapeHtml(q.type)}</span></div>
+    <div class="rounded-2xl border border-slate-700/70 bg-slate-950/60 p-4 text-base text-slate-100 leading-relaxed">${escapeHtml(q.title)}</div>
+  `;
+
+  document.getElementById("closeModal").onclick = closeModal;
+  modalOverlay.onclick = closeModal;
+}
+
+function closeModal() {
+  modalOverlay.classList.add("hidden");
+  questionView.classList.add("hidden");
+  questionView.innerHTML = "";
 }
 
 // ===================== EVENT HANDLERS =====================
-
-// type ga qarab UI ko‘rsatish
 typeEl.addEventListener("change", () => {
-    if(typeEl.value === "short") {
-        optionsArea.style.display = "none";
-        optionsList.innerHTML = "";
-        shortAnswerArea.style.display = "block";
-    } else {
-        optionsArea.style.display = "block";
-        if(optionsList.children.length === 0) addNewOption();
-        shortAnswerArea.style.display = "none";
-    }
+  if (typeEl.value === "short") {
+    optionsArea.classList.add("hidden");
+    optionsList.innerHTML = "";
+    shortAnswerArea.classList.remove("hidden");
+  } else {
+    optionsArea.classList.remove("hidden");
+    if (optionsList.children.length === 0) addNewOption();
+    shortAnswerArea.classList.add("hidden");
+  }
 });
 
-addOptionBtn.onclick = (e) => {
-    e.preventDefault();
-    addNewOption();
-};
+addOptionBtn.onclick = (e) => { e.preventDefault(); addNewOption(); };
 
 saveBtn.onclick = async (e) => {
-    e.preventDefault();
-    try {
-        const title = titleEl.value.trim();
-        if(!title) {
-            showToast("Savol matnini kiriting!", "error");
-            return;
-        }
+  e.preventDefault();
+  try {
+    const title = titleEl.value.trim();
+    if (!title) return showToast("Savol matnini kiriting!", "error");
 
-        const date = dateEl.value;
-        const time = timeEl.value;
-        if(!date) {
-            showToast("Sanani tanlang!", "error");
-            return;
-        }
-        if(!time) {
-            showToast("Vaqtni tanlang!", "error");
-            return;
-        }
+    const date = dateEl.value;
+    const time = timeEl.value;
+    if (!date) return showToast("Sanani tanlang!", "error");
+    if (!time) return showToast("Vaqtni tanlang!", "error");
 
-        const type = typeEl.value;
-        const category = categoryEl.value.trim();
+    const type = typeEl.value;
+    const category = categoryEl.value.trim();
 
-        // === MUHIM: frontdagi date + time -> backend uchun scheduled_time (ISO) ===
-        const localDateTimeStr = `${date}T${time}:00`;
-        const localDt = new Date(localDateTimeStr);   // brauzer vaqt zonasi (Asia/Tashkent)
-        if (isNaN(localDt.getTime())) {
-            showToast("Sana yoki vaqt noto‘g‘ri!", "error");
-            return;
-        }
-        const scheduled_time = localDt.toISOString(); // backend DRF uchun ISO string
+    const localDateTimeStr = `${date}T${time}:00`;
+    const localDt = new Date(localDateTimeStr);
+    if (isNaN(localDt.getTime())) return showToast("Sana yoki vaqt noto‘g‘ri!", "error");
 
-        const taskData = {
-            title: title,
-            type: type,
-            category: category || null,
-            scheduled_time: scheduled_time,          // <-- backend field
-            correct_short: type === "short" ? (shortAnswerEl.value || "").trim() : "",
-            options: type === "short" ? [] : collectOptions()
-        };
+    const scheduled_time = localDt.toISOString();
 
-        const savedTask = await createTask(taskData);
-        if (savedTask) {
-            await renderSaved();
-            clearForm();
-            showToast("Savol saqlandi!", "success");
-        }
+    const taskData = {
+      title,
+      type,
+      category: category || null,
+      scheduled_time,
+      correct_short: type === "short" ? (shortAnswerEl.value || "").trim() : "",
+      options: type === "short" ? [] : collectOptions()
+    };
 
-    } catch (err) {
-        console.error('Save error:', err);
-        showToast("Savolni saqlashda xatolik: " + err.message, "error");
+    const savedTask = await createTask(taskData);
+    if (savedTask) {
+      await renderSaved();
+      clearForm();
+      showToast("Savol saqlandi!", "success");
     }
+  } catch (err) {
+    console.error('Save error:', err);
+    showToast("Savolni saqlashda xatolik: " + err.message, "error");
+  }
 };
 
 function clearForm() {
-    titleEl.value = "";
-    categoryEl.value = "";
-    dateEl.value = "";
-    timeEl.value = "";
-    optionsList.innerHTML = "";
-    shortAnswerEl.value = "";
-    typeEl.value = "short";
-    typeEl.dispatchEvent(new Event('change'));
-    titleEl.focus();
+  titleEl.value = "";
+  categoryEl.value = "";
+  dateEl.value = "";
+  timeEl.value = "";
+  optionsList.innerHTML = "";
+  shortAnswerEl.value = "";
+  typeEl.value = "short";
+  typeEl.dispatchEvent(new Event('change'));
+  titleEl.focus();
 }
-
 clearFormBtn.onclick = () => clearForm();
 
 async function deleteQuestionHandler(id) {
-    const confirmed = confirm("Bu savolni o'chirishni xohlaysizmi?");
-    if (!confirmed) return;
+  const confirmed = confirm("Bu savolni o'chirishni xohlaysizmi?");
+  if (!confirmed) return;
 
-    const success = await deleteTask(id);
-    if (success) {
-        await renderSaved();
-        showToast("Savol o'chirildi", "success");
-    }
+  const success = await deleteTask(id);
+  if (success) {
+    await renderSaved();
+    showToast("Savol o'chirildi", "success");
+  }
 }
 
 // ===================== RENDER LIST =====================
 async function renderSaved(filter = "") {
-  // show loader while fetching
-  const loader = document.getElementById('savedLoader');
-  const list = document.getElementById('savedList');
-  if (loader) loader.style.display = 'flex';
-  if (list) list.style.display = 'none';
+  if (savedLoader) savedLoader.classList.remove("hidden");
+  if (savedList) savedList.classList.add("hidden");
 
   const all = await loadQuestions();
 
@@ -773,103 +566,101 @@ async function renderSaved(filter = "") {
     (q.title + " " + (q.category || "")).toLowerCase().includes(filter.toLowerCase())
   );
 
-  if (list) list.innerHTML = "";
-  if(filtered.length === 0) {
-    if (loader) loader.style.display = 'none';
-    if (list) {
-      list.style.display = 'block';
-      list.innerHTML = "<div style='color: #64748b; padding: 10px; text-align: center;'>Savollar yo'q</div>";
+  if (savedList) savedList.innerHTML = "";
+  if (savedCount) savedCount.textContent = String(filtered.length);
+
+  if (filtered.length === 0) {
+    if (savedLoader) savedLoader.classList.add("hidden");
+    if (savedList) {
+      savedList.classList.remove("hidden");
+      savedList.innerHTML = "<div class='text-slate-400 text-sm text-center py-6'>Savollar yo'q</div>";
     }
     return;
   }
 
   filtered.forEach(q => {
-        const box = document.createElement("div");
-        box.style.cssText = "padding: 16px; border: 1px solid #1e293b; border-radius: 12px; margin-bottom: 12px; cursor: pointer; background: #020617; transition: all 0.2s ease;";
-        box.onmouseover = () => {
-            box.style.boxShadow = "0 8px 30px rgba(15,23,42,0.9)";
-            box.style.borderColor = "#4f46e5";
-            box.style.transform = "translateY(-2px)";
-        };
-        box.onmouseout = () => {
-            box.style.boxShadow = "none";
-            box.style.borderColor = "#1e293b";
-            box.style.transform = "translateY(0)";
-        };
+    const box = document.createElement("div");
+    box.className = "rounded-2xl border border-slate-700/70 bg-slate-950/60 p-4 hover:border-indigo-400/60 hover:bg-slate-950/70 transition cursor-pointer shadow-[0_10px_30px_rgba(15,23,42,0.65)]";
 
-        const safeTitle = escapeHtml(q.title);
-        const safeCat = escapeHtml(q.category || "—");
-        const createdDate = new Date(q.created_at);
-        const createdStr = createdDate.toLocaleDateString('uz-UZ');
+    const safeTitle = escapeHtml(q.title);
+    const safeCat = escapeHtml(q.category || "—");
+    const createdDate = new Date(q.created_at);
+    const createdStr = createdDate.toLocaleDateString('uz-UZ');
 
-        // === MUHIM: scheduled_time dan sana/vaqt chiqarish ===
-        let displayDate = createdStr;
-        let displayTime = "—";
-        if (q.scheduled_time) {
-            const sched = new Date(q.scheduled_time);
-            displayDate = sched.toLocaleDateString('uz-UZ');
-            displayTime = sched.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
-        }
+    let displayDate = createdStr;
+    let displayTime = "—";
+    if (q.scheduled_time) {
+      const sched = new Date(q.scheduled_time);
+      displayDate = sched.toLocaleDateString('uz-UZ');
+      displayTime = sched.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+    }
 
-        const typeText =
-            q.type === 'short' ? 'Qisqa javob' :
-            q.type === 'mcq'   ? 'Ko\'p tanlov' :
-            q.type === 'checkbox' ? 'Checkbox' : q.type;
+    const typeText =
+      q.type === 'short' ? 'Qisqa javob' :
+      q.type === 'mcq'   ? "Ko'p tanlov" :
+      q.type === 'checkbox' ? 'Checkbox' : escapeHtml(q.type);
 
-        box.innerHTML = `
-            <div style='display: flex; justify-content: space-between; align-items: flex-start;'>
-                <div style='flex: 1;'>
-                    <b style='color: #e5e7eb; font-size: 16px;'>${safeTitle}</b>
-                    <div style='margin-top: 6px;'>
-                        <span style='display: inline-block; background: rgba(79,70,229,0.16); color: #c7d2fe; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-right: 8px;'>${typeText}</span>
-                        <span style='display: inline-block; background: rgba(30,64,175,0.24); color: #bfdbfe; padding: 4px 10px; border-radius: 20px; font-size: 12px; margin-right: 8px;'>${safeCat}</span>
-                    </div>
-                    <div style='color: #64748b; font-size: 12px; margin-top: 8px;'>Yaratilgan: ${createdStr}</div>
-                    <div style='color: #64748b; font-size: 12px; margin-top: 4px;'>Sana: ${displayDate} | Vaqt: ${displayTime}</div>
-                </div>
-                <div style="display: flex; gap: 8px; align-items: center;">
-                    <button onclick="deleteQuestionHandler(${q.id}); event.stopPropagation();"
-                            style="background: rgba(248,113,113,0.16); color: #fecaca; border: 0; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-family: Inter, sans-serif; font-weight: 600; transition: all 0.2s;">
-                        O'chirish
-                    </button>
-                </div>
-            </div>
-        `;
+    box.innerHTML = `
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-base md:text-lg font-extrabold text-slate-100 leading-snug">${safeTitle}</div>
 
-        box.onclick = () => openQuestionWithCheckbox(q);
-        if (list) list.appendChild(box);
-    });
+          <div class="mt-2 flex flex-wrap gap-2">
+            <span class="inline-flex items-center rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-xs font-extrabold text-indigo-200">${typeText}</span>
+            <span class="inline-flex items-center rounded-full border border-sky-400/25 bg-sky-500/10 px-3 py-1 text-xs font-extrabold text-sky-200">${safeCat}</span>
+          </div>
 
-      if (loader) loader.style.display = 'none';
-      if (list) list.style.display = 'block';
+          <div class="mt-3 text-xs md:text-sm text-slate-400">
+            Yaratilgan: <span class="text-slate-300">${createdStr}</span>
+          </div>
+          <div class="text-xs md:text-sm text-slate-400">
+            Sana: <span class="text-slate-300">${displayDate}</span> · Vaqt: <span class="text-slate-300">${displayTime}</span>
+          </div>
+        </div>
+
+        <button
+          class="shrink-0 rounded-2xl bg-red-500/10 border border-red-400/30 px-3 py-2 text-sm font-extrabold text-red-200 hover:bg-red-500/15 transition"
+          onclick="deleteQuestionHandler(${q.id}); event.stopPropagation();"
+        >
+          O'chirish
+        </button>
+      </div>
+    `;
+
+    box.onclick = () => openQuestionWithCheckbox(q);
+    savedList.appendChild(box);
+  });
+
+  if (savedLoader) savedLoader.classList.add("hidden");
+  if (savedList) savedList.classList.remove("hidden");
 }
 
 searchEl.oninput = () => renderSaved(searchEl.value);
 
 document.addEventListener('DOMContentLoaded', async () => {
-    if (!checkAuth()) return;
+  if (!checkAuth()) return;
 
-    await renderSaved();
-    typeEl.dispatchEvent(new Event('change'));
+  await renderSaved();
+  typeEl.dispatchEvent(new Event('change'));
 
-    const username = localStorage.getItem('username');
-    if (username) {
-        document.title = `${username} - Savollar`;
-        const header = document.querySelector('h1');
-        if (header) {
-            header.innerHTML = `Savollar <span style="font-size: 14px; color: #9ca3af;">(${username})</span>`;
-        }
+  const username = localStorage.getItem('username');
+  if (username) {
+    document.title = `${username} - Savollar`;
+    // header subtitle mini
+    const h1 = document.querySelector('h1');
+    if (h1) {
+      h1.innerHTML = `Savol tuzish va saqlash <span class="text-base text-slate-300">· ${escapeHtml(username)}</span>`;
     }
+  }
 });
 
 function logout() {
-    localStorage.removeItem('access');
-    localStorage.removeItem('refresh');
-    localStorage.removeItem('username');
-    window.location.href = 'login.html';
+  localStorage.removeItem('access');
+  localStorage.removeItem('refresh');
+  localStorage.removeItem('username');
+  window.location.href = 'login.html';
 }
 </script>
-
 
 </body>
 </html>

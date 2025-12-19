@@ -100,7 +100,7 @@ def main_loop():
 
     while True:
         try:
-            close_old_connections()  # 🔥 Supabase/pooler uchun MUHIM
+            close_old_connections() 
 
             now = timezone.now()
             window_start = now - timedelta(minutes=WINDOW_MINUTES)

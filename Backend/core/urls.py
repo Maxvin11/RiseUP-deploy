@@ -39,5 +39,3 @@ urlpatterns = [
     path('admin/users/<int:pk>/', views.admin_delete_user)
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
