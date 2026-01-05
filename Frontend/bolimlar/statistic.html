@@ -21,6 +21,11 @@
       }
     }
   </script>
+<style>
+      html, body { overflow-x: hidden; }
+      img, video, iframe { max-width: 100%; }
+</style>
+  <link rel="stylesheet" href="base.css" />
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-50 font-sans antialiased">
 
@@ -63,7 +68,7 @@
     <!-- STATS GRID -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
       <!-- Jami Balllar -->
-      <div class="rounded-2xl border border-slate-800/70 bg-slate-900/70 backdrop-blur-xl p-5 shadow-xl shadow-slate-950/60">
+      <div class="rounded-2xl border border-slate-800/70 bg-slate-900/70 backdrop-blur-xl p-4 sm:p-5 shadow-xl shadow-slate-950/60">
         <div class="flex items-center justify-between mb-2">
           <div>
             <p class="text-xs uppercase tracking-[0.14em] text-slate-400 font-semibold">Jami balllar</p>
@@ -79,7 +84,7 @@
       </div>
 
       <!-- To'g'ri javoblar -->
-      <div class="rounded-2xl border border-emerald-700/70 bg-emerald-950/50 backdrop-blur-xl p-5 shadow-xl shadow-emerald-900/70">
+      <div class="rounded-2xl border border-emerald-700/70 bg-emerald-950/50 backdrop-blur-xl p-4 sm:p-5 shadow-xl shadow-emerald-900/70">
         <div class="flex items-center justify-between mb-2">
           <div>
             <p class="text-xs uppercase tracking-[0.14em] text-emerald-300/80 font-semibold">
@@ -97,7 +102,7 @@
       </div>
 
       <!-- Noto'g'ri javoblar -->
-      <div class="rounded-2xl border border-rose-800/70 bg-rose-950/60 backdrop-blur-xl p-5 shadow-xl shadow-rose-900/70">
+      <div class="rounded-2xl border border-rose-800/70 bg-rose-950/60 backdrop-blur-xl p-4 sm:p-5 shadow-xl shadow-rose-900/70">
         <div class="flex items-center justify-between mb-2">
           <div>
             <p class="text-xs uppercase tracking-[0.14em] text-rose-200/80 font-semibold">
@@ -115,7 +120,7 @@
       </div>
 
       <!-- Muvaffaqiyat foizi -->
-      <div class="rounded-2xl border border-sky-700/70 bg-sky-950/60 backdrop-blur-xl p-5 shadow-xl shadow-sky-900/70">
+      <div class="rounded-2xl border border-sky-700/70 bg-sky-950/60 backdrop-blur-xl p-4 sm:p-5 shadow-xl shadow-sky-900/70">
         <div class="flex items-center justify-between mb-2">
           <div>
             <p class="text-xs uppercase tracking-[0.14em] text-sky-200/80 font-semibold">
@@ -454,5 +459,6 @@
   });
   </script>
 
+  <script src="base.js"></script>
 </body>
 </html>

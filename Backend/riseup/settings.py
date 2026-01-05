@@ -5,11 +5,30 @@ Django settings for riseup project.
 from pathlib import Path
 from datetime import timedelta
 import os
+from urllib.parse import urlparse
 
-BOT_TOKEN = os.getenv("BOT_TOKEN")
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+def _load_dotenv(path):
+    if not path.exists():
+        return
+    for raw in path.read_text().splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        os.environ.setdefault(key, value)
+
+
+_load_dotenv(BASE_DIR / ".env")
+
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+
 SECRET_KEY = 'django-insecure-p=4%n$c&-mzp6k)2$=#0ug16-=e)e2$g2efysdy1$7n@0g@wko'
+
+
 DEBUG = True
 ALLOWED_HOSTS = ["*"]  # devda hamma joydan ruxsat beramiz
 
@@ -34,16 +53,17 @@ INSTALLED_APPS = [
 #  MIDDLEWARE
 # ==========================================================
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',  # bu juda muhim!
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'core.middleware.DailyBonusMiddleware',  # Daily bonus middleware
+    "django.middleware.security.SecurityMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "core.middleware.DailyBonusMiddleware",
 ]
+
 
 ROOT_URLCONF = 'riseup.urls'
 
@@ -71,17 +91,21 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": "postgres",
-        "USER": "postgres.owsaijcchqlifdmdtign",
+        "USER": "postgres.icuveokuqwhfcbvsrdlj",
         "PASSWORD": "Riseup_2025",
-        "HOST": "aws-1-ap-southeast-1.pooler.supabase.com",
-        "PORT": "6543",
+        "HOST": "aws-1-eu-west-1.pooler.supabase.com",
+        "PORT": "5432",
+
+
+        "CONN_MAX_AGE": 300,  # 5 daqiqa (hatto 600 ham bo‘ladi)
+
         "OPTIONS": {
             "sslmode": "require",
-            "connect_timeout": 10,
+            "connect_timeout": 5,  # tez fail bo‘lsin
         },
-        "CONN_MAX_AGE": 60, 
     }
 }
+
 
 # ==========================================================
 #  PASSWORD VALIDATORS
@@ -105,6 +129,8 @@ USE_TZ = True
 #  STATIC FILES
 # ==========================================================
 STATIC_URL = 'static/'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -121,6 +147,11 @@ REST_FRAMEWORK = {
 #  CORS (Frontend bilan aloqa uchun)
 # ==========================================================
 CORS_ALLOW_ALL_ORIGINS = True
+
+# CORS_ALLOWED_ORIGINS = [
+#     "https://riseuply.vercel.app",
+# ]
+
 # yoki xavfsiz variant (agar front 5500 portda ishlasa)
 # CORS_ALLOWED_ORIGINS = ["http://127.0.0.1:5500"]
 

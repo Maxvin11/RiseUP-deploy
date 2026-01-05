@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Login / Register</title>
-  <link rel="shortcut icon" href="rasmlar/dark.png" type="image/x-icon">
+  <link rel="shortcut icon" href="rasmlar/dark.png" type="image/x-icon" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -38,6 +38,11 @@
       }
     };
   </script>
+  <style>
+    html, body { overflow-x: hidden; }
+    img, video, iframe { max-width: 100%; }
+  </style>
+  <link rel="stylesheet" href="base.css" />
 </head>
 
 <body class="min-h-screen flex flex-col bg-slate-950 text-slate-50 font-sans antialiased transition-all duration-500 ease-in-out">
@@ -72,19 +77,20 @@
         <option value="uz">UZ</option>
         <option value="ru">RU</option>
       </select>
-      <!-- <button id="theme-toggle"
-              class="p-2.5 rounded-full bg-slate-800 text-slate-200 hover:scale-110 hover:shadow-md transition-all duration-300 ring-2 ring-transparent hover:ring-primary-400/70">
-         Ikonka JS orqali 
-      </button>  -->
+      <!-- Theme toggle (xohlasang yoqib qo'y) -->
+      <!--
+      <button id="theme-toggle"
+              class="p-2.5 rounded-full bg-slate-800 text-slate-200 hover:scale-110 hover:shadow-md transition-all duration-300 ring-2 ring-transparent hover:ring-primary-400/70"></button>
+      -->
     </div>
   </header>
 
   <!-- MAIN CONTENT -->
-  <div class="flex-1 flex items-center justify-center p-6">
-    <div class="flex w-full max-w-6xl rounded-3xl overflow-hidden shadow-[0_20px_80px_rgba(15,23,42,0.9)] bg-slate-900/80 backdrop-blur-xl border border-slate-800/80">
+  <div class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="flex flex-col lg:flex-row w-full max-w-6xl rounded-3xl overflow-hidden shadow-[0_20px_80px_rgba(15,23,42,0.9)] bg-slate-900/80 backdrop-blur-xl border border-slate-800/80">
 
       <!-- LEFT SIDE -->
-      <div class="flex flex-col justify-center items-center w-1/2 p-12 bg-gradient-to-br from-indigo-500 via-purple-600 to-fuchsia-500 text-white relative overflow-hidden">
+      <div class="hidden lg:flex flex-col justify-center items-center w-full lg:w-1/2 p-8 lg:p-12 bg-gradient-to-br from-indigo-500 via-purple-600 to-fuchsia-500 text-white relative overflow-hidden">
         <div class="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-white/15 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-24 -left-10 h-64 w-64 rounded-full bg-fuchsia-300/30 blur-3xl"></div>
 
@@ -109,7 +115,7 @@
       </div>
 
       <!-- RIGHT SIDE -->
-      <div class="w-1/2 bg-slate-950/70 dark:bg-slate-950/80 p-10 flex flex-col justify-center">
+      <div class="w-full lg:w-1/2 bg-slate-950/70 dark:bg-slate-950/80 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
         <div class="max-w-sm mx-auto w-full">
           <h1 class="text-3xl font-bold text-center mb-2 text-slate-50" id="formTitle" data-key="welcome_back">Welcome Back</h1>
           <p class="text-slate-400 text-center mb-8 text-sm" id="formSubtitle" data-key="signin_continue">
@@ -117,11 +123,11 @@
           </p>
 
           <!-- Tabs -->
-          <div class="flex bg-slate-900 rounded-xl mb-8 p-1 border border-slate-800">
-            <button id="loginTab" class="flex-1 py-2.5 rounded-lg tab-active text-slate-50 text-sm font-medium transition-all duration-300" data-key="login">
+          <div class="flex auth-tabs bg-slate-900 rounded-xl mb-8 p-1 border border-slate-800">
+            <button id="loginTab" class="flex-1 py-2.5 rounded-lg tab-active text-slate-50 text-sm font-medium transition-all duration-300 tab-btn" data-key="login">
               Login
             </button>
-            <button id="registerTab" class="flex-1 py-2.5 rounded-lg tab-inactive text-slate-400 text-sm font-medium transition-all duration-300" data-key="register">
+            <button id="registerTab" class="flex-1 py-2.5 rounded-lg tab-inactive text-slate-400 text-sm font-medium transition-all duration-300 tab-btn" data-key="register">
               Register
             </button>
           </div>
@@ -171,28 +177,31 @@
               <p class="error hidden text-red-400 text-xs mt-1.5">Passwords do not match</p>
             </div>
 
-            
-
             <button type="submit"
-              class="w-full bg-gradient-to-r from-primary-500 via-purple-500 to-fuchsia-500 hover:from-primary-600 hover:via-purple-600 hover:to-fuchsia-600 text-white font-medium py-3 rounded-xl shadow-lg shadow-fuchsia-500/40 btn-hover transition-all duration-300" id="submitBtn" data-key="sign_in">
+              class="w-full bg-gradient-to-r from-primary-500 via-purple-500 to-fuchsia-500 hover:from-primary-600 hover:via-purple-600 hover:to-fuchsia-600 text-white font-medium py-3 rounded-xl shadow-lg shadow-fuchsia-500/40 btn-hover transition-all duration-300"
+              id="submitBtn" data-key="sign_in">
               Sign In
             </button>
-
-            
           </form>
         </div>
       </div>
+
     </div>
   </div>
 
-  <!-- JAVASCRIPT (o‘zing bergan logika, faqat dizayn bilan ishlaydi) -->
+  <!-- TOASTS (o'ng yuqori xabarlar) -->
+  <div id="toast-root"
+       class="fixed top-5 right-5 z-[9999] flex flex-col gap-3 w-[92vw] max-w-sm pointer-events-none">
+  </div>
+
+  <!-- JAVASCRIPT -->
   <script>
-/* ---------- Clean unified script ---------- */
+/* ---------- Clean unified script + Toast ---------- */
 (() => {
   const translations = {
-    en: { boost_title: "Boost Your Productivity", boost_desc: "Join thousands...", task_mgmt: "Task Management", goal_track: "Goal Tracking", team_collab: "Team Collaboration", welcome_back: "Welcome Back", signin_continue: "Sign in to continue your productivity journey", login: "Login", register: "Register", full_name: "Full Name", email: "Email Address", password: "Password", confirm_password: "Confirm Password", remember_me: "Remember me", forgot_password: "Forgot password?", or: "or", continue_google: "Continue with Google", sign_in: "Sign In", sign_up: "Sign Up", no_account: "Don't have an account? <a href='#' id='createLink'>Create one</a>", create_account: "Create Account", join_us: "Join us and start your productivity journey" },
-    uz: { boost_title: "Mahsuldorligingizni oshiring", boost_desc: "Minglab talabalar...", task_mgmt: "Vazifa boshqaruvi", goal_track: "Maqsadlarni kuzatish", team_collab: "Jamoaviy hamkorlik", welcome_back: "Xush kelibsiz", signin_continue: "Mahsuldorlik sayohatingizni davom ettirish uchun kiring", login: "Kirish", register: "Ro'yxatdan o'tish", full_name: "To'liq ism", email: "Elektron pochta", password: "Parol", confirm_password: "Parolni tasdiqlash", remember_me: "Meni eslab qol", forgot_password: "Parolni unutdingizmi?", or: "yoki", continue_google: "Google bilan davom etish", sign_in: "Kirish", sign_up: "Ro'yxatdan o'tish", no_account: "Hisobingiz yo'qmi? <a href='#' id='createLink'>Yaratish</a>", create_account: "Hisob yaratish", join_us: "Bizga qo'shiling va mahsuldorlik sayohatingizni boshlang" },
-    ru: { boost_title: "Повысьте свою продуктивность", boost_desc: "Присоединяйтесь к тысячам...", task_mgmt: "Управление задачами", goal_track: "Отслеживание целей", team_collab: "Командное сотрудничество", welcome_back: "Добро пожаловать", signin_continue: "Войдите, чтобы продолжить путь продуктивности", login: "Войти", register: "Регистрация", full_name: "Полное имя", email: "Электронная почта", password: "Пароль", confirm_password: "Подтвердите пароль", remember_me: "Запомнить меня", forgot_password: "Забыли пароль?", or: "или", continue_google: "Продолжить с Google", sign_in: "Войти", sign_up: "Зарегистрироваться", no_account: "Нет аккаунта? <a href='#' id='createLink'>Создать</a>", create_account: "Создать аккаунт", join_us: "Присоединяйтесь и начните свой путь продуктивности" }
+    en: { boost_title: "Boost Your Productivity", boost_desc: "Join thousands...", task_mgmt: "Task Management", goal_track: "Goal Tracking", team_collab: "Team Collaboration", welcome_back: "Welcome Back", signin_continue: "Sign in to continue your productivity journey", login: "Login", register: "Register", full_name: "Full Name", email: "Email Address", password: "Password", confirm_password: "Confirm Password", sign_in: "Sign In", sign_up: "Sign Up" },
+    uz: { boost_title: "Mahsuldorligingizni oshiring", boost_desc: "Minglab talabalar...", task_mgmt: "Vazifa boshqaruvi", goal_track: "Maqsadlarni kuzatish", team_collab: "Jamoaviy hamkorlik", welcome_back: "Xush kelibsiz", signin_continue: "Mahsuldorlik sayohatingizni davom ettirish uchun kiring", login: "Kirish", register: "Ro'yxatdan o'tish", full_name: "To'liq ism", email: "Elektron pochta", password: "Parol", confirm_password: "Parolni tasdiqlash", sign_in: "Kirish", sign_up: "Ro'yxatdan o'tish" },
+    ru: { boost_title: "Повысьте свою продуктивность", boost_desc: "Присоединяйтесь к тысячам...", task_mgmt: "Управление задачами", goal_track: "Отслеживание целей", team_collab: "Командное сотрудничество", welcome_back: "Добро пожаловать", signin_continue: "Войдите, чтобы продолжить путь продуктивности", login: "Войти", register: "Регистрация", full_name: "Полное имя", email: "Электронная почта", password: "Пароль", confirm_password: "Подтвердите пароль", sign_in: "Войти", sign_up: "Зарегистрироваться" }
   };
 
   const API_BASE = 'http://127.0.0.1:8000/api/auth';
@@ -206,11 +215,83 @@
   const registerTab = document.getElementById('registerTab');
   const nameField = document.getElementById('nameField');
   const confirmField = document.getElementById('confirmField');
-  const extraLogin = document.getElementById('extraLogin');
+  const extraLogin = document.getElementById('extraLogin'); // (yo'q bo'lsa muammo emas)
   const formTitle = document.getElementById('formTitle');
   const formSubtitle = document.getElementById('formSubtitle');
   const submitBtn = document.getElementById('submitBtn');
   const authForm = document.getElementById('authForm');
+
+  // =========================
+  // TOAST (alert o'rniga)
+  // =========================
+  function showToast(message, type = "info", opts = {}) {
+    const root = document.getElementById("toast-root");
+    if (!root) { console.log(message); return; }
+
+    const duration = opts.duration ?? 3200;
+
+    const styles = {
+      success: { ring: "ring-1 ring-emerald-400/30", bg: "bg-emerald-500/10", iconBg: "bg-emerald-500/20", icon: "✓", title: "Success" },
+      error:   { ring: "ring-1 ring-rose-400/30",    bg: "bg-rose-500/10",    iconBg: "bg-rose-500/20",    icon: "!", title: "Error" },
+      info:    { ring: "ring-1 ring-sky-400/30",     bg: "bg-sky-500/10",     iconBg: "bg-sky-500/20",     icon: "i", title: "Info" },
+      warn:    { ring: "ring-1 ring-amber-400/30",   bg: "bg-amber-500/10",   iconBg: "bg-amber-500/20",   icon: "!", title: "Warning" },
+    };
+
+    const s = styles[type] || styles.info;
+
+    const el = document.createElement("div");
+    el.className = `
+      pointer-events-auto overflow-hidden
+      ${s.ring} ${s.bg}
+      backdrop-blur-xl border border-slate-800/60
+      rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.55)]
+      animate-fade-in
+    `;
+
+    el.innerHTML = `
+      <div class="flex items-start gap-3 p-4">
+        <div class="mt-0.5 h-9 w-9 rounded-xl ${s.iconBg} flex items-center justify-center text-slate-100 font-bold">
+          ${s.icon}
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-sm font-semibold text-slate-100">${opts.title || s.title}</p>
+            <button class="toast-close text-slate-400 hover:text-slate-200 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+              </svg>
+            </button>
+          </div>
+          <p class="text-sm text-slate-300 mt-1 leading-relaxed">${message}</p>
+          <div class="mt-3 h-1 w-full bg-slate-800/60 rounded-full overflow-hidden">
+            <div class="toast-bar h-full w-full bg-white/30 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    root.appendChild(el);
+
+    // progress bar anim
+    const bar = el.querySelector(".toast-bar");
+    if (bar) {
+      bar.animate([{ transform: "translateX(0%)" }, { transform: "translateX(-100%)" }], {
+        duration,
+        easing: "linear",
+        fill: "forwards"
+      });
+    }
+
+    const remove = () => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(-6px)";
+      el.style.transition = "all 200ms ease";
+      setTimeout(() => el.remove(), 210);
+    };
+
+    el.querySelector(".toast-close")?.addEventListener("click", remove);
+    setTimeout(remove, duration);
+  }
 
   // Theme functions
   function updateThemeIcon() {
@@ -247,7 +328,7 @@
     localStorage.setItem('language', lang);
   }
 
-  // Tab switching (single function)
+  // Tab switching
   function switchTab(type) {
     const isLogin = type === 'login';
     if (isLogin) {
@@ -257,6 +338,7 @@
       extraLogin?.classList.remove('hidden');
       loginTab?.classList.add('tab-active'); loginTab?.classList.remove('tab-inactive');
       registerTab?.classList.remove('tab-active'); registerTab?.classList.add('tab-inactive');
+      if (submitBtn) submitBtn.setAttribute('data-key', 'sign_in');
     } else {
       body.classList.add('register-mode');
       nameField?.classList.remove('hidden');
@@ -264,18 +346,19 @@
       extraLogin?.classList.add('hidden');
       registerTab?.classList.add('tab-active'); registerTab?.classList.remove('tab-inactive');
       loginTab?.classList.remove('tab-active'); loginTab?.classList.add('tab-inactive');
+      if (submitBtn) submitBtn.setAttribute('data-key', 'sign_up');
     }
     const lang = (languageSelect && languageSelect.value) || localStorage.getItem('language') || 'en';
     setTextsForLang(lang);
   }
 
   // Helper: POST JSON
-  async function postJSON(url, body) {
+  async function postJSON(url, bodyObj) {
     try {
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
+        body: JSON.stringify(bodyObj)
       });
       const data = await res.json().catch(() => ({}));
       return { ok: res.ok, status: res.status, data };
@@ -286,52 +369,82 @@
 
   // Validation helpers
   function showError(inputEl, message) {
-    if (!inputEl) { alert(message); return; }
+    if (!inputEl) { showToast(message, "error", { title: "Form error" }); return; }
     inputEl.classList.add('border-red-500');
     const err = inputEl.parentElement?.querySelector('.error');
     if (err) { err.textContent = message; err.classList.remove('hidden'); }
-    else alert(message);
+    showToast(message, "error", { title: "Form error", duration: 2600 });
   }
+
   function clearErrors() {
     document.querySelectorAll('.error').forEach(e => e.classList.add('hidden'));
     document.querySelectorAll('input').forEach(i => i.classList.remove('border-red-500'));
   }
 
-  // Form submit (single handler)
- async function handleFormSubmit(e) {
+  // Form submit
+  async function handleFormSubmit(e) {
     e.preventDefault();
     clearErrors();
+
     const isRegister = body.classList.contains('register-mode');
     const emailEl = document.getElementById('emailInput');
     const passEl = document.getElementById('passwordInput');
     const email = emailEl?.value.trim() || '';
-       const password = passEl?.value || '';
+    const password = passEl?.value || '';
 
     if (!email) return showError(emailEl, 'Email is required');
     if (!password) return showError(passEl, 'Password is required');
+
+    // loading UI
+    const prevBtnText = submitBtn?.innerHTML;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+      submitBtn.innerHTML = `
+        <span class="inline-flex items-center gap-2">
+          <svg class="h-5 w-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          Processing...
+        </span>`;
+    }
+
+    const restoreBtn = () => {
+      if (!submitBtn) return;
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+      submitBtn.innerHTML = prevBtnText || (isRegister ? 'Sign Up' : 'Sign In');
+    };
 
     if (isRegister) {
       const nameEl = document.getElementById('nameInput');
       const confirmEl = document.getElementById('confirmInput');
       const name = nameEl?.value.trim() || '';
       const confirm = confirmEl?.value || '';
-      if (!name) return showError(nameEl, 'Name is required');
-      if (!confirm) return showError(confirmEl, 'Confirm your password');
-      if (password !== confirm) return showError(confirmEl, 'Passwords do not match');
+
+      if (!name) { restoreBtn(); return showError(nameEl, 'Name is required'); }
+      if (!confirm) { restoreBtn(); return showError(confirmEl, 'Confirm your password'); }
+      if (password !== confirm) { restoreBtn(); return showError(confirmEl, 'Passwords do not match'); }
 
       const { ok, data } = await postJSON(`${API_BASE}/register/`, { name, email, password });
+      restoreBtn();
+
       if (ok) {
         localStorage.setItem('access', data.access || '');
         localStorage.setItem('refresh', data.refresh || '');
         localStorage.setItem('username', data.username || (name || email.split('@')[0]));
-        try { localStorage.setItem('lastContentPage', 'bolimlar/progress.html'); } catch(e) { /* ignore */ }
-        alert('✅ Ro\'yxatdan o‘tish muvaffaqiyatli amalga oshirildi');
-        window.location.href = 'dashboard.html';
+        try { localStorage.setItem('lastContentPage', 'bolimlar/progress.html'); } catch(e) {}
+
+        showToast("Ro‘yxatdan o‘tish muvaffaqiyatli amalga oshirildi", "success", { title: "Welcome!" });
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 500);
       } else {
-        alert(data.error || 'Registration failed');
+        showToast(data.error || 'Registration failed', "error", { title: "Register error" });
       }
     } else {
       const { ok, data } = await postJSON(`${API_BASE}/login/`, { email, password });
+      restoreBtn();
+
       if (ok) {
         localStorage.setItem('access', data.access || '');
         localStorage.setItem('refresh', data.refresh || '');
@@ -347,11 +460,17 @@
           localStorage.removeItem('admin_role');
         }
 
-        try { localStorage.setItem('lastContentPage', 'bolimlar/progress.html'); } catch(e) { /* ignore */ }
-        alert('✅ Kirish muvaffaqiyatli amalga oshirildi');
-        window.location.href = 'dashboard.html';
+        try { localStorage.setItem('lastContentPage', 'bolimlar/progress.html'); } catch(e) {}
+
+        showToast("Kirish muvaffaqiyatli amalga oshirildi", "success", { title: "Success" });
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 400);
       } else {
-        alert(data.error || 'Login failed');
+        // backenddan kelgan status bo'yicha ham chiroyli xabar
+        if (data && (data.detail || data.message)) {
+          showToast(data.detail || data.message, "error", { title: "Login error" });
+        } else {
+          showToast(data.error || 'Login failed', "error", { title: "Login error" });
+        }
       }
     }
   }
@@ -364,15 +483,12 @@
 
     const isPassword = inputEl.type === 'password';
     inputEl.type = isPassword ? 'text' : 'password';
-    
-    // Update icon
+
     const svg = button.querySelector('svg');
     if (svg) {
       if (isPassword) {
-        // eye-slash
         svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />';
       } else {
-        // eye
         svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />';
       }
     }
@@ -397,14 +513,13 @@
       });
     });
 
-    if (localStorage.getItem('access')) {
-      // dev vaqtida avtomatik redirectni o‘chirib qo‘yganmiz:
-      // window.location.href = 'dashboard.html';
-    }
+    // default: login tab
+    switchTab('login');
   });
 
 })();
   </script>
 
+  <script src="base.js"></script>
 </body>
 </html>

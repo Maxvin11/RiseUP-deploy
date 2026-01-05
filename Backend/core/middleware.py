@@ -18,7 +18,7 @@ class DailyBonusMiddleware:
         today = date.today()
 
         if stats.last_daily_bonus != today:
-            stats.total_points += 10
+            stats.total_points += 1
             stats.last_daily_bonus = today
             stats.save(update_fields=["total_points", "last_daily_bonus"])
 

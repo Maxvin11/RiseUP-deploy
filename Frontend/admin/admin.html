@@ -112,17 +112,15 @@
       <button data-view="tasks" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl nav-idle">
         <span>✅</span> <span>Tasks</span>
       </button>
+      <button data-view="courses"
+        class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl nav-idle">
+        <span>📚</span> <span>Courses</span>
+      </button>
       <button data-view="features" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl nav-idle">
         <span>✨</span> <span>Admin Tools</span>
       </button>
     </nav>
 
-    <div class="border-t border-slate-800/70 px-4 py-4 text-xs text-slate-400 flex items-center justify-between">
-      <span id="adminNameLabel" class="truncate max-w-[170px]">Admin</span>
-      <button id="logoutBtn" class="text-rose-400 hover:text-rose-300 flex items-center gap-1">
-        <span>↩</span><span>Logout</span>
-      </button>
-    </div>
   </aside>
 
   <!-- MAIN -->
@@ -162,7 +160,7 @@
       <div id="view-dashboard" class="view space-y-6">
 
         <!-- KPI -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
           <div class="glass-card px-4 py-4 flex items-center justify-between">
             <div>
               <p class="text-[11px] uppercase tracking-wide text-slate-300/70">Jami foydalanuvchilar</p>
@@ -197,6 +195,24 @@
               <p class="text-[11px] text-slate-300/60 mt-1">Scheduled today</p>
             </div>
             <span class="text-2xl">📅</span>
+          </div>
+
+          <div class="glass-card px-4 py-4 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-wide text-slate-300/70">Jami kurslar</p>
+              <p id="statTotalCourses" class="text-2xl font-semibold mt-2">—</p>
+              <p class="text-[11px] text-slate-300/60 mt-1">All courses</p>
+            </div>
+            <span class="text-2xl">📚</span>
+          </div>
+
+          <div class="glass-card px-4 py-4 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-wide text-slate-300/70">Jami darslar</p>
+              <p id="statTotalLessons" class="text-2xl font-semibold mt-2">—</p>
+              <p class="text-[11px] text-slate-300/60 mt-1">All lessons</p>
+            </div>
+            <span class="text-2xl">🎓</span>
           </div>
         </div>
 
@@ -354,6 +370,109 @@
         </div>
       </div>
 
+      <!-- COURSES -->
+      <div id="view-courses" class="view hidden space-y-4">
+
+        <div class="flex h-[70vh] gap-4">
+
+          <!-- COURSES LIST -->
+          <aside class="w-80 glass-soft p-4 overflow-y-auto">
+            <h2 class="text-sm font-semibold mb-3">📚 Courses</h2>
+            <div class="glass-soft p-3 mb-3">
+              <p id="courseFormTitle" class="text-xs font-semibold mb-2">➕ Create course</p>
+              <input id="courseTitle" placeholder="Title"
+                class="w-full mb-2 px-3 py-2 rounded bg-slate-900/60 border border-slate-700 text-xs" />
+              <textarea id="courseDesc" placeholder="Description"
+                class="w-full mb-2 px-3 py-2 rounded bg-slate-900/60 border border-slate-700 text-xs"></textarea>
+              <input id="courseBadge" placeholder="Badge (optional)"
+                class="w-full mb-2 px-3 py-2 rounded bg-slate-900/60 border border-slate-700 text-xs" />
+              <input id="courseCoverUrl" placeholder="Cover URL (optional)"
+                class="w-full mb-2 px-3 py-2 rounded bg-slate-900/60 border border-slate-700 text-xs" />
+              <input id="courseGradient" placeholder="Gradient (optional)"
+                class="w-full mb-2 px-3 py-2 rounded bg-slate-900/60 border border-slate-700 text-xs" />
+              <input id="courseTags" placeholder="Tags (comma separated)"
+                class="w-full mb-2 px-3 py-2 rounded bg-slate-900/60 border border-slate-700 text-xs" />
+              <div class="flex items-center gap-2 mb-2 text-xs">
+                <input id="courseIsFree" type="checkbox" checked class="accent-emerald-400" />
+                <label for="courseIsFree">Free</label>
+              </div>
+              <input id="coursePrice" type="number" step="0.01" placeholder="Price"
+                class="w-full mb-3 px-3 py-2 rounded bg-slate-900/60 border border-slate-700 text-xs" />
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="createCourseAdmin()"
+                  class="w-full px-3 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-xs hover:bg-emerald-600/30">
+                  ➕ Create
+                </button>
+                <button onclick="resetCourseForm()"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-700 text-xs hover:bg-slate-900">
+                  Reset
+                </button>
+              </div>
+              <button onclick="updateCourseAdmin()"
+                class="w-full mt-2 px-3 py-2 rounded-xl bg-sky-600/20 border border-sky-500/40 text-xs hover:bg-sky-600/30">
+                ✏️ Update selected
+              </button>
+            </div>
+            <div id="coursesList" class="space-y-3"></div>
+          </aside>
+
+          <!-- LESSONS -->
+          <div class="flex-1 glass-soft p-5 overflow-y-auto">
+
+            <h2 id="lessonsTitle" class="text-base font-semibold mb-3">
+              Select a course
+            </h2>
+            <p class="text-xs text-slate-400 mb-4">
+              Kursni tanlang → pastdagi form orqali dars qo‘shing.
+            </p>
+
+            <!-- CREATE LESSON -->
+            <div id="createLessonBox" class="glass-soft p-4 mb-4 hidden">
+              <h3 class="text-sm font-semibold mb-2">➕ Создать урок</h3>
+
+              <input id="lessonTitle"
+                placeholder="Название урока"
+                class="w-full mb-2 px-3 py-2 rounded bg-slate-900/60 border border-slate-700 text-xs" />
+
+              <input id="lessonOrder"
+                type="number"
+                placeholder="Порядок (order)"
+                class="w-full mb-2 px-3 py-2 rounded bg-slate-900/60 border border-slate-700 text-xs" />
+
+              <input id="lessonVideo"
+                placeholder="YouTube ID yoki URL (ixtiyoriy)"
+                class="w-full mb-2 px-3 py-2 rounded bg-slate-900/60 border border-slate-700 text-xs" />
+
+              <textarea id="lessonContent"
+                placeholder="Описание / контент урока"
+                class="w-full mb-3 px-3 py-2 rounded bg-slate-900/60 border border-slate-700 text-xs"></textarea>
+
+              <button onclick="createLessonAdmin()"
+                class="px-4 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-xs hover:bg-emerald-600/30">
+                ➕ Создать
+              </button>
+            </div>
+
+
+            <!-- LESSONS TABLE -->
+            <div class="overflow-x-auto">
+              <table class="min-w-full text-xs">
+                <thead class="table-head">
+                  <tr>
+                    <th class="text-left py-3 px-3">Order</th>
+                    <th class="text-left py-3 px-3">Title</th>
+                    <th class="text-right py-3 px-3">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="lessonsTbody"
+                  class="divide-y divide-slate-800/60"></tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
       <!-- FEATURES / ADMIN TOOLS -->
       <div id="view-features" class="view hidden space-y-4">
         <div class="glass-soft p-5">
@@ -395,7 +514,12 @@
    RISEUP ADMIN — CLEAN + PRO UI (keeps your logic)
    ====================================================== */
 
-const API_BASE = 'http://127.0.0.1:8000/api/admin';
+const isLocalPreview = /:(5500|5501)$/.test(window.location.origin || '');
+const API_ORIGIN = (window.location.origin || '').startsWith('http') && !isLocalPreview
+  ? window.location.origin
+  : 'http://127.0.0.1:8000';
+const API_ROOT = `${API_ORIGIN}/api`;
+const API_BASE = `${API_ROOT}/admin`;
 let dashboardInterval = null;
 let realtimeInterval = null;
 
@@ -406,7 +530,7 @@ let realtimeInterval = null;
 function hardLogout() {
   localStorage.removeItem('access');
   localStorage.removeItem('refresh');
-  window.location.href = 'admin-login.html';
+  window.location.href = 'login.html';
 }
 
 async function apiRequest(url, options = {}) {
@@ -441,9 +565,14 @@ async function apiRequest(url, options = {}) {
   }
 
   let data = null;
-  try { data = await res.json(); } catch {}
+  let text = null;
+  try {
+    data = await res.clone().json();
+  } catch {
+    try { text = await res.text(); } catch {}
+  }
 
-  return { ok: res.ok, status: res.status, data };
+  return { ok: res.ok, status: res.status, data, text };
 }
 
 /* ==============================
@@ -498,6 +627,8 @@ async function loadDashboard(showToastOnOk=false) {
   const elTelegram = document.getElementById('statTelegramUsers');
   const elTotalTasks = document.getElementById('statTotalTasks');
   const elTodayTasks = document.getElementById('statTodayTasks');
+  const elTotalCourses = document.getElementById('statTotalCourses');
+  const elTotalLessons = document.getElementById('statTotalLessons');
 
   const r = await apiRequest(`${API_BASE}/dashboard/`);
   setSidebarStatus(r.ok);
@@ -508,6 +639,8 @@ async function loadDashboard(showToastOnOk=false) {
   elTelegram.textContent = r.data.telegram_connected ?? '—';
   elTotalTasks.textContent = r.data.total_tasks ?? '—';
   elTodayTasks.textContent = r.data.today_tasks ?? '—';
+  elTotalCourses.textContent = r.data.total_courses ?? '—';
+  elTotalLessons.textContent = r.data.total_lessons ?? '—';
 
   // demo badge remove (optional)
   document.getElementById('envLabel')?.classList.add('hidden');
@@ -725,7 +858,359 @@ function showView(name) {
 
   if (name === 'users') loadUsers(document.getElementById('userSearch')?.value || '');
   if (name === 'tasks') loadTasks();
+  if (name === 'courses') loadCoursesAdmin();
 }
+
+/* ==============================
+   COURSES → LESSONS (ADMIN)
+   ============================== */
+
+let currentCourseId = null;
+let currentCourseData = null;
+let currentLessonId = null;
+
+async function loadCoursesAdmin() {
+  const r = await apiRequest(`${API_BASE}/courses/`);
+  if (!r.ok || !r.data) return;
+
+  const box = document.getElementById('coursesList');
+  box.innerHTML = '';
+
+  r.data.forEach(c => {
+    const card = document.createElement('div');
+    const isActive = currentCourseId === c.id;
+    const gradient = c.gradient || 'from-slate-800 via-slate-900 to-slate-950';
+    const cover = c.cover || c.cover_url || '';
+    const badge = c.badge || '📚';
+    const priceText = c.is_free ? 'Free' : (c.price ?? 'Paid');
+
+    card.className =
+      'rounded-2xl border px-3 py-3 text-xs transition-all ' +
+      (isActive
+        ? 'border-sky-400/60 bg-sky-500/10 shadow-[0_0_0_1px_rgba(56,189,248,0.35)]'
+        : 'border-slate-700/70 bg-slate-900/60 hover:border-slate-600');
+
+    card.innerHTML = `
+      <button class="w-full text-left" type="button">
+        <div class="relative h-16 rounded-xl overflow-hidden border border-slate-800/80">
+          ${cover ? `<img src="${cover}" alt="" class="absolute inset-0 w-full h-full object-cover">` : ''}
+          <div class="absolute inset-0 bg-gradient-to-br ${gradient} ${cover ? 'opacity-60' : 'opacity-95'}"></div>
+          <div class="absolute inset-0 bg-slate-950/35"></div>
+          <div class="absolute left-2 top-2 text-[11px] font-semibold px-2 py-1 rounded-full border border-white/15 bg-black/40 text-white">${badge}</div>
+          <div class="absolute right-2 top-2 text-[10px] uppercase tracking-wide text-slate-200">${priceText}</div>
+        </div>
+        <div class="mt-2 flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-100 truncate">${c.title || 'Untitled course'}</div>
+            <div class="text-[11px] text-slate-400 truncate">${c.description || 'No description'}</div>
+          </div>
+          <div class="flex flex-col items-end gap-1">
+            <button class="text-sky-300 hover:text-sky-200 text-[11px] font-semibold" type="button">Edit</button>
+            <button class="text-rose-300 hover:text-rose-200 text-[11px] font-semibold" type="button">Delete</button>
+          </div>
+        </div>
+      </button>
+    `;
+
+    const mainBtn = card.querySelector('button');
+    const actionBtns = card.querySelectorAll('button');
+    const editBtn = actionBtns[1];
+    const delBtn = actionBtns[2];
+
+    mainBtn.onclick = () => selectCourseAdmin(c);
+    editBtn.onclick = (e) => { e.stopPropagation(); fillCourseForm(c); };
+    delBtn.onclick = (e) => { e.stopPropagation(); deleteCourseAdmin(c.id); };
+
+    box.appendChild(card);
+  });
+}
+
+async function createCourseAdmin() {
+  const titleEl = document.getElementById('courseTitle');
+  const descEl = document.getElementById('courseDesc');
+  const badgeEl = document.getElementById('courseBadge');
+  const coverEl = document.getElementById('courseCoverUrl');
+  const gradientEl = document.getElementById('courseGradient');
+  const tagsEl = document.getElementById('courseTags');
+  const isFreeEl = document.getElementById('courseIsFree');
+  const priceEl = document.getElementById('coursePrice');
+
+  if (!titleEl) {
+    showToast('Course form not found');
+    return;
+  }
+
+  const title = titleEl.value.trim();
+  if (!title) {
+    showToast('Title is required');
+    return;
+  }
+
+  const isFree = !!isFreeEl?.checked;
+  const tags = (tagsEl?.value || '')
+    .split(',')
+    .map(t => t.trim())
+    .filter(Boolean);
+
+  const coverUrl = (coverEl?.value || '').trim();
+  if (coverUrl && !/^https?:\/\//i.test(coverUrl)) {
+    showToast('Cover URL must start with http:// or https://');
+    return;
+  }
+
+  const payload = {
+    title,
+    description: (descEl?.value || '').trim(),
+    badge: (badgeEl?.value || '').trim(),
+    cover_url: coverUrl,
+    gradient: (gradientEl?.value || '').trim(),
+    tags,
+    is_free: isFree,
+    price: isFree ? 0 : Number(priceEl?.value || 0),
+  };
+
+  const r = await apiRequest(`${API_BASE}/courses/create/`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+
+  if (!r.ok) {
+    let msg = 'Course create failed ❌';
+    if (r.data && typeof r.data === 'object') {
+      const firstKey = Object.keys(r.data)[0];
+      if (firstKey) {
+        const val = r.data[firstKey];
+        msg = Array.isArray(val) ? `${firstKey}: ${val[0]}` : `${firstKey}: ${val}`;
+      }
+    } else if (r.text) {
+      msg = r.text.slice(0, 160);
+    }
+    console.warn('Course create error:', r);
+    showToast(msg);
+    return;
+  }
+
+  showToast('Course created ✅');
+  if (descEl) descEl.value = '';
+  if (badgeEl) badgeEl.value = '';
+  if (coverEl) coverEl.value = '';
+  if (gradientEl) gradientEl.value = '';
+  if (tagsEl) tagsEl.value = '';
+  if (priceEl) priceEl.value = '';
+  titleEl.value = '';
+  if (isFreeEl) isFreeEl.checked = true;
+
+  loadCoursesAdmin();
+}
+
+async function updateCourseAdmin() {
+  if (!currentCourseId) {
+    showToast('Select a course first');
+    return;
+  }
+
+  const titleEl = document.getElementById('courseTitle');
+  const descEl = document.getElementById('courseDesc');
+  const badgeEl = document.getElementById('courseBadge');
+  const coverEl = document.getElementById('courseCoverUrl');
+  const gradientEl = document.getElementById('courseGradient');
+  const tagsEl = document.getElementById('courseTags');
+  const isFreeEl = document.getElementById('courseIsFree');
+  const priceEl = document.getElementById('coursePrice');
+
+  const title = titleEl?.value.trim() || '';
+  if (!title) {
+    showToast('Title is required');
+    return;
+  }
+
+  const coverUrl = (coverEl?.value || '').trim();
+  if (coverUrl && !/^https?:\/\//i.test(coverUrl)) {
+    showToast('Cover URL must start with http:// or https://');
+    return;
+  }
+
+  const isFree = !!isFreeEl?.checked;
+  const tags = (tagsEl?.value || '')
+    .split(',')
+    .map(t => t.trim())
+    .filter(Boolean);
+
+  const payload = {
+    title,
+    description: (descEl?.value || '').trim(),
+    badge: (badgeEl?.value || '').trim(),
+    cover_url: coverUrl,
+    gradient: (gradientEl?.value || '').trim(),
+    tags,
+    is_free: isFree,
+    price: isFree ? 0 : Number(priceEl?.value || 0),
+  };
+
+  const r = await apiRequest(`${API_BASE}/courses/${currentCourseId}/update/`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+
+  if (!r.ok) {
+    let msg = 'Course update failed ❌';
+    if (r.data && typeof r.data === 'object') {
+      const firstKey = Object.keys(r.data)[0];
+      if (firstKey) {
+        const val = r.data[firstKey];
+        msg = Array.isArray(val) ? `${firstKey}: ${val[0]}` : `${firstKey}: ${val}`;
+      }
+    } else if (r.text) {
+      msg = r.text.slice(0, 160);
+    }
+    showToast(msg);
+    return;
+  }
+
+  showToast('Course updated ✅');
+  loadCoursesAdmin();
+}
+
+async function deleteCourseAdmin(id) {
+  if (!confirm('Kursni o‘chirasizmi?')) return;
+
+  const r = await apiRequest(`${API_BASE}/courses/${id}/delete/`, { method: 'DELETE' });
+  if (!r.ok) {
+    showToast('Delete failed ❌');
+    return;
+  }
+
+  showToast('Course deleted ✅');
+  if (currentCourseId === id) {
+    resetCourseForm();
+  }
+  loadCoursesAdmin();
+}
+
+function selectCourseAdmin(course) {
+  currentCourseId = course.id;
+  currentCourseData = course;
+  fillCourseForm(course);
+  document.getElementById('lessonsTitle').textContent = '🎓 ' + course.title;
+  document.getElementById('createLessonBox').classList.remove('hidden');
+  loadLessonsAdmin();
+}
+
+function fillCourseForm(course) {
+  const titleEl = document.getElementById('courseTitle');
+  const descEl = document.getElementById('courseDesc');
+  const badgeEl = document.getElementById('courseBadge');
+  const coverEl = document.getElementById('courseCoverUrl');
+  const gradientEl = document.getElementById('courseGradient');
+  const tagsEl = document.getElementById('courseTags');
+  const isFreeEl = document.getElementById('courseIsFree');
+  const priceEl = document.getElementById('coursePrice');
+  const titleLabel = document.getElementById('courseFormTitle');
+
+  if (!titleEl) return;
+
+  currentCourseId = course.id;
+  currentCourseData = course;
+  titleEl.value = course.title || '';
+  if (descEl) descEl.value = course.description || '';
+  if (badgeEl) badgeEl.value = course.badge || '';
+  if (coverEl) coverEl.value = course.cover_url || '';
+  if (gradientEl) gradientEl.value = course.gradient || '';
+  if (tagsEl) tagsEl.value = Array.isArray(course.tags) ? course.tags.join(', ') : '';
+  if (isFreeEl) isFreeEl.checked = !!course.is_free;
+  if (priceEl) priceEl.value = course.price ?? '';
+  if (titleLabel) titleLabel.textContent = `✏️ Edit course #${course.id}`;
+}
+
+function resetCourseForm() {
+  const titleEl = document.getElementById('courseTitle');
+  const descEl = document.getElementById('courseDesc');
+  const badgeEl = document.getElementById('courseBadge');
+  const coverEl = document.getElementById('courseCoverUrl');
+  const gradientEl = document.getElementById('courseGradient');
+  const tagsEl = document.getElementById('courseTags');
+  const isFreeEl = document.getElementById('courseIsFree');
+  const priceEl = document.getElementById('coursePrice');
+  const titleLabel = document.getElementById('courseFormTitle');
+
+  if (titleEl) titleEl.value = '';
+  if (descEl) descEl.value = '';
+  if (badgeEl) badgeEl.value = '';
+  if (coverEl) coverEl.value = '';
+  if (gradientEl) gradientEl.value = '';
+  if (tagsEl) tagsEl.value = '';
+  if (priceEl) priceEl.value = '';
+  if (isFreeEl) isFreeEl.checked = true;
+  if (titleLabel) titleLabel.textContent = '➕ Create course';
+  currentCourseId = null;
+  currentCourseData = null;
+}
+
+async function loadLessonsAdmin() {
+  const r = await apiRequest(`${API_BASE}/lessons/`);
+  if (!r.ok || !r.data) return;
+
+  const tbody = document.getElementById('lessonsTbody');
+  tbody.innerHTML = '';
+
+  r.data
+    .filter(l => l.course === currentCourseId)
+    .sort((a, b) => a.order - b.order)
+    .forEach(l => {
+      tbody.innerHTML += `
+        <tr class="row-hover">
+          <td class="px-3 py-3">${l.order}</td>
+          <td class="px-3 py-3">${l.title}</td>
+          <td class="px-3 py-3 text-right">
+            <button onclick="editLessonAdmin(${l.id})"
+              class="text-sky-300 hover:text-sky-200 text-xs font-semibold mr-3">
+              Edit
+            </button>
+            <button onclick="deleteLessonAdmin(${l.id})"
+              class="text-rose-300 hover:text-rose-200 text-xs font-semibold">
+              Delete
+            </button>
+          </td>
+        </tr>
+      `;
+    });
+}
+
+async function editLessonAdmin(id) {
+  const r = await apiRequest(`${API_BASE}/lessons/${id}/`);
+  if (!r.ok || !r.data) {
+    showToast('Lesson load failed ❌');
+    return;
+  }
+
+  currentLessonId = id;
+  const lessonTitle = document.getElementById('lessonTitle');
+  const lessonContent = document.getElementById('lessonContent');
+  const lessonOrder = document.getElementById('lessonOrder');
+  const lessonVideo = document.getElementById('lessonVideo');
+
+  if (lessonTitle) lessonTitle.value = r.data.title || '';
+  if (lessonContent) lessonContent.value = r.data.content || '';
+  if (lessonOrder) lessonOrder.value = r.data.order ?? '';
+  if (lessonVideo) lessonVideo.value = r.data.video_id || '';
+
+  showToast('Lesson loaded ✏️');
+}
+
+async function deleteLessonAdmin(id) {
+  if (!confirm('Darsni o‘chirasizmi?')) return;
+
+  const r = await apiRequest(`${API_BASE}/lessons/${id}/`, { method: 'DELETE' });
+  if (!r.ok) {
+    showToast('Delete failed ❌');
+    return;
+  }
+
+  showToast('Lesson deleted ✅');
+  loadLessonsAdmin();
+}
+
+
 
 /* ==============================
    INIT
@@ -749,6 +1234,65 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   showView('dashboard');
 });
+async function createLessonAdmin() {
+  if (!currentCourseId) {
+    showToast("Сначала выберите курс");
+    return;
+  }
+
+  const lessonTitle = document.getElementById('lessonTitle');
+  const lessonContent = document.getElementById('lessonContent');
+  const lessonOrder = document.getElementById('lessonOrder');
+  const lessonVideo = document.getElementById('lessonVideo');
+
+  if (!lessonTitle || !lessonContent || !lessonOrder) {
+    showToast("Форма урока не найдена");
+    return;
+  }
+
+  const rawVideo = (lessonVideo?.value || '').trim();
+  const videoId = rawVideo
+    ? rawVideo.replace(/^.*(youtu\.be\/|v=|\/embed\/)([^#&?]+).*$/i, '$2')
+    : '';
+
+  const payload = {
+    course: currentCourseId,
+    title: lessonTitle.value.trim(),
+    content: lessonContent.value.trim(),
+    order: Number(lessonOrder.value),
+    video_id: videoId
+  };
+
+  if (!payload.title || !payload.order) {
+    showToast("Название и порядок обязательны");
+    return;
+  }
+
+  const url = currentLessonId
+    ? `${API_BASE}/lessons/${currentLessonId}/`
+    : `${API_BASE}/lessons/`;
+  const method = currentLessonId ? 'PUT' : 'POST';
+
+  const r = await apiRequest(url, {
+    method,
+    body: JSON.stringify(payload)
+  });
+
+  if (!r.ok) {
+    showToast("Ошибка создания урока");
+    return;
+  }
+
+  lessonTitle.value = '';
+  lessonContent.value = '';
+  lessonOrder.value = '';
+  if (lessonVideo) lessonVideo.value = '';
+
+  showToast(currentLessonId ? "Урок обновлён ✅" : "Урок создан ✅");
+  currentLessonId = null;
+  loadLessonsAdmin();
+}
+
 </script>
 
 </body>

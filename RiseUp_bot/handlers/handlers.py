@@ -14,6 +14,7 @@ from keyboards.engreply import engreply
 from keyboards.frontend import front
 from keyboards.rufront import rufront
 from keyboards.engfront import engfront
+from keyboards.hissa import hissa
 
 import re
 import os
@@ -31,6 +32,7 @@ API_LINK_TG = "http://127.0.0.1:8000/api/auth/link-telegram/"
 API_TASKS = "http://127.0.0.1:8000/api/tasks/"
 API_TASK_DETAIL = "http://127.0.0.1:8000/api/tasks/{id}/"
 
+
 # telegram_id -> {"access": ..., "refresh": ..., "email": ..., "username": ...}
 USER_TOKENS = {}
 
@@ -40,10 +42,7 @@ HTTP_SESSION: aiohttp.ClientSession | None = None
 
 
 def set_api_base(url: str):
-    """
-    Productionga chiqqanda 127.0.0.1 o'rniga domain qo'yish uchun:
-    set_api_base("https://api.riseuply.uz")
-    """
+   
     global API_LOGIN, API_LINK_TG, API_TASKS, API_TASK_DETAIL
     url = url.rstrip("/")
     API_LOGIN = f"{url}/api/auth/login/"
@@ -234,7 +233,9 @@ async def start(message: Message, state: FSMContext):
             "Siz allaqachon akkauntingizni botga bog‘lab bo‘lgansiz ✅\n\n"
             "Quyidagi buyruqlardan foydalanishingiz mumkin:\n"
             "📌 /task — sayt orqali yaratilgan savollaringiz ro'yxati\n"
-            "📌 /course — kurslar menyusi\n\n"
+            "📌 /course — kurslar menyusi\n"
+            "📌 /help — qo'llanma\n"
+            "💰 /hissa — RiseUp ga hissa qo'shing\n\n"
             "Yangi savollar yaratish uchun yoki natijangizni bilish uchun riseuply.uz saytiga kiring 😉"
         )
         return
@@ -299,7 +300,11 @@ async def get_password(message: Message, state: FSMContext):
         f"✅ Akkauntingiz botga muvaffaqiyatli bog‘landi!\n"
         f"Xush kelibsiz, {username.title()}! 🎉\n\n"
         f"📌/task — sayt orqali yaratilgan savollaringiz ro'yxati\n"
-        f"📌/course — kurslar menyusi"
+        f"📌/course — kurslar menyusi\n"
+        f"📌/ai - RiseUp AI yordamchi\n"
+        f"📌/help — qo'llanma\n"
+        f"💰 /hissa — RiseUp ga hissa qo'shing"
+        f"\n\nYangi savollar yaratish uchun yoki natijangizni bilish uchun riseuply.uz saytiga kiring 😉"
     )
     await state.clear()
 
@@ -467,7 +472,7 @@ async def check_task_answer(message: Message, state: FSMContext):
     
     async with aiohttp.ClientSession() as session:
         await session.post(
-            "http://127.0.0.1:8000/api/stats/update/",
+            "https://riseuply.up.railway.app/api/stats/update/",
             json={"correct": correct},
             headers={"Authorization": f"Bearer {tokens['access']}"}
         )
@@ -504,7 +509,7 @@ async def reply_task_answer(message: Message):
 
     async with aiohttp.ClientSession() as session:
         await session.post(
-            "http://127.0.0.1:8000/api/stats/update/",
+            "https://riseuply.up.railway.app/api/stats/update/",
             json={"correct": correct},
             headers={"Authorization": f"Bearer {tokens['access']}"}
         )
@@ -515,50 +520,6 @@ async def reply_task_answer(message: Message):
 async def start_menu(message: Message):
     await message.answer("Maroqli o'rganing😉", reply_markup=web)
 
-
-@router.message(F.text == "✍️Qo'llanma")
-async def use(message: Message):
-    await message.answer("""👋 Xush kelibsiz!
-Siz o‘z ustida ishlaydigan, ko‘nikmalarini oshirishni istaydigan, va kelajagiga sarmoya qiladigan inson bo‘lsangiz — SkillGrow siz uchun!
-
-🚀 Nimalar qilishingiz mumkin?
-🔧 Ko‘nikmalarni rivojlantiring:
-
-Backend asoslari
-
-Frontend boshlang‘ich tushunchalari
-
-Kichik darslar, topshiriqlar, yo‘naltirishlar
-
-Agar o'rganishga qiynalsangiz 🤖 Velmaro AI yordamchingiz sizga yordam beradi 😊
-
-🧠 Savollar bering – Velmaro AI yordam beradi:
-
-Har qanday mavzuda savol
-
-Ingliz tilini o‘rganishda yordam
-
-Shaxsiy reja tuzib berish
-
-Tarjima yoki tushunarsiz matnlar izohi
-
-🤖 Velmaro AI dan ingliz tilida foydalanishingiz mumkin ingliz tilda rivojlanish hamda o'sish sari
-
-🇬🇧 Ingliz tilini o‘rganish uchun foydali
-🧠 Siz Velmaro AI yordamida quyidagilarni qilishingiz mumkin:
-
-Matn tarjimasi
-
-So‘z va iboralarni tushuntirish
-
-Inglizcha gap tuzish mashqlari
-
-Speaking va writing odatlarini shakllantirish
-
-✅ Siz so‘ragan mavzuni tushunarli va oddiy izohlab beradi
-
-🤖 Velmaro AI dan /ask buyrug'ini bosib foydalanishingiz mumkin har safar 1 martalik savol bilan 
-""")
 
 # ==================== Kurslar menyusi ====================
 
@@ -799,3 +760,14 @@ async def javaeng(message: Message):
         "Deep learning JavaScript and learn create website:\n\n"
         "https://www.youtube.com/watch?v=EerdGm-ehJQ"
     )
+
+
+@router.message(Command("hissa"))
+async def hissa_command(message: Message):
+    user_id = message.from_user.id
+    await message.answer(
+        f"Salom, hurmatli foydalanuvchi! Sizning RiseUp botimizni rivojlantirishga bo'lgan qiziqishingiz uchun tashakkur! "
+        f"Agar siz botimizga hissa qo'shishni xohlasangiz, quyidagi havola orqali buni amalga oshirishingiz mumkin."
+        f"Sizning qo'llab-quvvatlashingiz biz uchun juda muhim va biz bunga juda minnatdormiz! "
+        f"Sizning hissangiz riseuply.uz & @riseupuz_bot loyihamizni yanada yaxshilashga yordam beradi. Rahmat! 👇"
+    , reply_markup=hissa)
